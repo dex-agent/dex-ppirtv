@@ -34,3 +34,13 @@ As 3 flags respondem exit 0 ANTES de ler qualquer arquivo (nunca ENOENT por flag
 ## Quando o SPT muda
 Edite, rode o gate novamente; nunca avance com preflight vermelho.
 Molde/contrato mudaram? Atualize o sha256 no `SCHEMA/dex.spt.v3.schm.md` no mesmo commit.
+
+## Porteira de repertório (S13 — quando o Trilho sai de RASCUNHO)
+O recibo de repertório (`dex.repertorio.spt.v1`) é cobrado AQUI, na instanciação — não no commit.
+1. Rascunho em edição não paga (o preflight passa).
+2. Ao mudar o `status` para fora de `RASCUNHO`, gere o molde e pague as 4 perguntas:
+   `node spt-kit/porteira-repertorio.mjs --molde > <ws>/.agents/receipts/repertorio-spt/<bloco>.json`
+3. Descubra o hash do seu Trilho e a linha do desafio do TOOLSBOOK.index.md:
+   `node spt-kit/porteira-repertorio.mjs --desafio <seu-spt.md> --workspace <ws>`
+4. Re-confira: `node spt-kit/porteira-repertorio.mjs --conferir <seu-spt.md> --workspace <ws>` — exit 0.
+Trilho editado (hash novo) cobra de novo; reexecução do mesmo Trilho fica válida.

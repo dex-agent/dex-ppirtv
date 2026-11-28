@@ -1,3 +1,13 @@
+## Reavaliação — porteira de repertório S13 no spt-kit (2026-11-28)
+
+> Delta sobre `125a7bc`. TOCA `spt-kit/` (porteira nova + S13 no preflight + RULES/GUIA) e `tests/` (+1 suíte). `src/` INTOCADO.
+
+| Superfície | Delta observado | Evidência |
+|---|---|---|
+| spt-kit | `porteira-repertorio.mjs` (triade, --molde/--desafio/--conferir) + check S13 no preflight (banner S00..S13) | spt-kit/porteira-repertorio.mjs, spt-kit/preflight.mjs |
+| Cobrança | recibo `dex.repertorio.spt.v1` por `trilho_sha256`, cobrado fora de RASCUNHO; kit parcial = nota (#51) | ISSUE-LOCAL-0157 do registry (GO do dono 261128) |
+| Suíte | porteira 10/10; banner+paridade+porteira 26/26; `npm run check` exit 0 | tests/spt-kit-porteira-repertorio.test.ts |
+
 ## Reavaliação — união da cura do prefixo ao main (2026-11-25)
 
 Delta sobre `81972ee`: merge do ramo `prefixo-artefato-review-red-261125`

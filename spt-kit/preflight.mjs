@@ -1,9 +1,10 @@
 #!/usr/bin/env node
-// preflight SPT v3 — checks S00..S12: regras R1-R09 (S01..S08, S11), anti-drift S09, shape S10, abertura S12 (R19) — forma local; spt_validate MCP permanece a autoridade. S10 inclui a rejeição do MOTOR quando o build está ao lado do kit (paridade, GitHub #51).
+// preflight SPT v3 — checks S00..S13: regras R1-R09 (S01..S08, S11), anti-drift S09, shape S10, abertura S12 (R19), repertorio S13 (porteira dex.repertorio.spt.v1) — forma local; spt_validate MCP permanece a autoridade. S10 inclui a rejeição do MOTOR quando o build está ao lado do kit (paridade, GitHub #51).
 // Uso: node preflight.mjs <spt.md> | node preflight.mjs --checksum <molde.md>
 import { existsSync, readFileSync } from "node:fs";
 import { createHash } from "node:crypto";
 import { parseDocument } from "yaml";
+import { spawnSync } from "node:child_process";
 
 const args = process.argv.slice(2);
 
@@ -17,7 +18,7 @@ const PRE_FLIGHT_DOC = {
   ],
   schema: {
     contract: "dex.spt.preflight.doc.v1",
-    checks: "S00..S12 (forma local; spt_validate MCP permanece a autoridade)",
+    checks: "S00..S13 (forma local; spt_validate MCP permanece a autoridade)",
     exit: "0 = achados=0; 1 = achados>0"
   },
   examples: [
@@ -149,7 +150,7 @@ function checkGraph(d) {
 async function conferirComOMotor(frontPresente) {
   const motorUrl = new URL("../dist/spt-contract.js", import.meta.url);
   if (!existsSync(motorUrl)) {
-    console.log("nota: paridade de forma com o motor desligada (dist/spt-contract.js ausente ao lado deste kit) — rode `npm run build` no repo do motor para habilita-la; valem so as regras locais S00-S12.");
+    console.log("nota: paridade de forma com o motor desligada (dist/spt-contract.js ausente ao lado deste kit) — rode `npm run build` no repo do motor para habilita-la; valem so as regras locais S00-S13.");
     return;
   }
   if (!frontPresente) return; // o S00 já acusou o front matter
@@ -166,6 +167,28 @@ async function conferirComOMotor(frontPresente) {
   }
 }
 
+// S13 (ISSUE-LOCAL-0157 do registry, GO do dono 2026-11-28): a cobranca de
+// repertorio mora na PORTEIRA, nao no commit. A logica vive no irmao
+// porteira-repertorio.mjs (recibo dex.repertorio.spt.v1 vinculado ao sha256
+// deste Trilho, cobrado quando o status sai de RASCUNHO); aqui so traduzimos
+// a recusa em achado. Workspace = cwd de quem roda o preflight.
+function conferirPorteira(sptPath) {
+  const porteiraUrl = new URL("./porteira-repertorio.mjs", import.meta.url);
+  // kit PARCIAL (só o preflight copiado): S13 desligado com nota declarada —
+  // mesmo padrão da paridade do motor (GitHub #51): nunca finge cobrança,
+  // nunca quebra a cópia parcial legítima; o kit completo traz a porteira.
+  if (!existsSync(porteiraUrl)) {
+    console.log("nota: porteira-repertorio.mjs ausente ao lado do preflight — kit parcial: S13 desligado (declaracao, nao prova); copie o spt-kit inteiro para habilitar a porteira de repertorio.");
+    return;
+  }
+  const r = spawnSync(process.execPath, [porteiraUrl.pathname.replace(/^\/([A-Za-z]:)/, "$1"), "--conferir", sptPath, "--workspace", process.cwd()], { encoding: "utf8" });
+  if (r.status === 0) return; // rascunho nao cobra; recibo valido passa
+  const bruto = String(r.stderr || r.stdout || "");
+  const linhas = bruto.split(String.fromCharCode(10)).filter((l) => l.trim() && !/^\s*-\s/.test(l) && !l.startsWith("    "));
+  const cabeca = linhas.find((l) => l.includes("S13")) || linhas[0] || `porteira saiu com exit ${r.status}`;
+  add("S13", cabeca.replace(/^S13:\s*/, "") + " — rota: node spt-kit/porteira-repertorio.mjs --molde (preencha, pague as 4 perguntas com testemunhas e re-confira)");
+}
+
 if (args[0] === "--checksum") {
   if (!args[1]) { console.error("uso: --checksum <arquivo-do-molde>"); process.exit(2); }
   const sha = createHash("sha256").update(readFileSync(args[1])).digest("hex");
@@ -177,6 +200,7 @@ if (args[0] === "--checksum") {
   const d = loadFront(args[0]);
   if (d) { checkRequiredShape(d); checkGraph(d); }
   await conferirComOMotor(d !== null);
+  conferirPorteira(args[0]);
 } else {
   console.error("uso: node preflight.mjs <spt.md> | node preflight.mjs --checksum <molde.md>");
   process.exit(2);

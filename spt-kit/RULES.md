@@ -96,3 +96,22 @@ mostra o CONTEÚDO — doc 10 lei 1).
 Verificação: preflight acusa **S12** nomeando os campos faltantes
 (diagnóstico que ensina, com a rota da cura no próprio finding); promoção a
 obrigatório no motor é corte próprio pós-migração da frota.
+
+## S13: recibo de repertorio na porteira (ISSUE-LOCAL-0157 do registry, GO do dono 2026-11-28)
+A cobranca de repertorio mora na PORTEIRA, nao no commit: quando o Trilho sai
+de `RASCUNHO`, o check S13 confere o recibo `dex.repertorio.spt.v1` em
+`<workspace>/.agents/receipts/repertorio-spt/` com `trilho_sha256` igual ao
+sha256 dos BYTES do Trilho (mesmo algoritmo de `sha256SptDocument`). Reexecucao
+do mesmo Trilho (mesmo hash) fica valida; Trilho novo/editado cobra de novo.
+A logica vive no irmao `spt-kit/porteira-repertorio.mjs` (triade documental,
+`--molde`, `--desafio`, `--conferir`); o preflight traduz a recusa em S13 com
+a rota da cura. As 4 perguntas tipadas: `o_que_sabemos` (obrigatoria),
+`consulta_toolsbook` (obrigatoria: escada + execucao da consulta com saida
+anexada + desafio de linha do TOOLSBOOK.index.md derivado do sha256 do Trilho
+— nao-colavel, offline), `oraculo_mentor` (OPCIONAL: ausencia exige
+justificativa nao-vazia; a maquina cobra SE justificou, o valor e do dono),
+`tropecos_previstos` (obrigatoria: consulta ao napkin/GATILHOS-VIVOS).
+Testemunhas pela porta `dex.testemunha.v1`; verificador ausente no workspace
+reprova (fail-closed: nao medido nao e verde).
+Verificacao: `node spt-kit/porteira-repertorio.mjs --conferir <spt> --workspace <ws>`
+(exit 0) e a suite `tests/spt-kit-porteira-repertorio.test.ts` (10 casos).
