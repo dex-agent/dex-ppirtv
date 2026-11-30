@@ -110,7 +110,7 @@ tabela por modulo (code/mention/sem-ref) + JSON {modules:{<mod>:{exports,mention
 mention em comentario/titulo de it conta como prose (use code_refs para decidir); o mapa de DECISOES mora no REDE.md, nao aqui.
 
 **owner:**
-sprinter/conselho-de-rede (sessao do corte)
+paula-planeja-spt/conselho-de-rede (sessao do corte)
 
 **next_review:**
 D-50 fechado (domain adicionado ao MARATHON_MODULES pela janela do corte); re-medir apos its novos
@@ -538,7 +538,7 @@ receipt estrutural (valid, contract_version, missing, contract_errors)
 transporte MCP ja deu falso negativo intermitente (D-49) — motor direto serve de arbitro
 
 **owner:**
-sprinter
+paula-planeja-spt
 
 **next_review:**
 bump do schema dex.spt.v3
@@ -1057,7 +1057,7 @@ stdout: achados=0 (verde) ou lista Snn com exit != 0; banner --schema anuncia S0
 casamento por substring em procedure ja pagou a auditoria 377f94a (#39): boundary de fim de token e obrigatorio em novos Snn de script; S12 cobra FORMA na criacao — conteudo das 3 respostas e do agente (doc 10 lei 1)
 
 **owner:**
-spt-kit (fiscal local); revisao sprinter/spt-revisor
+spt-kit (fiscal local); revisao paula-planeja-spt/spt-revisor
 
 **next_review:**
 bump do schema dex.spt.v3 ou novo check Snn
@@ -1083,4 +1083,4 @@ bump do schema dex.spt.v3 ou novo check Snn
 - spt-kit/fixtures/trilho-valido-v3.md (Trilho valido versionado usado como base das mutacoes)
 
 **Fontes examinadas:**
-- `spt-kit/preflight.mjs` — SHA256 `da64e5575668b7ab71d5ba353f1e211b10d663bd3c6d6523fd54a670fe1f5358`
+- `spt-kit/preflight.mjs` — SHA256 `9397ee1cdf17097dbbf7fff5266d514c14df7c637663819061a7265509763ce7`

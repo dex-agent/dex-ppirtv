@@ -147,7 +147,7 @@ describe("PPIRTV MCP stdio server", () => {
       idempotentHint: false,
       openWorldHint: false
     });
-    expect(sptValidateTool?.description).toContain("sprinter owns");
+    expect(sptValidateTool?.description).toContain("paula-planeja-spt owns");
     expect(sptValidateTool?.description).toContain("executor_orchestrator");
     expect(sptValidateTool?.description).toContain("next_required_action");
     const goalStatusTool = tools.tools.find((tool) => tool.name === "goal_status");

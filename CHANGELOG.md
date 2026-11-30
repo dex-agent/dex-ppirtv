@@ -8,6 +8,12 @@ escopo, evidencias e lacunas quando existirem.
 
 ## [Unreleased] - 2026-07-28
 
+- **Renome do agente de planejamento (2026-11-30)**: o identificador
+  `sprinter` passa a ser `paula-planeja-spt` em todo o código, testes,
+  instruções e catálogo do repo, alinhando o nome ao que os contratos GOAL já
+  usavam. O valor antigo segue aceito apenas como registro histórico (ledger de
+  runtime e evidências antigas não são reescritos).
+
 - **Candidatos de memória (2026-11-25)**: a linha
   `Artefato de review para consulta: <caminho>` do veredito passa a ser
   tratada como registro operacional, como já eram o risco residual e a

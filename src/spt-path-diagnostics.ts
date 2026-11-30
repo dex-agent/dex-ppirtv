@@ -105,7 +105,7 @@ export function validationSptPathDiagnostic(input: ValidationDiagnosticInput): S
       "spt_path",
       "No file exists at the supplied canonical SPT path.",
       "spt_validate",
-      "Confirm the path produced by sprinter and resend it; if the artifact is absent, route creation to sprinter."
+      "Confirm the path produced by paula-planeja-spt and resend it; if the artifact is absent, route creation to paula-planeja-spt."
     );
   }
   if (!checks.spt_is_file) {
@@ -115,17 +115,17 @@ export function validationSptPathDiagnostic(input: ValidationDiagnosticInput): S
       "spt_path",
       "The supplied SPT path does not identify a regular file.",
       "spt_validate",
-      "Resend the exact SPT file path produced by sprinter."
+      "Resend the exact SPT file path produced by paula-planeja-spt."
     );
   }
   if (!checks.spt_under_plan_tasks) {
     return diagnostic(
       "SPT_PATH_OUTSIDE_PLAN_TASKS",
-      "sprinter",
+      "paula-planeja-spt",
       "spt_path",
       "The SPT exists outside the canonical .agents/PLAN-TASKS directory.",
       "spt_validate",
-      "The sprinter/document owner must create or move the SPT into .agents/PLAN-TASKS; then the executor must validate it again."
+      "The paula-planeja-spt/document owner must create or move the SPT into .agents/PLAN-TASKS; then the executor must validate it again."
     );
   }
   // Cascata: workspace/objective so sao avaliaveis com contrato VALIDO — a
@@ -140,31 +140,31 @@ export function validationSptPathDiagnostic(input: ValidationDiagnosticInput): S
   ) {
     return diagnostic(
       "SPT_CONTRACT_INVALID",
-      "sprinter",
+      "paula-planeja-spt",
       "spt_path",
       "The SPT document does not satisfy the canonical contract.",
       "spt_validate",
-      "The sprinter/document owner must correct the reported contract fields; then the executor must validate it again."
+      "The paula-planeja-spt/document owner must correct the reported contract fields; then the executor must validate it again."
     );
   }
   if (!checks.spt_workspace_matches) {
     return diagnostic(
       "SPT_CONTRACT_WORKSPACE_MISMATCH",
-      "sprinter",
+      "paula-planeja-spt",
       "workspace",
       "The SPT contract workspace differs from the request workspace.",
       "spt_validate",
-      "The sprinter/document owner must correct the SPT workspace; then the executor must validate it again."
+      "The paula-planeja-spt/document owner must correct the SPT workspace; then the executor must validate it again."
     );
   }
   if (!checks.spt_objective_matches) {
     return diagnostic(
       "SPT_CONTRACT_OBJECTIVE_MISMATCH",
-      "sprinter",
+      "paula-planeja-spt",
       "spt_path",
       "The SPT objective differs from the goal_start request.",
       "spt_validate",
-      "The sprinter/document owner must reconcile the literal objective; then the executor must validate it again."
+      "The paula-planeja-spt/document owner must reconcile the literal objective; then the executor must validate it again."
     );
   }
   return null;
@@ -207,13 +207,13 @@ export function traceSptPathDiagnostic(code: string): SptPathDiagnostic | null {
     case "selector_path_outside_workspace":
       return diagnostic("SPT_PATH_OUTSIDE_WORKSPACE", "executor_orchestrator", "spt_path", "The trace selector is outside the active runtime workspace.", "runtime_probe", "Confirm the intended runtime and resend an SPT path from that project.");
     case "spt_path_outside_plan_tasks":
-      return diagnostic("SPT_PATH_OUTSIDE_PLAN_TASKS", "sprinter", "spt_path", "The trace selector is outside .agents/PLAN-TASKS.", "spt_validate", "Route the document to sprinter for canonical placement, then validate and retry the trace.");
+      return diagnostic("SPT_PATH_OUTSIDE_PLAN_TASKS", "paula-planeja-spt", "spt_path", "The trace selector is outside .agents/PLAN-TASKS.", "spt_validate", "Route the document to paula-planeja-spt for canonical placement, then validate and retry the trace.");
     case "spt_path_missing":
-      return diagnostic("SPT_PATH_NOT_FOUND", "executor_orchestrator", "spt_path", "The selected SPT file does not exist.", "spt_validate", "Confirm the path produced by sprinter and validate it before retrying the trace.");
+      return diagnostic("SPT_PATH_NOT_FOUND", "executor_orchestrator", "spt_path", "The selected SPT file does not exist.", "spt_validate", "Confirm the path produced by paula-planeja-spt and validate it before retrying the trace.");
     case "spt_valid_without_goal_binding":
       return diagnostic("SPT_VALID_WITHOUT_GOAL_BINDING", "executor_orchestrator", "spt_path", "The SPT is valid but no official goal binding was found.", "goal_start", "Call goal_start with the same validated canonical spt_path; do not rewrite historical flows.");
     case "spt_workspace_mismatch_without_goal_binding":
-      return diagnostic("SPT_CONTRACT_WORKSPACE_MISMATCH", "sprinter", "workspace", "The unbound SPT declares a different workspace.", "spt_validate", "Route the SPT to sprinter for correction, validate it, and only then call goal_start.");
+      return diagnostic("SPT_CONTRACT_WORKSPACE_MISMATCH", "paula-planeja-spt", "workspace", "The unbound SPT declares a different workspace.", "spt_validate", "Route the SPT to paula-planeja-spt for correction, validate it, and only then call goal_start.");
     case "spt_binding_indeterminate_due_to_unreadable_flows":
       return diagnostic("SPT_BINDING_DISCOVERY_INCOMPLETE", "dex_ppirtv", "goal_binding.envelope.spt_path", "Unreadable flow files make binding discovery incomplete.", "ppirtv_trace", "Repair the internal flow readability defect and repeat the read-only trace; do not infer missing history.", false);
     case "goal_binding_spt_path_missing":

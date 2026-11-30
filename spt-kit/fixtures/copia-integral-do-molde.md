@@ -8,7 +8,7 @@ com UMA linha e rode o preflight antes de qualquer goal_start.
 dex_contract: spt
 version: 3
 status: 'RASCUNHO'
-owner: 'sprinter'
+owner: 'paula-planeja-spt'
 date: '2026-11-06'
 workspace: 'C:\CodexProjetos\dex-PPIRTV'
 origin: 'fixture do kit'

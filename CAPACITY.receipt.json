@@ -39,7 +39,7 @@
    "CAPACITY.md",
    "CAPACITY.receipt.json"
   ],
-  "delta": "Sobre d2fbb3e: renomeacao deterministica sprinter -> paula-planeja-spt por ordem do dono (periodo de transicao). 4 arquivos de src, 7 de tests, AGENTS, README, 3 docs, 5 fixtures, TOOLSBOOK (3 owner) e projecoes. Corrigido tambem o sha da fonte spt-kit/preflight.mjs, stale desde o commit S13 (c17daf4): da64e557 -> 9397ee1c. Sem mudanca de regra; src/flow-engine.ts intocado. Historico (CHANGELOG, CAPACITY, ledger .ppirtv) preserva o nome antigo onde ele e o objeto da frase. Prova: testes alvo verdes e npm run check no commit; toolsbook.py --check exit 0."
+  "delta": "Sobre d2fbb3e: renomeacao deterministica sprinter -> paula-planeja-spt por ordem do dono (periodo de transicao). 4 arquivos de src, 7 de tests, AGENTS, README, 3 docs, 5 fixtures, TOOLSBOOK (3 owner) e projecoes. Corrigido tambem o sha da fonte spt-kit/preflight.mjs, stale desde o commit S13 (c17daf4): da64e557 -> 9397ee1c. Sem mudanca de regra; src/flow-engine.ts intocado. Historico (CHANGELOG, CAPACITY, ledger .ppirtv) preserva o nome antigo onde ele e o objeto da frase. Prova: testes alvo verdes e npm run check no commit; toolsbook.py --check exit 0. Entrega em dois commits: 6fe89f3 (tipos da porteira S13) e o commit do renome; npm run check completo medido na arvore dos dois: 107 arquivos, 1155 aprovados, 4 pulados, exit 0."
  },
  "reavaliacao_metadado_revisao_principios_261130": {
   "date": "2026-11-30",

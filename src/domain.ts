@@ -192,7 +192,7 @@ export type CriterionProof = CriterionProofInput & {
   evaluation: string;
 };
 
-export type SptPathOwner = "sprinter" | "executor_orchestrator" | "dex_ppirtv";
+export type SptPathOwner = "paula-planeja-spt" | "executor_orchestrator" | "dex_ppirtv";
 
 export type SptPathDiagnostic = {
   code: string;

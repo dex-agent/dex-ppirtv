@@ -95,8 +95,11 @@ describe("SPT v3 traceability contract", () => {
   it("preserves the historical v2 fingerprint property order", () => {
     const parsed = parseSptDocument(v2Document("C:\\workspace"));
     expect(parsed.contract?.version).toBe(2);
+    // Oráculo atualizado em 2026-11-30: o documento-base trocou owner
+    // sprinter -> paula-planeja-spt; o que o teste guarda é a ORDEM das
+    // propriedades no fingerprint, não o texto do dono.
     expect(fingerprintSptContract(parsed.contract!)).toBe(
-      "8979a72335ac647d88f09fdef7f6c7e6b6dce12964923dc8aba291206c0a442f"
+      "cde7fa12ca656657081480a4d79e639f391111f088584aa3d1c345685153832e"
     );
   });
 
@@ -371,7 +374,7 @@ function v3Document(workspace: string): string {
     "dex_contract: spt",
     "version: 3",
     "status: AUTORIZADO",
-    "owner: sprinter",
+    "owner: paula-planeja-spt",
     "date: '2026-07-30'",
     `workspace: ${JSON.stringify(workspace)}`,
     "origin: teste causal",
@@ -425,7 +428,7 @@ function v2Document(workspace: string): string {
     "dex_contract: spt",
     "version: 2",
     "status: HISTORICO",
-    "owner: sprinter",
+    "owner: paula-planeja-spt",
     "date: '2026-07-30'",
     `workspace: ${JSON.stringify(workspace)}`,
     "origin: teste causal",

@@ -32,6 +32,10 @@ nos mesmos lugares. `src/flow-engine.ts` INTOCADO. Recibo
 | TOOLSBOOK | 3 `owner` renomeados; sha de `spt-kit/preflight.mjs` corrigido (stale do S13) | `toolsbook.py --check` exit 0 |
 | Histórico | `CHANGELOG.md`, `CAPACITY*.json` e ledger de runtime preservam o nome antigo onde ele é o objeto da frase | exclusão declarada no Trilho `2026-11-30-renome-sprinter-paula-planeja-spt` |
 
+Entrega em dois commits: `6fe89f3` (cura de tipos da porteira S13, pré-requisito
+do `check:types`) e este (o renome em si). O `npm run check` completo foi medido
+na árvore dos dois juntos: 107 arquivos, 1155 aprovados, 4 pulados, exit 0.
+
 ## Reavaliação — metadado de revisão dos princípios (2026-11-30)
 
 Delta sobre `c17daf4`: só metadados de revisão, nos dois lados. O P12 entrou em

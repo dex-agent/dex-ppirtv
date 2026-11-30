@@ -7269,7 +7269,7 @@ describe("PPIRTV flow engine", () => {
     expect(validation.missing).toContain("spt_under_plan_tasks");
     expect(validation.diagnostic).toMatchObject({
       code: "SPT_PATH_OUTSIDE_PLAN_TASKS",
-      owner: "sprinter",
+      owner: "paula-planeja-spt",
       field: "spt_path",
       recoverable: true
     });

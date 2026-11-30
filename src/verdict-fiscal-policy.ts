@@ -132,7 +132,7 @@ export function fiscalResultWithDeps(material: boolean, blockingReasons: string[
         "garimpeiro",
         "dex-memoria",
         "estacionamento",
-        "sprinter",
+        "paula-planeja-spt",
         "mapeador-implementacao",
         "duda-dev",
         "revisor-codigo",
@@ -173,7 +173,7 @@ export function requiredCooWithDeps(reasonInput: string | string[], deps: Fiscal
     "dex-memoria",
     "estacionamento",
     "reuniao",
-    "sprinter",
+    "paula-planeja-spt",
     "duda-dev",
     "mapeador-implementacao",
     "revisor-codigo",
@@ -189,7 +189,7 @@ function cooReason(name: string, blockers: string[], fallbackReason: string, dep
   if ((name === "garimpeiro" || name === "dex-memoria") && blockers.some((blocker) => ["memory_required_but_empty", deps.memoryMiningBlockedReason].includes(blocker))) {
     return "obrigatorio por memory_required_but_empty/memory_mining_blocked_verdict: garimpar pepitas, classificar memoria L1/L2 e dar destino a candidatos fortes antes de veredito positivo";
   }
-  if ((name === "reuniao" || name === "sprinter") && blockers.includes("required_cooperation")) {
+  if ((name === "reuniao" || name === "paula-planeja-spt") && blockers.includes("required_cooperation")) {
     return "obrigatorio por required_cooperation: ressalva material exige reuniao material e trilho/regresso definido";
   }
   if (name === "tio-testador" && blockers.some((blocker) => ["hygiene_blocking", "review_required", "attempt_regress_count"].includes(blocker))) {

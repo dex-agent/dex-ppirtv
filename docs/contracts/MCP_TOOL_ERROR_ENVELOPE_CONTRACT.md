@@ -111,7 +111,7 @@ Schemas de tool continuam estritos (zod) e `.describe()` nos campos quentes ensi
 
 ## Exemplo P1 do inventário: diagnóstico em cascata (fora do corte, estacionado)
 
-`spt_validate` emite `SPT_CONTRACT_WORKSPACE_MISMATCH` **falso** quando a semântica do SPT falha: `parseSptDocument` devolve `contract=null` e o check `!!contract && ...` cascateia `spt_workspace_matches` para false — o validador reporta sintoma (workspace) em vez da causa raiz (semântica). Medido ao vivo na criação do Trilho. Estacionado: `EST-20261015-VALIDATE-CASCATA` (owner sprinter, próximo trilho do validador).
+`spt_validate` emite `SPT_CONTRACT_WORKSPACE_MISMATCH` **falso** quando a semântica do SPT falha: `parseSptDocument` devolve `contract=null` e o check `!!contract && ...` cascateia `spt_workspace_matches` para false — o validador reporta sintoma (workspace) em vez da causa raiz (semântica). Medido ao vivo na criação do Trilho. Estacionado: `EST-20261015-VALIDATE-CASCATA` (owner paula-planeja-spt, próximo trilho do validador).
 
 ## Validação e manutenção
 

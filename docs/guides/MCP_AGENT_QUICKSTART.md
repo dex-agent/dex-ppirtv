@@ -94,7 +94,7 @@ The `objective` passed to `goal_start` must match `goal.objective` literally.
 
 ### Who fixes `spt_path`
 
-- `sprinter` creates or corrects the SPT v3 file under
+- `paula-planeja-spt` creates or corrects the SPT v3 file under
   `.agents/PLAN-TASKS`.
 - The executor/orchestrator supplies `spt_path` to `spt_validate`, then sends
   the same canonical path returned by the validator to `goal_start`.

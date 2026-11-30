@@ -111,7 +111,7 @@ function v3Document(ws: string): string {
     "dex_contract: spt",
     "version: 3",
     "status: AUTORIZADO",
-    "owner: sprinter",
+    "owner: paula-planeja-spt",
     "date: '2026-10-14'",
     `workspace: ${JSON.stringify(ws)}`,
     "origin: fixture declarativa",

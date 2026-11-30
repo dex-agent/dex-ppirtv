@@ -372,7 +372,7 @@ describe("PPIRTV provenance trace", () => {
     expect(receipt.warnings).toContain("spt_path_outside_plan_tasks");
     expect(receipt.diagnostics).toContainEqual(expect.objectContaining({
       code: "SPT_PATH_OUTSIDE_PLAN_TASKS",
-      owner: "sprinter",
+      owner: "paula-planeja-spt",
       field: "spt_path",
       recoverable: true
     }));

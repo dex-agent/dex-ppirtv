@@ -539,7 +539,7 @@ function registerTools(
     server,
     "spt_validate",
     {
-      description: "Validate an explicit SPT v2 or v3 contract without echoing sensitive contents. sprinter owns the canonical SPT file; the executor_orchestrator supplies spt_path and repeats the corrected call. The validator blocks and returns diagnostic {code, owner, field, reason, next_required_action, recoverable}; it never edits the SPT. V2 stays readable for history/recovery; new execution requires v3.",
+      description: "Validate an explicit SPT v2 or v3 contract without echoing sensitive contents. paula-planeja-spt owns the canonical SPT file; the executor_orchestrator supplies spt_path and repeats the corrected call. The validator blocks and returns diagnostic {code, owner, field, reason, next_required_action, recoverable}; it never edits the SPT. V2 stays readable for history/recovery; new execution requires v3.",
       inputSchema: {
         workspace: z.string().min(1),
         spt_path: z.string().min(1),

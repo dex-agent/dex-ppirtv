@@ -562,7 +562,7 @@ discovery. Relative `spt_path` is resolved against the runtime `project_root`,
 not the process working directory. A misplaced SPT or incomplete persisted
 binding returns an actionable diagnostic with `code`, `owner`, `field`,
 `reason`, `next_required_action` and `recoverable`; the trace never rewrites
-history. `sprinter` owns the canonical SPT document, the executor owns supplying
+history. `paula-planeja-spt` owns the canonical SPT document, the executor owns supplying
 and resubmitting the path, and `dex-ppirtv` owns internal persistence defects.
 
 `ppirtv_checkout` is the direct closing/accountability tool. It returns the
@@ -669,7 +669,7 @@ fields are present. The status surfaces these signals:
   `librarian_status`, `review_evidence_coherent` or `attempt_regress_count`.
 - `required_cooperation`: mandatory COO participants for material flows,
   including `ancora-fluxo`, `chato`, `questionador`, `entrevista-me`,
-  `garimpeiro`, `dex-memoria`, `estacionamento`, `reuniao`, `sprinter`,
+  `garimpeiro`, `dex-memoria`, `estacionamento`, `reuniao`, `paula-planeja-spt`,
   `duda-dev`, `mapeador-implementacao`, `revisor-codigo`, `tio-testador` and
   `validador-pronto`. Reasons are tied to the blocker when possible, such as
   `review_required`, `memory_required_but_empty` or `required_cooperation`.
