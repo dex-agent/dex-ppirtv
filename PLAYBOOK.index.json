@@ -3,7 +3,7 @@
   "generated_by": "tools/playbook/generate-playbook.py",
   "authority": "derived_projection",
   "repo_name": "dex-PPIRTV",
-  "sources_revision": "sha256:c8b11bfc88c0e64eaa87bf3190e1e7fa420e1a3b5b2b69f4034f08c60005f56c",
+  "sources_revision": "sha256:46fd4d2d9701163661c9eb225ec629f3ca003840c7e2802cb0225af95f011a78",
   "sent_revision": "sha256:4168c941ed6490071348f65b62ea8abab2c9d42238f2726d6e3042c5986d82e0",
   "rules": [
     {
@@ -110,7 +110,7 @@
     },
     {
       "caminho": ".agents/napkin.md",
-      "sha256": "ef0599140f79c0b583648fc2786f21876ee944520c0f1e94012eb0ffabdaec65",
+      "sha256": "190dea1f9cfadd6f5652ca50cc0e2b78cf277631c108e7009ab51d65d5a31b17",
       "enviado": false
     },
     {

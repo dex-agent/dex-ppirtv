@@ -1,3 +1,16 @@
+## Reavaliação — regen PLAYBOOK pós-tropeços da auditoria (2026-11-30)
+
+Delta sobre `90a70b8`: a projeção PLAYBOOK foi regenerada porque
+`.agents/napkin.md` (fonte declarada, não versionada) recebeu os 3 tropeços da
+sessão de auditoria — `workflow_dispatch` pré-merge exige o arquivo na branch
+default; `gh api` sem `--slurp` subestima contagem; receita `slurp` + `flatten`.
+Sem mudança de código/teste. Recibo `reavaliacao_playbook_pos_napkin_auditoria_261130`.
+
+| Superfície | Delta observado | Evidência |
+|---|---|---|
+| PLAYBOOK | projeção regenerada byte-a-byte das fontes | `generate-playbook.py --write` (2 regras, 11 não decodificadas) |
+| Código/teste | inalterados; suíte 1155 \| 4 (1159) permanece | `npx vitest run` no commit anterior |
+
 ## Reavaliação — automação de auditoria semanal do GitHub (2026-11-30)
 
 Delta sobre `9aaa3e8`: nasce o workflow `Auditoria semanal` com dois scripts

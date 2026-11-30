@@ -1,4 +1,14 @@
 {
+ "reavaliacao_playbook_pos_napkin_auditoria_261130": {
+  "date": "2026-11-30",
+  "scope": [
+   "PLAYBOOK.md",
+   "PLAYBOOK.index.json",
+   "CAPACITY.md",
+   "CAPACITY.receipt.json"
+  ],
+  "delta": "Sobre 90a70b8: regen da projecao PLAYBOOK apos a entrada de 3 tropecos da auditoria no .agents/napkin.md (workflow_dispatch pre-merge exige o arquivo na default branch; gh api sem --slurp subestima contagem; receita slurp+flatten). Sem mudanca de codigo/teste; suite inalterada 1155|4 (1159)."
+ },
  "reavaliacao_auditoria_semanal_github_261130": {
   "date": "2026-11-30",
   "scope": [
@@ -1005,9 +1015,9 @@
  },
  "objeto": "dex-PPIRTV - servidor MCP executor PPIRTV + launcher + dex-agent local",
  "fotografia_id": "2026-11-30-auditoria-semanal-github",
- "head": "9aaa3e875e5caef35644ea08a33524b8e73be429",
- "tree_hash": "cd61225fd1bb951f5e30d1deef947f2d59b006a8",
- "generated_at": "2026-11-30T10:17:54Z",
+ "head": "90a70b8103562a98fd857c7ed4dad8c0afebe00f",
+ "tree_hash": "a2554ce314904c853a1dfe1321f479d555c442c3",
+ "generated_at": "2026-11-30T10:21:24Z",
  "ambiente": "Windows Server; Node 24.16; workspace C:/CodexProjetos/dex-PPIRTV; MCP stdio local",
  "escopo": [
   "Capacidades acionaveis por consumidores: agente MCP, dono, casa"
