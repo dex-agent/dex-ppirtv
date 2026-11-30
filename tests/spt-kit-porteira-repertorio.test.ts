@@ -26,6 +26,15 @@ function run(argv: string[], env: Record<string, string> = {}) {
 }
 
 function reciboDoc(extra: Record<string, unknown> = {}) {
+  type Testemunha = {
+    obrigacao: string;
+    tipo: "citacao" | "execucao";
+    fonte?: string;
+    comando?: string;
+    saida_em?: string;
+    trecho: string;
+    leitura: string;
+  };
   return {
     schema: "dex.repertorio.spt.v1",
     trilho: path.basename(trilho),
@@ -39,7 +48,7 @@ function reciboDoc(extra: Record<string, unknown> = {}) {
       oraculo_mentor: { consultado: null, justificativa: "tema sem oraculo catalogado" },
       tropecos_previstos: { tropeços: ["stub em teste"], consulta: "rg -n teste napkin" }
     },
-    cumprido: { testemunhas: [] },
+    cumprido: { testemunhas: [] as Testemunha[] },
     ...extra
   };
 }

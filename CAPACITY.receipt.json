@@ -1,4 +1,46 @@
 {
+ "reavaliacao_tipos_porteira_s13_261130": {
+  "date": "2026-11-30",
+  "scope": [
+   "tests/spt-kit-porteira-repertorio.test.ts",
+   "CAPACITY.md",
+   "CAPACITY.receipt.json"
+  ],
+  "delta": "Sobre d2fbb3e: tipo local Testemunha e testemunhas tipadas no fixture da porteira S13. O check:types estava vermelho no main desde c17daf4 (cumprido.testemunhas inferido como never[], 11 erros TS2322); o CI do d2fbb3e (run 46376370151) caiu nesse passo. Sem mudanca de comportamento de produto. Prova: npm run check:types exit 0; npx vitest run tests/spt-kit-porteira-repertorio.test.ts 10/10."
+ },
+ "reavaliacao_renome_sprinter_paula_planeja_261130": {
+  "date": "2026-11-30",
+  "scope": [
+   "src/domain.ts",
+   "src/verdict-fiscal-policy.ts",
+   "src/spt-path-diagnostics.ts",
+   "src/server.ts",
+   "tests/spt-contract-v3.test.ts",
+   "tests/spt-verdict-coverage-diagnostics.test.ts",
+   "tests/spt-validate-skeletons.test.ts",
+   "tests/provenance-trace.test.ts",
+   "tests/mcp.test.ts",
+   "tests/evidence-add-declarative.test.ts",
+   "tests/engine.test.ts",
+   "AGENTS.md",
+   "README.md",
+   "docs/guides/MCP_AGENT_QUICKSTART.md",
+   "docs/contracts/MCP_TOOL_ERROR_ENVELOPE_CONTRACT.md",
+   "docs/architecture/PPIRTV_VNEXT_ARCHITECTURE_DECISION_2026-08-03.md",
+   "spt-kit/fixtures/plan-objeto.md",
+   "spt-kit/fixtures/copia-integral-do-molde.md",
+   "spt-kit/fixtures/chave-desconhecida.md",
+   "spt-kit/fixtures/campo-ausente.md",
+   "spt-kit/fixtures/bom-utf8.md",
+   "TOOLSBOOK.json",
+   "TOOLSBOOK.md",
+   "TOOLSBOOK.index.md",
+   "CHANGELOG.md",
+   "CAPACITY.md",
+   "CAPACITY.receipt.json"
+  ],
+  "delta": "Sobre d2fbb3e: renomeacao deterministica sprinter -> paula-planeja-spt por ordem do dono (periodo de transicao). 4 arquivos de src, 7 de tests, AGENTS, README, 3 docs, 5 fixtures, TOOLSBOOK (3 owner) e projecoes. Corrigido tambem o sha da fonte spt-kit/preflight.mjs, stale desde o commit S13 (c17daf4): da64e557 -> 9397ee1c. Sem mudanca de regra; src/flow-engine.ts intocado. Historico (CHANGELOG, CAPACITY, ledger .ppirtv) preserva o nome antigo onde ele e o objeto da frase. Prova: testes alvo verdes e npm run check no commit; toolsbook.py --check exit 0."
+ },
  "reavaliacao_metadado_revisao_principios_261130": {
   "date": "2026-11-30",
   "scope": [

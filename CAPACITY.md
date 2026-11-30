@@ -1,3 +1,37 @@
+## Reavaliação — tipos da porteira S13 (2026-11-30)
+
+Delta sobre `d2fbb3e`: `tests/spt-kit-porteira-repertorio.test.ts` recebe o tipo
+local `Testemunha` e `testemunhas: [] as Testemunha[]`. O `check:types` estava
+vermelho no `main` desde o commit `c17daf4` (S13): `cumprido: { testemunhas: [] }`
+era inferido como `never[]` e as atribuições de testemunhas reprovavam com
+TS2322; o CI do `d2fbb3e` (run 46376370151) caiu exatamente nesse passo. Sem
+mudança de comportamento de produto. Recibo
+`reavaliacao_tipos_porteira_s13_261130`.
+
+| Superfície | Delta observado | Evidência |
+|---|---|---|
+| Tipos | `npm run check:types` exit 0 (antes: 11 erros TS2322) | `npm run check:types` |
+| Porteira S13 | os 10 testes continuam passando | `npx vitest run tests/spt-kit-porteira-repertorio.test.ts` |
+
+## Reavaliação — renome sprinter → paula-planeja-spt (2026-11-30)
+
+Delta sobre `d2fbb3e`: renomeação determinística do identificador do agente de
+planejamento, por ordem direta do dono em período de transição. Tocou 4 arquivos
+de `src/` (`domain.ts`, `verdict-fiscal-policy.ts`, `spt-path-diagnostics.ts`,
+`server.ts`), 7 de `tests/`, `AGENTS.md`, `README.md`, 3 documentos, 5 fixtures
+do `spt-kit`, `TOOLSBOOK.json` (3 `owner`) e as projeções regeneradas; também
+corrigido o sha da fonte `spt-kit/preflight.mjs`, que estava stale desde o
+commit S13. Sem mudança de regra: o valor `paula-planeja-spt` substitui o antigo
+nos mesmos lugares. `src/flow-engine.ts` INTOCADO. Recibo
+`reavaliacao_renome_sprinter_paula_planeja_261130`.
+
+| Superfície | Delta observado | Evidência |
+|---|---|---|
+| CAP-13 / cooperação fiscal | nome do cooperador de planejamento atualizado nas listas e na condição; comportamento igual | testes alvo verdes; `npm run check` no commit |
+| Diagnóstico de `spt_path` | `owner` das mensagens passa a `paula-planeja-spt` | testes de diagnóstico verdes |
+| TOOLSBOOK | 3 `owner` renomeados; sha de `spt-kit/preflight.mjs` corrigido (stale do S13) | `toolsbook.py --check` exit 0 |
+| Histórico | `CHANGELOG.md`, `CAPACITY*.json` e ledger de runtime preservam o nome antigo onde ele é o objeto da frase | exclusão declarada no Trilho `2026-11-30-renome-sprinter-paula-planeja-spt` |
+
 ## Reavaliação — metadado de revisão dos princípios (2026-11-30)
 
 Delta sobre `c17daf4`: só metadados de revisão, nos dois lados. O P12 entrou em
