@@ -1,3 +1,53 @@
+## Reavaliação — matriz humana de CAP-37 (2026-11-30)
+
+Delta sobre `f2d8655`: a capability `CAP-37` entrou no
+`CAPACITY.receipt.json`, mas faltou a linha correspondente na matriz humana
+deste `CAPACITY.md`. O CI do run `46398938473` reprovou em
+`tests/capacity-receipt.test.ts` (IDs e `state` do receipt devem ser iguais aos
+da matriz). Cura: linha `| CAP-37 | … | **parcial** | … |` adicionada.
+Recibo `reavaliacao_matriz_cap37_261130`.
+
+| Superfície | Delta observado | Evidência |
+|---|---|---|
+| Matriz humana | linha `CAP-37` no estado `parcial` | `CAPACITY.md` (tabela de capabilities) |
+| Prova | teste de consistência receipt × matriz verde | `npx vitest run tests/capacity-receipt.test.ts` |
+
+## Reavaliação — regen PLAYBOOK pós-tropeços da auditoria (2026-11-30)
+
+Delta sobre `90a70b8`: a projeção PLAYBOOK foi regenerada porque
+`.agents/napkin.md` (fonte declarada, não versionada) recebeu os 3 tropeços da
+sessão de auditoria — `workflow_dispatch` pré-merge exige o arquivo na branch
+default; `gh api` sem `--slurp` subestima contagem; receita `slurp` + `flatten`.
+Sem mudança de código/teste. Recibo `reavaliacao_playbook_pos_napkin_auditoria_261130`.
+
+| Superfície | Delta observado | Evidência |
+|---|---|---|
+| PLAYBOOK | projeção regenerada byte-a-byte das fontes | `generate-playbook.py --write` (2 regras, 11 não decodificadas) |
+| Código/teste | inalterados; suíte 1155 \| 4 (1159) permanece | `npx vitest run` no commit anterior |
+
+## Reavaliação — automação de auditoria semanal do GitHub (2026-11-30)
+
+Delta sobre `9aaa3e8`: nasce o workflow `Auditoria semanal` com dois scripts
+determinísticos em `.github/scripts/`. Escopo: medir as 7 frentes do GitHub
+(repositório/branches, PRs, issues, Actions, timeline via notificações,
+segurança read-only, drift local × remoto), publicar o relatório como artifact
+e escrever **uma única issue** de auditoria (comenta se já existir aberta;
+nunca abre uma por semana). O agendamento é segunda 07:00 em
+America/Sao_Paulo — cron `0 10 * * 1` (07:00 + 3h = 10:00 UTC; sem horário de
+verão). `src/`, `tests/`, `scripts/`, `tools/` e `package.json` **intocados**;
+nenhuma capacidade MCP mudou. Recibo
+`reavaliacao_auditoria_semanal_github_261130`; capability nova `CAP-37`
+declarada `parcial`.
+
+| Superfície | Delta observado | Evidência |
+|---|---|---|
+| Coleta | `gh` + `jq`; coleta obrigatória que falha aborta com exit ≠ 0 (fail-closed); item sem permissão vira seção `NAO MEDIDO` | `.github/scripts/auditoria-semanal.sh` |
+| Publicação | artifact `relatorio/` + issue única por título; segunda execução comenta, não duplica | `.github/scripts/publicar-auditoria.sh` |
+| Agendamento | `schedule: 0 10 * * 1` + `workflow_dispatch`; permissões mínimas (`contents: read`, `issues: write`, `actions: read`, `pull-requests: read`, `security-events: read`) | `.github/workflows/auditoria-semanal.yml` |
+| Sintaxe | `bash -n` exit 0 nos dois scripts; YAML carrega com o cron e as permissões esperados | sessão (2026-11-30) |
+| Suíte | 107 arquivos, 1155 passed \| 4 skipped (1159), exit 0, 194 s | `npx vitest run` |
+| Limite | execução real por `workflow_dispatch` só é aceita com o workflow na branch default: prova completa depende do merge (decisão do dono) | limitação declarada |
+
 ## Reavaliação — documentação de record/replay no fiscal (2026-11-30, issue #54)
 
 Delta sobre `6155bb9`: `scripts/validate-flow-engine-boundary.mjs` passa a
@@ -2537,6 +2587,7 @@ R7 per-commit é exceção documentada; sem `.git` não há corroboração de di
 | CAP-34 | Help/schema/usage read-only por tool MCP (entrypoint + harness) | **comprovada** | `dist/index.js --describe/--schema/--usage` + `tests/tool-cli-entrypoint.test.ts` 4/4 |
 | CAP-35 | Recorrencia fiscal por fatos tipados | **comprovada** | 24 casos engine e schema MCP real; outros eixos fora do corte |
 | CAP-36 | Atribuicao fiscal auditavel em checkout compartilhado | **comprovada** | Seis cenarios MCP stdio em git-corroboration-commits.test.ts; origem semantica atestada pelo revisor |
+| CAP-37 | Auditoria semanal deterministica do GitHub (artifact + issue unica) | **parcial** | Workflow + scripts; bash -n/YAML locais; dispatch real pendente do merge |
 
 ## Mapa relacional estático
 

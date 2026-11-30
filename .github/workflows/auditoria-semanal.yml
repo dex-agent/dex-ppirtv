@@ -1,0 +1,68 @@
+name: Auditoria semanal
+
+# Auditoria automatica do GitHub: toda segunda 07:00 em America/Sao_Paulo.
+# GitHub Agenda SEMPRE em UTC: 07:00 BRT (UTC-3, sem DST) = 10:00 UTC.
+#   conta: 07:00 + 3h = 10:00 UTC  =>  cron '0 10 * * 1'
+#
+# Fronteira (Lei 1): o script MEDE e publica o deterministico; julgar o que e
+# grave e por que continua sendo do agente/dono. Escritas permitidas aqui:
+# artifact do run + UMA issue de auditoria (comenta se ja existir aberta).
+
+on:
+  schedule:
+    - cron: '0 10 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+  actions: read
+  pull-requests: read
+  security-events: read
+
+concurrency:
+  group: auditoria-semanal
+  cancel-in-progress: false
+
+jobs:
+  auditar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          # Historico completo: drift e ultimo commit de cada branch.
+          fetch-depth: 0
+
+      - name: Coletar (deterministico)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          GITHUB_RUN_ID: ${{ github.run_id }}
+          GITHUB_SERVER_URL: ${{ github.server_url }}
+        run: bash .github/scripts/auditoria-semanal.sh
+
+      - name: Publicar artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: auditoria-semanal-${{ github.run_id }}
+          path: relatorio/
+          retention-days: 90
+          if-no-files-found: warn
+
+      - name: Publicar issue unica
+        if: success()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          GITHUB_RUN_ID: ${{ github.run_id }}
+          GITHUB_SERVER_URL: ${{ github.server_url }}
+        run: bash .github/scripts/publicar-auditoria.sh
+
+      - name: Conferir fuso (prova da conversao UTC)
+        if: always()
+        run: |
+          echo "UTC agora:        $(date -u '+%Y-%m-%d %H:%M %Z')"
+          echo "Sao Paulo agora:  $(TZ=America/Sao_Paulo date '+%Y-%m-%d %H:%M %Z')"
+          echo "Cron declarado:   0 10 * * 1 (segunda 10:00 UTC = 07:00 America/Sao_Paulo)"

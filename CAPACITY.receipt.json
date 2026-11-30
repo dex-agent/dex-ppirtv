@@ -1,4 +1,33 @@
 {
+ "reavaliacao_matriz_cap37_261130": {
+  "date": "2026-11-30",
+  "scope": [
+   "CAPACITY.md",
+   "CAPACITY.receipt.json"
+  ],
+  "delta": "Sobre f2d8655: linha CAP-37 adicionada a matriz humana do CAPACITY.md. O teste tests/capacity-receipt.test.ts exige igualdade de IDs e de state entre o receipt e a matriz; o CI do run 46398938473 reprovou exatamente por falta dessa linha (CAP-37 so no receipt). Cura: linha '| CAP-37 | ... | **parcial** | ... |'. Prova: npx vitest run tests/capacity-receipt.test.ts -> 1/1 verde."
+ },
+ "reavaliacao_playbook_pos_napkin_auditoria_261130": {
+  "date": "2026-11-30",
+  "scope": [
+   "PLAYBOOK.md",
+   "PLAYBOOK.index.json",
+   "CAPACITY.md",
+   "CAPACITY.receipt.json"
+  ],
+  "delta": "Sobre 90a70b8: regen da projecao PLAYBOOK apos a entrada de 3 tropecos da auditoria no .agents/napkin.md (workflow_dispatch pre-merge exige o arquivo na default branch; gh api sem --slurp subestima contagem; receita slurp+flatten). Sem mudanca de codigo/teste; suite inalterada 1155|4 (1159)."
+ },
+ "reavaliacao_auditoria_semanal_github_261130": {
+  "date": "2026-11-30",
+  "scope": [
+   ".github/workflows/auditoria-semanal.yml",
+   ".github/scripts/auditoria-semanal.sh",
+   ".github/scripts/publicar-auditoria.sh",
+   "CAPACITY.md",
+   "CAPACITY.receipt.json"
+  ],
+  "delta": "Sobre 9aaa3e8: automação de auditoria semanal do GitHub (segunda 07:00 America/Sao_Paulo = cron '0 10 * * 1' UTC). Coleta determinística via gh+jq (repo, branches, tags/releases, PRs, issues, workflows, últimos 30 runs, alerts de segurança, secrets citados, drift); coleta obrigatória falha = exit != 0 (fail-closed); item sem permissão vira seção NAO MEDIDO. Publica artifact e UMA issue de auditoria (comenta se aberta; nunca uma por semana). Nenhum caminho de produto em src/tests/tools/scripts/package.json foi tocado. Prova: bash -n exit 0 nos dois scripts; YAML carrega com cron e permissions esperados; suíte completa 1155 passed | 4 skipped (1159), 107 arquivos, exit 0. Prova de execução real por workflow_dispatch fica pendente do merge (o GitHub só aceita dispatch de workflow presente na branch default)."
+ },
  "reavaliacao_issue54_record_replay_261130": {
   "date": "2026-11-30",
   "scope": [
@@ -993,10 +1022,10 @@
   ]
  },
  "objeto": "dex-PPIRTV - servidor MCP executor PPIRTV + launcher + dex-agent local",
- "fotografia_id": "2026-11-05-merge-pr7",
- "head": "125a7bc39d1593f92ede83b68b86b6e56f35355d",
- "tree_hash": "38a370c9e14d95c0404c4258a5c70e16a678af41",
- "generated_at": "2026-11-28T16:04:20Z",
+ "fotografia_id": "2026-11-30-auditoria-semanal-github",
+ "head": "f2d865561f3fdacb108f7b535f476e73fc8a4c67",
+ "tree_hash": "36cf033ef720928e88b7acb2df73aff305372f61",
+ "generated_at": "2026-11-30T10:23:25Z",
  "ambiente": "Windows Server; Node 24.16; workspace C:/CodexProjetos/dex-PPIRTV; MCP stdio local",
  "escopo": [
   "Capacidades acionaveis por consumidores: agente MCP, dono, casa"
@@ -1012,18 +1041,41 @@
   "src/",
   "tests/",
   "docs/guides/MCP_AGENT_QUICKSTART.md",
+  ".github/workflows/auditoria-semanal.yml",
+  ".github/scripts/",
   "CAPACITY.md"
  ],
  "suite": {
-  "passed": 1062,
+  "passed": 1155,
   "failed": 0,
   "skipped": 4,
-  "total": 1066,
-  "files": 93,
-  "command": "npx vitest run (sessao frente-B2 2026-11-22: base frente C 1060|4 (1064) + 2 its novos = 1062|4 (1066), 93 arq, exit 0)"
+  "total": 1159,
+  "files": 107,
+  "command": "npx vitest run (2026-11-30, sessao auditoria semanal: 107 arq, 1155|4 (1159), exit 0, 194.10s)"
  },
  "tools_count": 32,
  "capabilities": [
+  {
+   "id": "CAP-37",
+   "capability": "Auditoria semanal deterministica do GitHub publicada em artifact e issue unica",
+   "owner": ".github/workflows/auditoria-semanal.yml",
+   "consumer": "Dono e agentes de janela seguinte",
+   "trigger": "schedule '0 10 * * 1' (segunda 07:00 America/Sao_Paulo) ou workflow_dispatch",
+   "behavior": "Coleta repo/branches/tags/releases/PRs/issues/workflows/ultimos 30 runs/alerts/drift via gh+jq; falha de coleta obrigatoria aborta com exit != 0; item sem permissao entra em NAO MEDIDO; grava relatorio.json e relatorio.md, sobe artifact e comenta ou cria UMA issue de auditoria aberta.",
+   "oracle": "bash -n nos dois scripts + PyYAML no workflow; prova de execucao real por workflow_dispatch pendente do merge",
+   "evidence": [
+    ".github/workflows/auditoria-semanal.yml",
+    ".github/scripts/auditoria-semanal.sh",
+    ".github/scripts/publicar-auditoria.sh",
+    "bash -n exit 0 nos dois scripts; YAML carrega com cron '0 10 * * 1' e permissions esperados"
+   ],
+   "state": "parcial",
+   "limits": [
+    "Prova de execucao real depende do workflow existir na branch default; dispatch pre-merge nao e aceito pelo GitHub",
+    "Alerts de seguranca dependem da permissao security-events do GITHUB_TOKEN; sem ela viram NAO MEDIDO",
+    "Nao julga gravidade: entrega fatos para o agente/dono decidir"
+   ]
+  },
   {
    "id": "CAP-36",
    "capability": "Atribuicao fiscal auditavel em checkout compartilhado",
@@ -1588,6 +1640,7 @@
   }
  ],
  "limits": [
+  "Automacao de auditoria semanal (2026-11-30) nasce com prova parcial: bash -n, YAML e suite verde locais; execucao real por workflow_dispatch depende de merge na branch default.",
   "Fotografia de worktree sobre o HEAD 6fb2dae; nova medicao exige novo pedido.",
   "Gate valida contrato/registro; verdade semantica permanece com owner/oracle.",
   "R5 permanece decisao documentada; CAP-17 tem excecao per-commit 598ae5d.",
