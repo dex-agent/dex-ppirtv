@@ -10,7 +10,7 @@ mesma classe do `dcd05f0`, emendado em `af8b3fb`. Custo medido do passo:
 
 | Superfície | Delta observado | Evidência |
 |---|---|---|
-| Gate de commit | commit com tipo quebrado passa a ser ABORTADO; commit verde segue | prova RED: commit-controlado com erro de tipo abortado pelo gate; GREEN: commit real passa |
+| Gate de commit | commit com tipo quebrado passa a ser ABORTADO; commit verde segue; repositório sem script `check:types` recebe aviso de não aplicável (fixture mínima não quebra) | prova RED: commit-controlado com erro de tipo abortado pelo gate; GREEN: commit real passa; `tests/issue-0021-corte-c` 10/10 e os 3 testes que tocam o hook 78/78 |
 | Demais gates | inalterados | hook anterior preservado, só com o bloco novo |
 | TOOLSBOOK | sha do hook atualizado nas 3 fichas que o citam | `--check` exit 0 |
 | PLAYBOOK | regenerado no commit seguinte ao do gate, porque o `ACTIVE.md` mudou depois | `--check` FRESCO |

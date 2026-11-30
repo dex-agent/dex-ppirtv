@@ -28,13 +28,15 @@ node scripts/check-capacity.mjs --staged || exit 1
 # ABORTADO aqui. Escape declarado (P10): TYPES_CHECK_SKIP=1, com aviso.
 if [ "${TYPES_CHECK_SKIP:-}" = "1" ]; then
   echo "TYPES GATE: SKIP por TYPES_CHECK_SKIP=1 (declare o motivo na mensagem do commit)"
-else
+elif [ -f package.json ] && grep -q '"check:types"' package.json; then
   npm run --silent check:types || {
     echo "TYPES GATE FAIL: npm run check:types reprovou — corrija os tipos antes do commit."
     echo "  Causa historica: c17daf4 (S13) entrou com 11 erros TS2322 e o CI pegou depois."
     echo "  Diagnostico: npm run check:types"
     exit 1
   }
+else
+  echo "TYPES GATE (aviso): package.json sem script check:types — passo nao aplicavel neste repositorio (fixture/repo sem TS)"
 fi
 
 # PPIRTV-CRG-FRESH-GATE (GO do dono 2026-11-05: "nao depender da memoria — hook

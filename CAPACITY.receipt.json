@@ -10,7 +10,7 @@
    "CAPACITY.md",
    "CAPACITY.receipt.json"
   ],
-  "delta": "Sobre 186b71a: TYPES-DRIFT GATE no pre-commit — npm run check:types fail-closed antes dos gates lentos, escape declarado TYPES_CHECK_SKIP=1. Causa: o typecheck nao rodava no commit; c17daf4 (S13) entrou com 11 erros TS2322 e so o CI viu (run 46376370151), mesma classe do dcd05f0 emendado em af8b3fb. Custo medido: 4,7 s. Sha do hook atualizado nas 3 fichas do TOOLSBOOK. src/flow-engine.ts intocado. Prova: commit-controlado com erro de tipo abortado pelo gate; commit real verde. PLAYBOOK regenerado em commit seguinte porque o ACTIVE.md mudou depois do commit do gate."
+  "delta": "Sobre 186b71a: TYPES-DRIFT GATE no pre-commit — npm run check:types fail-closed antes dos gates lentos, escape declarado TYPES_CHECK_SKIP=1. Causa: o typecheck nao rodava no commit; c17daf4 (S13) entrou com 11 erros TS2322 e so o CI viu (run 46376370151), mesma classe do dcd05f0 emendado em af8b3fb. Custo medido: 4,7 s. Sha do hook atualizado nas 3 fichas do TOOLSBOOK. src/flow-engine.ts intocado. Prova: commit-controlado com erro de tipo abortado pelo gate; commit real verde. Emenda: o gate declara-se nao aplicavel quando o repo nao declara o script check:types (fixture minima do teste do hook nao quebra); testes que tocam o hook 78/78. PLAYBOOK regenerado em commit seguinte porque o ACTIVE.md mudou depois do commit do gate."
  },
  "reavaliacao_tipos_porteira_s13_261130": {
   "date": "2026-11-30",
