@@ -13,6 +13,7 @@ mesma classe do `dcd05f0`, emendado em `af8b3fb`. Custo medido do passo:
 | Gate de commit | commit com tipo quebrado passa a ser ABORTADO; commit verde segue | prova RED: commit-controlado com erro de tipo abortado pelo gate; GREEN: commit real passa |
 | Demais gates | inalterados | hook anterior preservado, só com o bloco novo |
 | TOOLSBOOK | sha do hook atualizado nas 3 fichas que o citam | `--check` exit 0 |
+| PLAYBOOK | regenerado no commit seguinte ao do gate, porque o `ACTIVE.md` mudou depois | `--check` FRESCO |
 
 ## Reavaliação — tipos da porteira S13 (2026-11-30)
 
