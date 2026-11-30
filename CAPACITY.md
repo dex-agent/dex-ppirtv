@@ -1,3 +1,26 @@
+## Reavaliação — automação de auditoria semanal do GitHub (2026-11-30)
+
+Delta sobre `9aaa3e8`: nasce o workflow `Auditoria semanal` com dois scripts
+determinísticos em `.github/scripts/`. Escopo: medir as 7 frentes do GitHub
+(repositório/branches, PRs, issues, Actions, timeline via notificações,
+segurança read-only, drift local × remoto), publicar o relatório como artifact
+e escrever **uma única issue** de auditoria (comenta se já existir aberta;
+nunca abre uma por semana). O agendamento é segunda 07:00 em
+America/Sao_Paulo — cron `0 10 * * 1` (07:00 + 3h = 10:00 UTC; sem horário de
+verão). `src/`, `tests/`, `scripts/`, `tools/` e `package.json` **intocados**;
+nenhuma capacidade MCP mudou. Recibo
+`reavaliacao_auditoria_semanal_github_261130`; capability nova `CAP-37`
+declarada `parcial`.
+
+| Superfície | Delta observado | Evidência |
+|---|---|---|
+| Coleta | `gh` + `jq`; coleta obrigatória que falha aborta com exit ≠ 0 (fail-closed); item sem permissão vira seção `NAO MEDIDO` | `.github/scripts/auditoria-semanal.sh` |
+| Publicação | artifact `relatorio/` + issue única por título; segunda execução comenta, não duplica | `.github/scripts/publicar-auditoria.sh` |
+| Agendamento | `schedule: 0 10 * * 1` + `workflow_dispatch`; permissões mínimas (`contents: read`, `issues: write`, `actions: read`, `pull-requests: read`, `security-events: read`) | `.github/workflows/auditoria-semanal.yml` |
+| Sintaxe | `bash -n` exit 0 nos dois scripts; YAML carrega com o cron e as permissões esperados | sessão (2026-11-30) |
+| Suíte | 107 arquivos, 1155 passed \| 4 skipped (1159), exit 0, 194 s | `npx vitest run` |
+| Limite | execução real por `workflow_dispatch` só é aceita com o workflow na branch default: prova completa depende do merge (decisão do dono) | limitação declarada |
+
 ## Reavaliação — documentação de record/replay no fiscal (2026-11-30, issue #54)
 
 Delta sobre `6155bb9`: `scripts/validate-flow-engine-boundary.mjs` passa a
