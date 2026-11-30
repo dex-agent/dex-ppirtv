@@ -21,6 +21,22 @@ python -B tools/playbook/generate-playbook.py --repo . --check || exit 1
 # CAPACITY.md re-evaluation staged in the same commit.
 node scripts/check-capacity.mjs --staged || exit 1
 
+# TYPES-DRIFT GATE (GO do dono 2026-11-30: "sintoma ou causa incendaria?"):
+# o typecheck nao rodava no commit — c17daf4 (S13) entrou com 11 erros TS2322 e
+# so o CI viu (run 46376370151); mesma classe do dcd05f0, emendado em af8b3fb.
+# Custo medido do passo: 4,7 s. Fail-closed: commit com tipo quebrado e
+# ABORTADO aqui. Escape declarado (P10): TYPES_CHECK_SKIP=1, com aviso.
+if [ "${TYPES_CHECK_SKIP:-}" = "1" ]; then
+  echo "TYPES GATE: SKIP por TYPES_CHECK_SKIP=1 (declare o motivo na mensagem do commit)"
+else
+  npm run --silent check:types || {
+    echo "TYPES GATE FAIL: npm run check:types reprovou — corrija os tipos antes do commit."
+    echo "  Causa historica: c17daf4 (S13) entrou com 11 erros TS2322 e o CI pegou depois."
+    echo "  Diagnostico: npm run check:types"
+    exit 1
+  }
+fi
+
 # PPIRTV-CRG-FRESH-GATE (GO do dono 2026-11-05: "nao depender da memoria — hook
 # que cobra o gate pra seguir"): todo commit que toca codigo (src/tests/scripts)
 # atualiza o banco estrutural CRG no mesmo instante — ninguem "esquece" porque o

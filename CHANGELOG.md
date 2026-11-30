@@ -8,6 +8,12 @@ escopo, evidencias e lacunas quando existirem.
 
 ## [Unreleased] - 2026-07-28
 
+- **Gate de tipos no commit (2026-11-30)**: o `pre-commit` passa a rodar
+  `npm run check:types` (4,7 s) e aborta commit com tipo quebrado. Motivo
+  medido: o commit do S13 (`c17daf4`) entrou com 11 erros de tipo e só o CI
+  viu — mesma classe de um commit anterior emendado em `af8b3fb`. Escape
+  declarado: `TYPES_CHECK_SKIP=1`.
+
 - **Renome do agente de planejamento (2026-11-30)**: o identificador
   `sprinter` passa a ser `paula-planeja-spt` em todo o código, testes,
   instruções e catálogo do repo, alinhando o nome ao que os contratos GOAL já

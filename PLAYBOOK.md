@@ -4,7 +4,7 @@ description: "Regras de decisao e procedimentos deste projeto - projecao gerada 
 type: playbook
 generated_by: "tools/playbook/generate-playbook.py"
 authority: derived_projection
-sources_revision: "sha256:947d180cff656a1b9232fd6f296028f0a807166608cb035860dccf0aff244bba"
+sources_revision: "sha256:0e8608ed123abedb14efcaa0892d0cc5ce4548830b4ab2d9141693e20458840d"
 sent_revision: "sha256:4168c941ed6490071348f65b62ea8abab2c9d42238f2726d6e3042c5986d82e0"
 do_not_edit: true
 ---
@@ -57,7 +57,7 @@ Destinatario do projeto: `--check-sent` valida as fontes enviadas neste clone.
 | `docs/PLAYBOOK-RULES.md` | `0230fe2800fb45c04483fc36a3eb8c081fba33d05e0d788a3bdb5bb308feb7ad` | sim |
 | `AGENTS.md` | `e6bf035c254bd94c7480b404b071c8696e37b16b788c83bd3986e13dc210e3f9` | nao |
 | `.agents/napkin.md` | `ef0599140f79c0b583648fc2786f21876ee944520c0f1e94012eb0ffabdaec65` | nao |
-| `.agents/PLAN-TASKS/ACTIVE.md` | `8464c7847fe2a9dc276f5f802a50907a39eaea1b8bb8b58350b9b460077cf2ae` | nao |
+| `.agents/PLAN-TASKS/ACTIVE.md` | `6770da80caf4598e9164b6bf6f69aa19dc84049aecd4f826151d9e01674902f8` | nao |
 
 ## Superficie enviada vs local
 

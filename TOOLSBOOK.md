@@ -350,7 +350,7 @@ D-50+ (gate TOOLSBOOK reaparelhado ao contrato v2 nesta sessao)
 - cura TRACKER-0011 (2026-11-16, D-52 A-00): comentario do gate de duplicacao cita a dona real do motor medir-duplicacao.py (dex-complexidade-ciclomatica) — 1 linha, zero mudanca de comportamento
 
 **Fontes examinadas:**
-- `tools/playbook/hooks/pre-commit` — SHA256 `166f25ab958dfb20aa9e74481fab739b1fba4f7a60c21b995504b02c961d9b61`
+- `tools/playbook/hooks/pre-commit` — SHA256 `727dd892a4830b77fe5237c950b386c066abd8c0be7e4ddd85594a49071b5b9c`
 
 ## post-merge-paridade
 
@@ -983,7 +983,7 @@ sem mudanca prevista
 - owner: skill code-review-graph (registry) | locator: code-review-graph no PATH | revision: nao pinada (lacuna declarada) | evidence: hook pre-commit l.24-31 chama e confere exit; banco .agents/CODE-REVIEW-GRAPH
 
 **Fontes examinadas:**
-- `tools/playbook/hooks/pre-commit` — SHA256 `166f25ab958dfb20aa9e74481fab739b1fba4f7a60c21b995504b02c961d9b61`
+- `tools/playbook/hooks/pre-commit` — SHA256 `727dd892a4830b77fe5237c950b386c066abd8c0be7e4ddd85594a49071b5b9c`
 
 ## dex-toolsbook-motor
 
@@ -1032,7 +1032,7 @@ ISSUE-LOCAL-0010 (pinar versao da skill na frota)
 - owner: skill dex-toolsbook (registry ~/.agents/skills) | locator: ~/.agents/skills/dex-toolsbook/scripts/toolsbook.py | revision: contrato v2 working_tree do registry (sem pin — ISSUE-LOCAL-0010) | evidence: este TOOLSBOOK.json passa no --check
 
 **Fontes examinadas:**
-- `tools/playbook/hooks/pre-commit` — SHA256 `166f25ab958dfb20aa9e74481fab739b1fba4f7a60c21b995504b02c961d9b61`
+- `tools/playbook/hooks/pre-commit` — SHA256 `727dd892a4830b77fe5237c950b386c066abd8c0be7e4ddd85594a49071b5b9c`
 
 ## spt-preflight
 

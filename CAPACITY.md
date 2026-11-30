@@ -1,3 +1,19 @@
+## Reavaliação — gate de tipos no pre-commit (2026-11-30)
+
+Delta sobre `186b71a`: `tools/playbook/hooks/pre-commit` ganha o TYPES-DRIFT
+GATE — `npm run check:types` fail-closed, antes dos gates lentos, com escape
+declarado `TYPES_CHECK_SKIP=1`. Causa: o typecheck não rodava no commit;
+`c17daf4` (S13) entrou com 11 erros TS2322 e só o CI viu (run 46376370151),
+mesma classe do `dcd05f0`, emendado em `af8b3fb`. Custo medido do passo:
+4,7 s. `src/flow-engine.ts` INTOCADO. Recibo
+`reavaliacao_gate_tipos_precommit_261130`.
+
+| Superfície | Delta observado | Evidência |
+|---|---|---|
+| Gate de commit | commit com tipo quebrado passa a ser ABORTADO; commit verde segue | prova RED: commit-controlado com erro de tipo abortado pelo gate; GREEN: commit real passa |
+| Demais gates | inalterados | hook anterior preservado, só com o bloco novo |
+| TOOLSBOOK | sha do hook atualizado nas 3 fichas que o citam | `--check` exit 0 |
+
 ## Reavaliação — tipos da porteira S13 (2026-11-30)
 
 Delta sobre `d2fbb3e`: `tests/spt-kit-porteira-repertorio.test.ts` recebe o tipo
