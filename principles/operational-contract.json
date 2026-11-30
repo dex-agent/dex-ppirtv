@@ -1,8 +1,8 @@
 {
   "version": "1.0",
-  "numeric_version": 11,
-  "principles_revision": "2026-08-23.1",
-  "updated_at": "2026-08-23",
+  "numeric_version": 12,
+  "principles_revision": "2026-11-24.1",
+  "updated_at": "2026-11-24",
   "source": "principles/PRINCIPLES.md",
   "canonical_source": "$env:USERPROFILE\\.agents\\memories\\principles\\PRINCIPLES.md",
   "canonical_contract": "$env:USERPROFILE\\.agents\\memories\\principles\\operational-contract.json",

@@ -1,8 +1,8 @@
 # Principios do dex-PPIRTV
 
 Status: vigente
-Principles-Revision: `2026-08-23.1`
-Last-Updated: `2026-08-23`
+Principles-Revision: `2026-11-24.1`
+Last-Updated: `2026-11-24`
 Canonical-Source: `$env:USERPROFILE\.agents\memories\principles\PRINCIPLES.md`
 Canonical-Repo-Copy: `C:\CodexProjetos\dex-PPIRTV\principles\PRINCIPLES.md`
 Sync-Rule: depois de alterar a fonte global, sincronizar a copia do repo e validar hash ou diff.

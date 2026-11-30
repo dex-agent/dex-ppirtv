@@ -1,3 +1,19 @@
+## Reavaliação — metadado de revisão dos princípios (2026-11-30)
+
+Delta sobre `c17daf4`: só metadados de revisão, nos dois lados. O P12 entrou em
+`81972ee` (25/11; revisão de 24/11) sem atualizar os campos que o
+`PRINCIPLES_SYNC_CONTRACT` exige: `Principles-Revision`/`Last-Updated` em
+`PRINCIPLES.md` e `principles_revision`/`updated_at` em
+`operational-contract.json` continuavam `2026-08-23.1`/`2026-08-23`. Foram
+atualizados para `2026-11-24.1`/`2026-11-24`, com `numeric_version` 11 → 12
+(convenção observada no histórico). Nenhum arquivo de `src/`, `tests/` ou
+`scripts/` tocado. Recibo `reavaliacao_metadado_revisao_principios_261130`.
+
+| Superfície | Delta observado | Evidência |
+|---|---|---|
+| 36 capacidades | inalteradas: metadado de documentação, sem mudança de regra | `npm run audit:canonical` exit 0 com os 4 pares iguais; os dois JSON parseiam |
+| Playbook | em dia | `generate-playbook.py --repo . --check`: FRESCO |
+
 ## Reavaliação — porteira de repertório S13 no spt-kit (2026-11-28)
 
 > Delta sobre `125a7bc`. TOCA `spt-kit/` (porteira nova + S13 no preflight + RULES/GUIA) e `tests/` (+1 suíte). `src/` INTOCADO.
