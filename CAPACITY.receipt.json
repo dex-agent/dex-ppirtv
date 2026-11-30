@@ -1,4 +1,17 @@
 {
+ "reavaliacao_issue54_record_replay_261130": {
+  "date": "2026-11-30",
+  "scope": [
+   "scripts/validate-flow-engine-boundary.mjs",
+   "TOOLSBOOK.json",
+   "TOOLSBOOK.md",
+   "TOOLSBOOK.index.md",
+   "CHANGELOG.md",
+   "CAPACITY.md",
+   "CAPACITY.receipt.json"
+  ],
+  "delta": "Sobre 6155bb9 (issue #54): o fiscal declara em --schema (chave record_replay) e em --help que record/replay e API JS (cwd + chamada da API), nao flag CLI, alinhando a documentacao ao contrato que removeu --cwd (#38). So documentacao; nenhuma regra de validacao mudou. Sha da fonte atualizado na ficha do TOOLSBOOK. Prova: --schema e --help respondem; 7 arquivos de teste que tocam o fiscal verdes; toolsbook --check exit 0."
+ },
  "reavaliacao_gate_tipos_precommit_261130": {
   "date": "2026-11-30",
   "scope": [

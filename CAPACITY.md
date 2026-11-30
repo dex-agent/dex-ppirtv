@@ -1,3 +1,18 @@
+## Reavaliação — documentação de record/replay no fiscal (2026-11-30, issue #54)
+
+Delta sobre `6155bb9`: `scripts/validate-flow-engine-boundary.mjs` passa a
+declarar, em `--schema` (chave `record_replay`) e em `--help`, que record/replay
+é API JS (cwd + chamada da API), não flag CLI — alinhando a documentação ao
+contrato que removeu `--cwd` (#38). Só documentação: nenhuma regra de validação
+mudou. Sha da fonte atualizado na ficha do TOOLSBOOK. Recibo
+`reavaliacao_issue54_record_replay_261130`.
+
+| Superfície | Delta observado | Evidência |
+|---|---|---|
+| Fiscal do motor | `--schema` e `--help` passam a responder a pergunta de record/replay | `node scripts/validate-flow-engine-boundary.mjs --schema` (chave presente) e `--help` |
+| Regra de validação | inalterada | os 7 arquivos de teste que tocam o fiscal |
+| TOOLSBOOK | sha da fonte atualizado | `--check` exit 0 |
+
 ## Reavaliação — gate de tipos no pre-commit (2026-11-30)
 
 Delta sobre `186b71a`: `tools/playbook/hooks/pre-commit` ganha o TYPES-DRIFT

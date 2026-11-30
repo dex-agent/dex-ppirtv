@@ -8,6 +8,11 @@ escopo, evidencias e lacunas quando existirem.
 
 ## [Unreleased] - 2026-07-28
 
+- **Documentação do fiscal do motor (2026-11-30, issue #54)**: o `--schema` e a
+  ajuda do `validate-flow-engine-boundary` passam a dizer que record/replay é
+  API JS (cwd + chamada), não flag CLI — alinhando com o contrato que removeu
+  `--cwd`.
+
 - **Gate de tipos no commit (2026-11-30)**: o `pre-commit` passa a rodar
   `npm run check:types` (4,7 s) e aborta commit com tipo quebrado. Motivo
   medido: o commit do S13 (`c17daf4`) entrou com 11 erros de tipo e só o CI

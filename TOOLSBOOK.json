@@ -394,7 +394,7 @@
         "mutacao de sessao 2026-11-23: M1 revisao ignorada, M2/M3 redirect sem versionado, M4 cadeia pelo ultimo record -> 4 PEGA, 0 sobrevivente"
       ],
       "sources": {
-        "scripts/validate-flow-engine-boundary.mjs": "6d291fb3316a16e289b0647a3b28dba199854d2ccf29303289d453a790ee838f"
+        "scripts/validate-flow-engine-boundary.mjs": "9d01308be426ae92b6e0a9ad124d161d72b9f91761cd13fd3007208300ba0f9d"
       }
     },
     {
