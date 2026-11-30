@@ -1,4 +1,12 @@
 {
+ "reavaliacao_matriz_cap37_261130": {
+  "date": "2026-11-30",
+  "scope": [
+   "CAPACITY.md",
+   "CAPACITY.receipt.json"
+  ],
+  "delta": "Sobre f2d8655: linha CAP-37 adicionada a matriz humana do CAPACITY.md. O teste tests/capacity-receipt.test.ts exige igualdade de IDs e de state entre o receipt e a matriz; o CI do run 46398938473 reprovou exatamente por falta dessa linha (CAP-37 so no receipt). Cura: linha '| CAP-37 | ... | **parcial** | ... |'. Prova: npx vitest run tests/capacity-receipt.test.ts -> 1/1 verde."
+ },
  "reavaliacao_playbook_pos_napkin_auditoria_261130": {
   "date": "2026-11-30",
   "scope": [
@@ -1015,9 +1023,9 @@
  },
  "objeto": "dex-PPIRTV - servidor MCP executor PPIRTV + launcher + dex-agent local",
  "fotografia_id": "2026-11-30-auditoria-semanal-github",
- "head": "90a70b8103562a98fd857c7ed4dad8c0afebe00f",
- "tree_hash": "a2554ce314904c853a1dfe1321f479d555c442c3",
- "generated_at": "2026-11-30T10:21:24Z",
+ "head": "f2d865561f3fdacb108f7b535f476e73fc8a4c67",
+ "tree_hash": "36cf033ef720928e88b7acb2df73aff305372f61",
+ "generated_at": "2026-11-30T10:23:25Z",
  "ambiente": "Windows Server; Node 24.16; workspace C:/CodexProjetos/dex-PPIRTV; MCP stdio local",
  "escopo": [
   "Capacidades acionaveis por consumidores: agente MCP, dono, casa"

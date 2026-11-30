@@ -1,3 +1,17 @@
+## Reavaliação — matriz humana de CAP-37 (2026-11-30)
+
+Delta sobre `f2d8655`: a capability `CAP-37` entrou no
+`CAPACITY.receipt.json`, mas faltou a linha correspondente na matriz humana
+deste `CAPACITY.md`. O CI do run `46398938473` reprovou em
+`tests/capacity-receipt.test.ts` (IDs e `state` do receipt devem ser iguais aos
+da matriz). Cura: linha `| CAP-37 | … | **parcial** | … |` adicionada.
+Recibo `reavaliacao_matriz_cap37_261130`.
+
+| Superfície | Delta observado | Evidência |
+|---|---|---|
+| Matriz humana | linha `CAP-37` no estado `parcial` | `CAPACITY.md` (tabela de capabilities) |
+| Prova | teste de consistência receipt × matriz verde | `npx vitest run tests/capacity-receipt.test.ts` |
+
 ## Reavaliação — regen PLAYBOOK pós-tropeços da auditoria (2026-11-30)
 
 Delta sobre `90a70b8`: a projeção PLAYBOOK foi regenerada porque
@@ -2573,6 +2587,7 @@ R7 per-commit é exceção documentada; sem `.git` não há corroboração de di
 | CAP-34 | Help/schema/usage read-only por tool MCP (entrypoint + harness) | **comprovada** | `dist/index.js --describe/--schema/--usage` + `tests/tool-cli-entrypoint.test.ts` 4/4 |
 | CAP-35 | Recorrencia fiscal por fatos tipados | **comprovada** | 24 casos engine e schema MCP real; outros eixos fora do corte |
 | CAP-36 | Atribuicao fiscal auditavel em checkout compartilhado | **comprovada** | Seis cenarios MCP stdio em git-corroboration-commits.test.ts; origem semantica atestada pelo revisor |
+| CAP-37 | Auditoria semanal deterministica do GitHub (artifact + issue unica) | **parcial** | Workflow + scripts; bash -n/YAML locais; dispatch real pendente do merge |
 
 ## Mapa relacional estático
 
