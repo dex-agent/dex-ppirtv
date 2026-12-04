@@ -1,0 +1,4 @@
+fixture ISSUE-LOCAL-0212 (C-03..C-06): workspace SEM Trilho.
+O modo nascimento da porteira (spt-kit/porteira-repertorio.mjs --nascimento --passos 3)
+deve rejeitar de forma tipada `trilho_ausente` com caminho esperado
+.agents/PLAN-TASKS/YYYY-MM-DD-<slug>.md e comando de cura nao vazio.

@@ -1,6 +1,9 @@
 #!/usr/bin/env node
 // preflight SPT v3 — checks S00..S13: regras R1-R09 (S01..S08, S11), anti-drift S09, shape S10, abertura S12 (R19), repertorio S13 (porteira dex.repertorio.spt.v1) — forma local; spt_validate MCP permanece a autoridade. S10 inclui a rejeição do MOTOR quando o build está ao lado do kit (paridade, GitHub #51).
-// Uso: node preflight.mjs <spt.md> | node preflight.mjs --checksum <molde.md>
+// Uso: node preflight.mjs <spt.md> | node preflight.mjs --checksum <molde.md> | node preflight.mjs --trabalho <n> [--workspace <ws> [trilho.md]]
+// --trabalho (ISSUE-LOCAL-0212): expoe o gate de NASCIMENTO — trabalho de 3+ passos
+// sem Trilho SPT v3 registryado vira achado S13 nomeando trilho_ausente; leitura
+// ou 1-2 passos (--trabalho <3) segue isento. O sinal de passos e declarado, nunca inferido.
 import { existsSync, readFileSync } from "node:fs";
 import { createHash } from "node:crypto";
 import { parseDocument } from "yaml";
@@ -14,16 +17,19 @@ const PRE_FLIGHT_DOC = {
   name: "spt-kit preflight.mjs",
   usage: [
     "node preflight.mjs <spt.md>",
-    "node preflight.mjs --checksum <molde.md>"
+    "node preflight.mjs --checksum <molde.md>",
+    "node preflight.mjs --trabalho <n> [--workspace <ws> [trilho.md]]"
   ],
   schema: {
     contract: "dex.spt.preflight.doc.v1",
-    checks: "S00..S13 (forma local; spt_validate MCP permanece a autoridade)",
+    checks: "S00..S13 (forma local; spt_validate MCP permanece a autoridade); --trabalho expoe o gate de nascimento (ISSUE-LOCAL-0212)",
+    trabalho: "n inteiro; n < 3 = isento (leitura ou 1-2 passos nao nasce Trilho, exit 0); n >= 3 cobra Trilho SPT v3 registryado via porteira --nascimento e traduz a recusa em achado S13 (trilho_ausente / forma_invalida / trilho_sha256 / sem_recibo / recibo_reprovado)",
     exit: "0 = achados=0; 1 = achados>0"
   },
   examples: [
     "node preflight.mjs .agents/PLAN-TASKS/2026-10-31-meu-trilho.md",
-    "node preflight.mjs --checksum MOLDE.md"
+    "node preflight.mjs --checksum MOLDE.md",
+    "node preflight.mjs --trabalho 3 --workspace C:/Users/Administrator/.agents/skills"
   ]
 };
 const DOC_FLAGS = { "--help": "help", "-h": "help", "--schema": "schema", "--usage": "usage" };
@@ -196,6 +202,45 @@ if (args[0] === "--checksum") {
   const m = schm.match(/MOLDE\.md sha256:([0-9a-f]{64})/);
   if (!m) add("S09", "registro de checksum ausente no SCHEMA/dex.spt.v3.schm.md");
   else if (m[1] !== sha) add("S09", `checksum divergente: arquivo ${sha.slice(0, 12)} x registro ${m[1].slice(0, 12)}`);
+} else if (args[0] === "--trabalho") {
+  // --trabalho <n> (ISSUE-LOCAL-0212): expoe o gate de NASCIMENTO. O sinal de
+  // passos e DECLARADO pela sessao (risco: heuristica de texto gera falso
+  // positivo — mitigacao do Trilho: declaracao explicita pela flag); a
+  // maquina cobra a forma via porteira --nascimento e traduz a recusa em achado S13.
+  const n = Number(args[1]);
+  if (!Number.isInteger(n) || n < 1) {
+    console.error("uso: node preflight.mjs --trabalho <n> [--workspace <ws> [trilho.md]]");
+    process.exit(2);
+  }
+  if (n < 3) {
+    console.log(`preflight --trabalho ${n}: isento (leitura ou 1-2 passos nao nasce Trilho) — achados=0`);
+    process.exit(0);
+  }
+  const iWs = args.indexOf("--workspace");
+  const ws = iWs >= 0 && args[iWs + 1] ? args[iWs + 1] : process.cwd();
+  const trilhoSug = args.find((a, i) => i > 0 && a.endsWith(".md") && !a.startsWith("-") && a !== ws && !(iWs >= 0 && i === iWs + 1));
+  const porteiraUrl = new URL("./porteira-repertorio.mjs", import.meta.url);
+  if (!existsSync(porteiraUrl)) {
+    // kit PARCIAL (mesmo padrao da paridade do motor, GitHub #51): declara,
+    // nunca finge cobranca.
+    add("S13", `gate de nascimento desligado: porteira-repertorio.mjs ausente ao lado do preflight — kit parcial (declaracao, nao prova); copie o spt-kit inteiro para cobrar trabalho de ${n}+ passos`);
+  } else {
+    const argvNas = ["--nascimento", "--passos", String(n), "--workspace", ws];
+    if (trilhoSug) argvNas.push(trilhoSug);
+    const r = spawnSync(process.execPath, [porteiraUrl.pathname.replace(/^\/([A-Za-z]:)/, "$1"), ...argvNas], { encoding: "utf8", env: process.env });
+    if (r.status === 0) {
+      console.log(`preflight --trabalho ${n}: gate de nascimento OK (${String(r.stdout || "").trim().split("\n")[0]})`);
+    } else {
+      const bruto = String(r.stdout || r.stderr || "");
+      const mR = bruto.match(/"rejeicao"\s*:\s*"([a-z_]+)"/);
+      const nome = mR ? mR[1] : `porteira saiu com exit ${r.status}`;
+      const esperado = ws.replace(/\\/g, "/") + "/.agents/PLAN-TASKS/YYYY-MM-DD-slug.md";
+      add("S13", `trabalho de ${n}+ passos sem Trilho SPT v3 registryado — reject ${nome} (trilho_ausente${nome === "trilho_ausente" ? "" : "+forma/recibo"}): esperado ${esperado}; rota: node spt-kit/porteira-repertorio.mjs --nascimento --passos ${n} --workspace ${ws}`);
+    }
+  }
+  console.log(`preflight: achados=${achados.length}`);
+  for (const a of achados) console.log(a);
+  process.exit(achados.length ? 1 : 0);
 } else if (args[0]) {
   const d = loadFront(args[0]);
   if (d) { checkRequiredShape(d); checkGraph(d); }

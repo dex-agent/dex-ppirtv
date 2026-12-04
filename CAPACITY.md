@@ -1,3 +1,25 @@
+## Reavaliação — Trilho de nascimento SPT 0212 (2026-12-04)
+
+Delta sobre `caedd55`: a frente 0212 tornou o check S13 da porteira de repertório
+capaz de distinguir um Trilho em `RASCUNHO` de um Trilho que **nasce** com 3+
+passos materiais. Entraram o schema `dex.spt.v3`, o `MOLDE`, as fixtures
+`sem-trilho`/`trilho-pago` com verificador stub, a lógica em
+`porteira-repertorio.mjs` + `preflight.mjs`, a suíte
+`tests/spt-kit-porteira-nascimento.test.ts` e a porta de configuração do
+workflow de manutenção. **Nenhuma capability nova entra na matriz**: as 37 ids e
+os 37 `state` seguem idênticos ao receipt — o teste
+`tests/capacity-receipt.test.ts` exige essa igualdade. Suíte viva nesta janela:
+`npx vitest run` → 108 arquivos, 1170 passed | 4 skipped (1174), exit 0,
+283,84 s. Recibo `reavaliacao_trilho_nascimento_spt_0212_261204`.
+
+| Superfície | Delta observado | Evidência |
+|---|---|---|
+| Porteira S13 | modo de nascimento passa a cobrar Trilho para trabalho de 3+ passos | `spt-kit/porteira-repertorio.mjs`, `spt-kit/preflight.mjs` |
+| Schema e molde | `dex.spt.v3` + `MOLDE.md` com YAML na linha 1 e `uncertainties >= 1` | `SCHEMA/dex.spt.v3.schm.md`, `spt-kit/MOLDE.md` |
+| Fixtures | casos `sem-trilho` e `trilho-pago` com verificador stub | `spt-kit/fixtures/nascimento/` |
+| Suíte | 15 casos novos; repo 108/1170\|4 (1174) exit 0 | `tests/spt-kit-porteira-nascimento.test.ts`, `npx vitest run` |
+| Matriz CAPACITY | 37 capabilities, mesmos ids e estados — sem re-foto de capability | `tests/capacity-receipt.test.ts` |
+
 ## Reavaliação — matriz humana de CAP-37 (2026-11-30)
 
 Delta sobre `f2d8655`: a capability `CAP-37` entrou no

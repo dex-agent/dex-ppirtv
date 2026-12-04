@@ -6,6 +6,13 @@ Regras: `RULES.md` (R1-R09). Ordem e gate: `GUIA.md`. Copie o BLOCO YAML abaixo
 NAO faz parte do trilho (copiar o arquivo integral gera S00). Preencha cada
 marcador com UMA linha e rode o preflight antes de qualquer goal_start.
 
+Nascimento (ISSUE-LOCAL-0212): trabalho de 3+ PASSOS nasce Trilho — a sessao
+declara o sinal com `node spt-kit/preflight.mjs --trabalho <n> --workspace <ws>`,
+que cobra por escrito o Trilho registryado via `node spt-kit/porteira-repertorio.mjs
+--nascimento --passos <n> --workspace <ws>` (reject tipado `trilho_ausente` com
+comando de cura). Leitura e 1-2 passos seguem isentos (`--somente-leitura`,
+`--passos <3`).
+
 ---
 dex_contract: spt
 version: 3

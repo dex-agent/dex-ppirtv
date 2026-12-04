@@ -1022,11 +1022,11 @@
   ]
  },
  "objeto": "dex-PPIRTV - servidor MCP executor PPIRTV + launcher + dex-agent local",
- "fotografia_id": "2026-11-30-auditoria-semanal-github",
- "head": "f2d865561f3fdacb108f7b535f476e73fc8a4c67",
- "tree_hash": "36cf033ef720928e88b7acb2df73aff305372f61",
- "generated_at": "2026-11-30T10:23:25Z",
- "ambiente": "Windows Server; Node 24.16; workspace C:/CodexProjetos/dex-PPIRTV; MCP stdio local",
+ "fotografia_id": "2026-12-04-nascimento-spt-0212",
+ "head": "caedd55794017aea61e244d1466385c6e45ce264",
+ "tree_hash": "630fde777a57a169e2d2a19f239dfd4a89db4fba",
+ "generated_at": "2026-12-04T17:55:00Z",
+ "ambiente": "Windows Server; Node 24.16; workspace C:/CodexProjetos/dex-PPIRTV; MCP stdio local; reavaliacao viva 2026-12-04 (suite 283.84s)",
  "escopo": [
   "Capacidades acionaveis por consumidores: agente MCP, dono, casa"
  ],
@@ -1046,12 +1046,12 @@
   "CAPACITY.md"
  ],
  "suite": {
-  "passed": 1155,
+  "passed": 1170,
   "failed": 0,
   "skipped": 4,
-  "total": 1159,
-  "files": 107,
-  "command": "npx vitest run (2026-11-30, sessao auditoria semanal: 107 arq, 1155|4 (1159), exit 0, 194.10s)"
+  "total": 1174,
+  "files": 108,
+  "command": "npx vitest run (2026-12-04, janela 0212: 108 arq, 1170|4 (1174), exit 0, 283.84s)"
  },
  "tools_count": 32,
  "capabilities": [
@@ -2531,5 +2531,25 @@
    "CAPACITY.receipt.json"
   ],
   "delta": "Sobre 125a7bc: check S13 novo no preflight — porteira de repertorio dex.repertorio.spt.v1 (ISSUE-LOCAL-0157 do registry, GO do dono 261128). Recibo vinculado por trilho_sha256 (sha256 dos bytes, mesmo algoritmo de sha256SptDocument), cobrado quando o Trilho sai de RASCUNHO; 4 perguntas tipadas (oraculo opcional com justificativa; tropeços previstos; consulta ao TOOLSBOOK por execucao + desafio de linha derivado do sha do Trilho). Logica no irmao spt-kit/porteira-repertorio.mjs (triade documental, --molde, --desafio, --conferir; fail-closed: verificador ausente reprova); kit parcial = nota declarada (mesmo padrao da paridade #51). Banner sobe para S00..S13. src/ INTOCADO. Medido: suite da porteira 10/10; banner+paridade+porteira 26/26; npm run check exit 0."
+ },
+ "reavaliacao_trilho_nascimento_spt_0212_261204": {
+  "date": "2026-12-04",
+  "scope": [
+   "SCHEMA/dex.spt.v3.schm.md",
+   "spt-kit/MOLDE.md",
+   "spt-kit/fixtures/nascimento/sem-trilho/LEIA-ME.txt",
+   "spt-kit/fixtures/nascimento/stub-verificador.py",
+   "spt-kit/fixtures/nascimento/trilho-pago/TOOLSBOOK.index.md",
+   "spt-kit/fixtures/nascimento/trilho-pago/dex-testemunha/scripts/verificar-recibo.py",
+   "spt-kit/porteira-repertorio.mjs",
+   "spt-kit/preflight.mjs",
+   "tests/spt-kit-porteira-nascimento.test.ts",
+   "workflow/manutencao-iterativa-com-evidencia/SCHEMA/dex.workflow.ppirtv.manutencao.config.v1.schm.md",
+   "CAPACITY.md",
+   "CAPACITY.receipt.json"
+  ],
+  "delta": "Sobre caedd55: frente 0212 (Trilho de nascimento do SPT). O check S13 da porteira de repertorio passa a distinguir Trilho RASCUNHO de Trilho que nasce com 3+ passos: schema dex.spt.v3, MOLDE, fixtures sem-trilho/trilho-pago, verificador stub e suíte nova de 15 casos. Nenhuma capability nova entra na matriz; as 37 existentes seguem com o mesmo id/state (teste tests/capacity-receipt.test.ts exige igualdade). Suite viva nesta janela: npx vitest run -> 108 arquivos, 1170 passed | 4 skipped (1174), exit 0, 283.84s.",
+  "head": "caedd55794017aea61e244d1466385c6e45ce264",
+  "tree_hash": "630fde777a57a169e2d2a19f239dfd4a89db4fba"
  }
 }

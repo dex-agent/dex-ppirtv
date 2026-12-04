@@ -2,12 +2,16 @@
 // porteira-repertorio.mjs — check S13 do spt-kit: recibo de repertorio dex.repertorio.spt.v1
 // vinculado ao sha256 do Trilho (ISSUE-LOCAL-0157 do registry, GO do dono 2026-11-28).
 // A porteira cobra quando o Trilho sai de RASCUNHO; rascunho em edicao nao paga burocracia.
+// Modo --nascimento (ISSUE-LOCAL-0212, GO da sessao 2026-12-04): gate do NASCIMENTO
+// do Trilho — reprova de forma tipada (trilho_ausente) o trabalho de 3+ passos que
+// chega sem Trilho SPT v3 registryado. Isencoes: --passos <3 ou --somente-leitura.
 // Fronteira SDB: esta porteira cobra FORMA (hash, campos, justificativa presente, desafio
-// de linha, chamada ao verificador); valor de justificativa e escolha de ferramenta sao
+// de linha, chamada ao verificador, presenca do Trilho e sua forma); valor de justificativa e escolha de ferramenta sao
 // semanticos (dono/mesa). Exit: 0 = sem achados; 1 = com achados.
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { createHash } from "node:crypto";
 import { parse } from "yaml";
+import path from "node:path";
 import { spawnSync } from "node:child_process";
 
 const args = process.argv.slice(2);
@@ -19,7 +23,8 @@ const DOC = {
   usage: [
     "node porteira-repertorio.mjs --conferir <trilho.md> --workspace <ws>",
     "node porteira-repertorio.mjs --molde",
-    "node porteira-repertorio.mjs --desafio <trilho.md> --workspace <ws>"
+    "node porteira-repertorio.mjs --desafio <trilho.md> --workspace <ws>",
+    "node porteira-repertorio.mjs --nascimento [--passos <n> | --somente-leitura] --workspace <ws> [trilho.md]"
   ],
   schema: {
     contract: "dex.repertorio.spt.v1",
@@ -32,11 +37,18 @@ const DOC = {
       tropecos_previstos: "obrigatoria: lista + testemunha da consulta ao napkin/GATILHOS-VIVOS"
     },
     testemunhas: "cumprido.testemunhas[] pela porta dex.testemunha.v1; obrigatorias: o_que_sabemos, consulta_toolsbook, tropecos_previstos",
-    exit: "0 = sem achados; 1 = com achados"
+    nascimento: {
+      gatilho: "trabalho de 3+ passos (ISSUE-LOCAL-0212): sem Trilho valido em .agents/PLAN-TASKS/ o modo --nascimento reprova de forma tipada",
+      isencoes: "--passos 1|2 e --somente-leitura seguem verdes (leitura ou 1-2 passos nao nasce Trilho)",
+      forma_cobrada: "Trilho presente, YAML na linha 1, dex_contract: spt, version: 3, uncertainties com 1+ item, recibo dex.repertorio.spt.v1 com trilho_sha256 BATER",
+      reject: "JSON puro (ASCII) em stdout: {rejeicao, trilho_ausente, trilho_esperado, comando_de_cura, ...} — exit 1"
+    },
+    exit: "0 = sem achados; 1 = com achados; 2 = uso"
   },
   examples: [
     "node porteira-repertorio.mjs --conferir .agents/PLAN-TASKS/meu-trilho.md --workspace C:/Users/Administrator/.agents/skills",
-    "node porteira-repertorio.mjs --molde > recibo.json"
+    "node porteira-repertorio.mjs --molde > recibo.json",
+    "node porteira-repertorio.mjs --nascimento --passos 3 --workspace C:/Users/Administrator/.agents/skills"
   ]
 };
 const DOC_FLAGS = { "--help": "help", "-h": "help", "--schema": "schema", "--usage": "usage" };
@@ -93,6 +105,148 @@ const MOLDE = {
 };
 
 if (args.includes("--molde")) { console.log(JSON.stringify(MOLDE, null, 1)); process.exit(0); }
+
+// parse seguro do bloco YAML do Trilho: a forma e cobrada (S00 do preflight
+// cuida do resto); YAML ilegitimo vira defeito de forma, nunca crash.
+function parseSafe(blocoYaml) { try { return parse(blocoYaml); } catch { return null; } }
+
+// --- modo --nascimento (ISSUE-LOCAL-0212): gate do NASCIMENTO do Trilho
+// Chocado antes do --conferir/--desafio: o Trilho pode NAO EXISTIR, e esta
+// e exatamente a condicao que este modo cobra (reject tipado trilho_ausente).
+// O sinal de 3+ passos e DECLARADO pela sessao (--passos n / --somente-leitura);
+// a maquina cobra a FORMA e nunca infere conteudo (fronteira SDB).
+function modoNascimento() {
+  const wsNas = opt("--workspace");
+  const passosArg = opt("--passos");
+  const somenteLeitura = args.includes("--somente-leitura");
+  const passos = passosArg === null ? 3 : (Number.isInteger(Number(passosArg)) ? Number(passosArg) : NaN);
+  const trilhoSugerido = args.find((a, i) => a.endsWith(".md") && !a.startsWith("-") && i > 0 && a !== wsNas);
+  const rejeicaoNas = () => {
+    const doc = {
+      rejeicao: "trilho_ausente",
+      trilho_ausente: true,
+      trilho_esperado: `.agents/PLAN-TASKS/YYYY-MM-DD-slug.md`,
+      comando_de_cura: `node spt-kit/porteira-repertorio.mjs --molde — copie o BLOCO YAML do spt-kit/MOLDE.md (nunca o arquivo integral), preencha, salve em .agents/PLAN-TASKS/YYYY-MM-DD-slug.md do workspace ${wsNas} e pague o recibo em .agents/receipts/repertorio-spt/ (ISSUE-LOCAL-0212)`
+    };
+    console.log(JSON.stringify(doc, null, 2));
+    process.exit(1);
+  };
+  if (!wsNas) { console.error("uso: node porteira-repertorio.mjs --nascimento [--passos <n> | --somente-leitura] --workspace <ws> [trilho.md]"); process.exit(2); }
+  if (Number.isNaN(passos) && !somenteLeitura) { console.error("uso: --passos exige inteiro (ex.: --passos 3) ou --somente-leitura"); process.exit(2); }
+  const isento = somenteLeitura || passos < 3;
+  let trilhoArquivo = trilhoSugerido && (trilhoSugerido.includes(`${path.sep}.agents${path.sep}`) || trilhoSugerido.includes(".agents/")) ? trilhoSugerido : null;
+  if (isento) {
+    console.log(`porteira --nascimento: isento (${somenteLeitura ? "--somente-leitura" : `--passos ${passos} < 3`}) — leitura ou trabalho de 1-2 passos nao nasce Trilho; nada a cobrar`);
+    process.exit(0);
+  }
+  // localiza o Trilho: sugestao explicita primeiro, senao o unico .md de .agents/PLAN-TASKS do workspace
+  if (!trilhoArquivo || !existsSync(trilhoArquivo)) {
+    const candidatos = [];
+    const varrer = (d, prof) => {
+      if (prof > 6) return;
+      let entradas = [];
+      try { entradas = readdirSync(d, { withFileTypes: true }); } catch { return; }
+      for (const e of entradas) {
+        const p = path.join(d, e.name);
+        if (e.isDirectory()) varrer(p, prof + 1);
+        else if (e.isFile() && e.name.endsWith(".md") && p.includes(`${path.sep}.agents${path.sep}`)) candidatos.push(p);
+      }
+    };
+    varrer(wsNas, 0);
+    const doPlan = candidatos.filter((c) => c.includes(path.join(".agents", "PLAN-TASKS")));
+    // dentro do ws? relativo sem subir (".." vira falso) — comparacao
+    // imune a backslash em Windows (startsWith quebrou com ws relativo)
+    const noWs = (p) => { const rel = path.relative(wsNas, p); return rel === "" || (!rel.startsWith("..") && !path.isAbsolute(rel)); };
+    trilhoArquivo = (doPlan.length === 1 && noWs(doPlan[0])) ? doPlan[0] : null;
+  }
+  if (!trilhoArquivo || !existsSync(trilhoArquivo)) return rejeicaoNas();
+  // --- forma do Trilho (fronteira SDB: a maquina cobra FORMA)
+  let bytes = null;
+  try { bytes = readFileSync(trilhoArquivo); } catch { /* rejeita abaixo */ }
+  if (!bytes) return rejeicaoNas();
+  const shaNas = createHash("sha256").update(bytes).digest("hex");
+  const txtNas = bytes.toString("utf8").replace(/^\uFEFF/, "");
+  const forma = {
+    yaml_linha_1: txtNas.startsWith("---"),
+    dex_contract_spt: false,
+    version_3: false,
+    uncertainties_nao_vazio: false
+  };
+  const blocoM = txtNas.match(/^---\r?\n([\s\S]*?)\r?\n---/);
+  if (blocoM) {
+    const docY = parseSafe(blocoM[1]);
+    if (docY && typeof docY === "object") {
+      forma.dex_contract_spt = docY.dex_contract === "spt";
+      forma.version_3 = docY.version === 3;
+      forma.uncertainties_nao_vazio = Array.isArray(docY.uncertainties) && docY.uncertainties.length >= 1;
+    }
+  }
+  const defeitosForma = [];
+  if (!forma.yaml_linha_1) defeitosForma.push("Trilho nao comeca com YAML na linha 1 (bloco do MOLDE.md: a primeira linha e '---')");
+  if (!forma.dex_contract_spt) defeitosForma.push("dex_contract diferente de spt");
+  if (!forma.version_3) defeitosForma.push("version diferente de 3");
+  if (!forma.uncertainties_nao_vazio) defeitosForma.push("uncertainties ausente ou sem ao menos 1 item");
+  const docYaml = blocoM ? (parseSafe(blocoM[1]) || {}) : {};
+  const statusNas = String((docYaml.status || "").toUpperCase());
+  const ativo = statusNas !== "RASCUNHO";
+  let achadosNas = [];
+  // recibo de repertorio: obrigatorio para Trilho ATIVO (mesma regra S13 de cobrar fora de RASCUNHO)
+  if (ativo) {
+    const dirRecibosNas = path.join(wsNas, ".agents", "receipts", "repertorio-spt");
+    let reciboNas = null;
+    if (existsSync(dirRecibosNas)) {
+      for (const f of readdirSync(dirRecibosNas)) {
+        if (!f.endsWith(".json")) continue;
+        try {
+          const doc = JSON.parse(readFileSync(path.join(dirRecibosNas, f), "utf8"));
+          if (doc && doc.schema === "dex.repertorio.spt.v1" && doc.trilho_sha256 === shaNas) { reciboNas = { doc, arquivo: f }; break; }
+        } catch { /* recibo ilegivel nao e prova */ }
+      }
+    }
+    if (!reciboNas) {
+      const reciboDivergente = existsSync(dirRecibosNas) && readdirSync(dirRecibosNas).some((f) => {
+        if (!f.endsWith(".json")) return false;
+        try { const d = JSON.parse(readFileSync(path.join(dirRecibosNas, f), "utf8")); return d && d.schema === "dex.repertorio.spt.v1" && typeof d.trilho_sha256 === "string" && d.trilho_sha256 !== shaNas; } catch { return false; }
+      });
+      const docRej = {
+        rejeicao: reciboDivergente ? "trilho_sha256" : "sem_recibo",
+        trilho_ausente: false,
+        trilho_localizado: path.relative(wsNas, trilhoArquivo),
+        trilho_sha256: shaNas,
+        recibo_esperado: `recibo dex.repertorio.spt.v1 com trilho_sha256=${shaNas} em ${wsNas}/.agents/receipts/repertorio-spt/`,
+        comando_de_cura: `node spt-kit/porteira-repertorio.mjs --desafio ${path.relative(process.cwd(), trilhoArquivo) || trilhoArquivo} --workspace ${wsNas} (informa o sha atual e a linha do desafio) — preencha o recibo e re-confira; ${reciboDivergente ? "recibo ja existente com trilho_sha256 DIVERGENTE: regrave o hash apos qualquer edicao do Trilho (o vinculo e pelos BYTES)" : ""}`.trim()
+      };
+      console.log(JSON.stringify(docRej, null, 2));
+      process.exit(1);
+    }
+    // verificador de testemunhas (mesma regra S13: fail-closed)
+    const verifNas = process.env.PORTEIRA_VERIFICADOR || path.join(wsNas, "dex-testemunha", "scripts", "verificar-recibo.py");
+    if (existsSync(verifNas)) {
+      const procNas = spawnSync("python", ["-B", verifNas, path.join(dirRecibosNas, reciboNas.arquivo), "--raiz", wsNas,
+        "--exige", "o_que_sabemos", "--exige", "consulta_toolsbook", "--exige", "tropecos_previstos", "--json"], { encoding: "utf8" });
+      if (procNas.status !== 0) {
+        achadosNas = [`verificador reprovou o recibo ${reciboNas.arquivo} (exit ${procNas.status}): ${String(procNas.stdout || "").split("\n").filter(Boolean).slice(-3).join(" | ")}`];
+      }
+    } else {
+      achadosNas = [`verificador ausente (${verifNas}) — testemunhas NAO MEDIDAS (fail-closed); aponte o workspace do registry ou copie o pacote dex-testemunha`];
+    }
+  }
+  if (defeitosForma.length || achadosNas.length) {
+    const docRej = {
+      rejeicao: defeitosForma.length ? "forma_invalida" : "recibo_reprovado",
+      trilho_ausente: false,
+      forma_invalida: true,
+      defeitos: [...defeitosForma, ...achadosNas],
+      trilho_localizado: path.relative(wsNas, trilhoArquivo),
+      comando_de_cura: "corrija a forma do Trilho no lugar (copie o BLOCO do spt-kit/MOLDE.md, nao redija de cabeca) e re-confira"
+    };
+    console.log(JSON.stringify(docRej, null, 2));
+    process.exit(1);
+  }
+  console.log(`porteira --nascimento: OK — Trilho ${path.relative(wsNas, trilhoArquivo) || trilhoArquivo} (sha ${shaNas.slice(0, 12)}…, status ${statusNas || "?"}${ativo ? ", recibo pago" : " (rascunho em edicao)"}) cobre trabalho de ${passos} passos`);
+  process.exit(0);
+}
+if (args.includes("--nascimento")) modoNascimento();
 
 const trilhoPath = opt("--conferir") || opt("--desafio");
 const ws = opt("--workspace");

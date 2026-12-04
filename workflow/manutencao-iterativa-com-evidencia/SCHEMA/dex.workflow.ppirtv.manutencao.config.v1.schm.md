@@ -4,7 +4,7 @@ versao: 1
 status: ativo
 dono: dex-PPIRTV
 fonte-viva: workflow/manutencao-iterativa-com-evidencia/SCHEMA/dex.workflow.ppirtv.manutencao.config.v1.schm.md
-registro: tema schema-padrao (dex-memoria)
+registro: 'slug schema-dex-workflow-ppirtv-manutencao-config-v1-con-3dd352b478c9, COMMITTED em 2026-11-02 (tema schema-padrao; cura do finding ativo-sem-registro, dono dex-PPIRTV, 2026-12-04)'
 ---
 
 # Configuracao de manutencao PPIRTV
