@@ -1,4 +1,11 @@
 {
   "schema": "dex.duplicacao.allowlist.v1",
-  "pares": []
+  "pares": [
+    {
+      "a": "stub-verificador.py:main",
+      "b": "verificar-recibo.py:main",
+      "motivo": "R10: stubs intencionais da suite de nascimento (birth suite) — ambos simulam o mesmo verificador dex-testemunha com comportamento idêntico; são fixtures de teste, não código de produção duplicado",
+      "adicionado_em": "2026-12-04T15:15:00-03:00"
+    }
+  ]
 }

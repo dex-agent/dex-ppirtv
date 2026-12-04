@@ -146,7 +146,7 @@
         "gate RED b07daf1 (allowlist vazia = baseline 0 grupos)"
       ],
       "sources": {
-        "tools/duplicacao-allowlist.json": "cfc5b4a82260060d80652e6625a03f692f813ccb5d1454990e724f9c148db9ca"
+        "tools/duplicacao-allowlist.json": "8e23c8cc8f5e10124d063925101c6475f49e91e1ac352b78e54108e43e5772d6"
       }
     },
     {
@@ -688,7 +688,7 @@
         "spt-kit/fixtures/trilho-valido-v3.md (Trilho valido versionado usado como base das mutacoes)"
       ],
       "sources": {
-        "spt-kit/preflight.mjs": "9397ee1cdf17097dbbf7fff5266d514c14df7c637663819061a7265509763ce7"
+        "spt-kit/preflight.mjs": "109f4777a2e1b9e674d6838bd087291c364796dc044617804372401a377c8f51"
       },
       "owner": "spt-kit (fiscal local); revisao paula-planeja-spt/spt-revisor",
       "next_review": "bump do schema dex.spt.v3 ou novo check Snn"

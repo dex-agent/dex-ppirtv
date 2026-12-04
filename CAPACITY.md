@@ -1,3 +1,17 @@
+## Reavaliação — allowlist R10 dos stubs de nascimento (2026-12-04)
+
+Delta sobre `2bd0d40`: `tools/duplicacao-allowlist.json` registra a exceção R10 para o par
+`stub-verificador.py:main` × `verificar-recibo.py:main` — os dois stubs das fixtures de
+nascimento simulam o mesmo verificador `dex-testemunha` com comportamento idêntico e não são
+duplicação de código de produção. Nenhuma capability entra ou sai da matriz: os 37 ids e
+estados seguem iguais. Suíte viva reexecutada neste bloco; recibo
+`reavaliacao_allowlist_r10_20261204`.
+
+| Superfície | Delta observado | Evidência |
+|---|---|---|
+| Allowlist | par R10 versionado com motivo e data | `tools/duplicacao-allowlist.json` |
+| Matriz CAPACITY | 37 capabilities, mesmos ids e estados | `tests/capacity-receipt.test.ts` |
+
 ## Reavaliação — Trilho de nascimento SPT 0212 (2026-12-04)
 
 Delta sobre `caedd55`: a frente 0212 tornou o check S13 da porteira de repertório

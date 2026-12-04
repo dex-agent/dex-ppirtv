@@ -1022,10 +1022,10 @@
   ]
  },
  "objeto": "dex-PPIRTV - servidor MCP executor PPIRTV + launcher + dex-agent local",
- "fotografia_id": "2026-12-04-nascimento-spt-0212",
- "head": "caedd55794017aea61e244d1466385c6e45ce264",
- "tree_hash": "630fde777a57a169e2d2a19f239dfd4a89db4fba",
- "generated_at": "2026-12-04T17:55:00Z",
+ "fotografia_id": "2026-12-04-allowlist-r10",
+ "head": "2bd0d40d247527fd4f0138a3d8b2d896f1e9d93e",
+ "tree_hash": "dad803f72236eb9e8d01a2d9cb7d6b8651c6daa4",
+ "generated_at": "2026-12-04T19:33:08Z",
  "ambiente": "Windows Server; Node 24.16; workspace C:/CodexProjetos/dex-PPIRTV; MCP stdio local; reavaliacao viva 2026-12-04 (suite 283.84s)",
  "escopo": [
   "Capacidades acionaveis por consumidores: agente MCP, dono, casa"
@@ -2551,5 +2551,16 @@
   "delta": "Sobre caedd55: frente 0212 (Trilho de nascimento do SPT). O check S13 da porteira de repertorio passa a distinguir Trilho RASCUNHO de Trilho que nasce com 3+ passos: schema dex.spt.v3, MOLDE, fixtures sem-trilho/trilho-pago, verificador stub e suíte nova de 15 casos. Nenhuma capability nova entra na matriz; as 37 existentes seguem com o mesmo id/state (teste tests/capacity-receipt.test.ts exige igualdade). Suite viva nesta janela: npx vitest run -> 108 arquivos, 1170 passed | 4 skipped (1174), exit 0, 283.84s.",
   "head": "caedd55794017aea61e244d1466385c6e45ce264",
   "tree_hash": "630fde777a57a169e2d2a19f239dfd4a89db4fba"
+ },
+ "reavaliacao_allowlist_r10_20261204": {
+  "date": "2026-12-04",
+  "scope": [
+   "tools/duplicacao-allowlist.json",
+   "CAPACITY.md",
+   "CAPACITY.receipt.json"
+  ],
+  "delta": "Sobre 2bd0d40: excecao R10 versionada para o par de stubs identicos das fixtures de nascimento (stub-verificador.py:main x verificar-recibo.py:main) — ambos simulam o mesmo verificador dex-testemunha em testes, nao sao duplicacao de producao. Nenhuma capability nova; as 37 seguem com mesmos ids e estados. Reavaliacao viva da suite no mesmo bloco.",
+  "head": "2bd0d40d247527fd4f0138a3d8b2d896f1e9d93e",
+  "tree_hash": "dad803f72236eb9e8d01a2d9cb7d6b8651c6daa4"
  }
 }
