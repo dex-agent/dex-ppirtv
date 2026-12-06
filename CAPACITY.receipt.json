@@ -1,4 +1,19 @@
 {
+ "reavaliacao_frente_c_ajudas_espec_20261206": {
+  "date": "2026-12-06",
+  "scope": [
+   "scripts/audit-canonical-sync.mjs",
+   "scripts/smoke-mcp-tools.mjs",
+   "tools/mutacao-amostra.py",
+   "TOOLSBOOK.json",
+   "CAPACITY.md",
+   "CAPACITY.receipt.json",
+   "CHANGELOG.md"
+  ],
+  "delta": "Sobre 211c948: frente C (ISSUE-LOCAL-0048 e ISSUE-LOCAL-0047). 0048: smoke-mcp-tools.mjs e audit-canonical-sync.mjs anunciam em --help/--schema/--usage todas as flags que o parser le (inclui --local-only, --mcp-json, --config-toml, --server, --audit-config-toml, --flow-smoke, --require-memory-v2, --audit-only, --fail-on-config-conflict). 0047: mutacao-amostra.py ganha a rota --espec (lote {nome, arquivo, alvo, novo, vezes} em qualquer arquivo de texto) com I1 contagem antes de mutar, I2 restauracao em finally, I3 sha pos-lote conferido, I4 SOBREVIVEU nunca ok (exit 0 todos PEGARAM, 1 SOBREVIVENTE, 2 INVALIDO/guarda). TOOLSBOOK.json migra ao contrato v3 com corte declarado e as tres fichas re-ancoradas por sha256. Nenhuma capability nova; as 37 seguem com mesmos ids e estados. Suite viva: npx vitest run -> 109 arquivos, 1175 passed | 4 skipped (1179), exit 0.",
+  "head": "211c94811b64fa0b93784bb78beb6979c5e32bcb",
+  "tree_hash": "e2ff6b9a9df174012bfaf6739dc7fe15f0581b28"
+ },
  "reavaliacao_frente_f_porteira_0054_20261206": {
   "date": "2026-12-06",
   "scope": [

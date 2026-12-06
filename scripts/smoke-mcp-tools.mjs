@@ -5,9 +5,9 @@
   const _av = process.argv.slice(2);
   const _docFlag = (f) => _av.includes(f) && (_av.indexOf(f) === _av.length - 1 || String(_av[_av.indexOf(f) + 1]).startsWith("--"));
   if (_docFlag("--help") || _docFlag("--schema") || _docFlag("--usage")) {
-    const _doc = {"tool": "smoke-mcp-tools", "purpose": "smoke de listagem real de tools MCP (tools/list vivo)", "contract": "dex.triade.v1", "inputs": ["--workspace <dir>"], "outputs": ["stdout contagem/lista"]};
+    const _doc = {"tool": "smoke-mcp-tools", "purpose": "smoke de listagem real de tools MCP (tools/list vivo)", "contract": "dex.triade.v1", "inputs": ["--workspace <dir> workspace consumidor (cwd do servidor direto)", "--mcp-json <path> le o servidor de um arquivo mcp.json (mcpServers/servers)", "--config-toml <path> le o servidor de um config TOML do Codex ([mcp_servers.*])", "--server <name> escolhe qual servidor ler do --mcp-json/--config-toml", "--audit-config-toml <cfg> audita configs Codex visiveis por conflito PPIRTV (repetivel)", "--flow-smoke roda smoke de GOAL/flow (spt_validate, goal_start, checkout, flow_archive)", "--require-memory-v2 exige runtime_probe com profile=v2 (capability v2-obsidian)", "--audit-only audit apenas configs; nao chama tools/list", "--fail-on-config-conflict falha em servidor PPIRTV habilitado divergente auditado"], "outputs": ["stdout contagem/lista (JSON)"]};
     if (_docFlag("--schema")) console.log(JSON.stringify(_doc, null, 2));
-    else console.log('usage: node scripts/smoke-mcp-tools.mjs --workspace <dir> — smoke de tools/list reais contra o entrypoint.');
+    else console.log('usage: node scripts/smoke-mcp-tools.mjs (--workspace <dir> | --mcp-json <path> | --config-toml <path>) [--server <name>] [--audit-config-toml <cfg> ...] [--flow-smoke] [--require-memory-v2] [--audit-only] [--fail-on-config-conflict] — smoke de tools/list reais contra o entrypoint (escolhe de onde ler o servidor: mcp.json, config TOML do Codex, ou entrypoint direto); audit-only confere conflito de configs Codex sem chamar tools/list; --flow-smoke roda smoke de GOAL/flow no workspace.');
     process.exit(0);
   }
 }

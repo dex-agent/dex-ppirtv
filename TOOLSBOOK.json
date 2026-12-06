@@ -1,6 +1,7 @@
 {
-  "version": 2,
+  "version": 3,
   "authority": "llm_authored",
+  "corte": {"dono": "dona do TOOLSBOOK (sessao)", "quando": "2026-12-13", "motivo": "fichas do eixo v2 migram para os campos v3 (estado/prova/ciclo) quando tocadas; a frente C tocou so as fichas audit-canonical-sync, smoke-mcp-tools e mutacao-amostra (uso x parser, 0048/0047) — demais fichas seguem v2 declarado, adesao incremental por desenho do schema v3"},
   "scope": "dex-PPIRTV: ferramentas executaveis do repo (tools/, scripts/, hooks do playbook) + ferramentas externas em uso direto pelo projeto (es.exe, code-review-graph, motor dex-toolsbook). Fonte autorada: este JSON; TOOLSBOOK.md e TOOLSBOOK.index.md sao projecoes.",
   "inspected": [
     "tools/check-duplicacao-delta.py",
@@ -36,24 +37,26 @@
   "tools": [
     {
       "id": "mutacao-amostra",
-      "purpose": "Harness canonico de MUTACAO DE AMOSTRA: muta 1 literal num simbolo TS, roda tsc+vitest e devolve veredito executavel (PEGA / SOBREVIVEU / INVALIDO).",
-      "when": "Corte de rede REDE-CORTE-POR-MODULO; provar que it vigia a mutacao (vigilia e o juiz); caracterizar lacuna (b).",
-      "how": "python -B tools/mutacao-amostra.py --src src/<mod>.ts --simbolo <nome-real> --literal '<exato count==1>' --mutacao '<novo>' --teste 'tests/<arquivo>.test.ts' [--saida .json]",
-      "inputs": "src, simbolo (aceita generics apos emenda D-49), literal exato (count==1, single-line), mutacao, arquivo(s) de teste",
-      "outputs": "JSON receipt {valido, sobreviveu, failed, passed, restaurado, viva_no_disco}; exit 0=veredito VALIDO (NAO significa PEGA), 2=INVALIDO/guarda",
+      "purpose": "Harness canonico de MUTACAO DE AMOSTRA: rota literal (muta 1 literal num simbolo TS, roda tsc+vitest) + rota --espec (lote {nome, arquivo, alvo, novo, vezes} em qualquer arquivo de texto; emenda 0047, promove o harness de sessao .agents/TMP/mut-p/muta.py); devolve veredito executavel (PEGA / SOBREVIVEU / INVALIDO).",
+      "when": "Corte de rede REDE-CORTE-POR-MODULO; provar que it vigia a mutacao (vigilia e o juiz); caracterizar lacuna (b); alvos textuais fora de simbolo TS (.mjs/.py/.md/.txt — use --espec).",
+      "how": "python -B tools/mutacao-amostra.py --src src/<mod>.ts --simbolo <nome-real> --literal '<exato count==1>' --mutacao '<novo>' --teste 'tests/<arquivo>.test.ts' [--saida .json] | python -B tools/mutacao-amostra.py --espec <espec.json> --teste '<args do vitest>' [--saida .json] (rota 0047: lista {nome, arquivo, alvo, novo, vezes}; tsc so quando o alvo e .ts)",
+      "inputs": "rota literal: src, simbolo (aceita generics apos emenda D-49), literal exato (count==1, single-line), mutacao, arquivo(s) de teste; rota --espec: lista JSON {nome, arquivo, alvo, novo, vezes} (vezes default 1; alvo com \\n casa em arquivo CRLF), args do seletor de vitest em --teste",
+      "outputs": "rota literal: JSON {valido, sobreviveu, failed, passed, restaurado, viva_no_disco}; exit 0=veredito VALIDO (leia o campo sobreviveu — SOBREVIVEU e lacuna, nunca ok), 2=INVALIDO/guarda, 1=crash. Rota --espec: JSON {mutacoes[], sobreviventes[], invalidos[], restaurado, sha_pos_lote, sha_antes, sha_depois}; exit 0=todos PEGARAM, 1=houve SOBREVIVENTE (lacuna; nunca ok) ou crash inesperado, 2=INVALIDO/guarda/entrada invalida (lista vazia ou sem item valido, campo de tipo errado, arquivo fora da raiz do repo — P2-1/P2-4)",
       "capabilities": [
         "mutacao-de-amostra",
         "vigilia-de-mutacao",
         "baseline-verde-antes",
         "restauracao-byte-exata",
-        "lock-O_EXCL-entre-lotes"
+        "lock-O_EXCL-entre-lotes",
+        "rota-espec-texto-livre (0047: I1 contagem conferida ANTES de mutar, I2 restauracao em finally, I3 sha pos-lote conferido, I4 SOBREVIVEU nunca ok)"
       ],
       "not_for": [
-        "literal multi-linha em arquivo CRLF (detector ensina single-line)",
+        "literal multi-linha em arquivo CRLF (detector ensina single-line) — rota literal; a rota --espec casa \\n com CRLF por desenho",
         "generic-de-generic (>1 nivel de chaves)",
-        "export const multi-linha sem ';' (span indefinido)"
+        "export const multi-linha sem ';' (span indefinido)",
+        "alvo que quebra tsc (mutante INVALIDO na rota literal; rota --espec: tsc so quando o alvo e .ts)"
       ],
-      "risks": "MUTA o alvo no disco durante o run (finally restaura byte-exato; conferir sha pos-lote); mutante que quebra tsc = INVALIDO, nunca PEGA.",
+      "risks": "MUTA o alvo no disco durante o run (finally restaura byte-exato; conferir sha pos-lote — na rota --espec os campos sha_antes/sha_depois conferem por arquivo); mutante que quebra tsc = INVALIDO, nunca PEGA; SOBREVIVEU nunca e ok (na rota --espec vira exit 1).",
       "owner": "tio-testador",
       "next_review": "proximo corte de rede (D-51+): conferir se lacunas de span reaparecem",
       "status": "reviewed",
@@ -63,7 +66,7 @@
         ".agents/AUDITORIAS/2026-11-13-rede-review-snapshot/MUTACOES/"
       ],
       "sources": {
-        "tools/mutacao-amostra.py": "e682fd5894e4549d8476ad6a1fa6da5f463797e95a1e43f303f9165d54f2cd40"
+        "tools/mutacao-amostra.py": "0aad16c67dcb2417441622175758a5c51038a248ebd757834da65a19eb5c6d21"
       }
     },
     {
@@ -290,8 +293,8 @@
       "id": "audit-canonical-sync",
       "purpose": "Audita por hash se as copias locais dos contratos globais divirgem da fonte global (canonicaliza CRLF antes do SHA).",
       "when": "npm run audit:canonical; antes de declarar pronto contrato compartilhado",
-      "how": "node scripts/audit-canonical-sync.mjs",
-      "inputs": "canonical-pairs.mjs",
+      "how": "node scripts/audit-canonical-sync.mjs [--local-only] (local-only: so a ESTRUTURA local — uso do CI; sem ~/.agents)",
+      "inputs": "canonical-pairs.mjs; --local-only (sem arg) valida a estrutura local sem as fontes globais",
       "outputs": "relatorio de divergencia por par",
       "capabilities": [
         "audit-sync-global-local"
@@ -307,7 +310,7 @@
         "D-39: audit pegou sync ao vivo (2f901fe)"
       ],
       "sources": {
-        "scripts/audit-canonical-sync.mjs": "2449cebdb092dcebac43e0ff7084ae88c74e108b851263233f7e529e62b719f4"
+        "scripts/audit-canonical-sync.mjs": "94725aa6d2a508ae8eab844193c266089097f9ecc8a10056a44dbe733b0e9d2b"
       }
     },
     {
@@ -428,8 +431,8 @@
       "id": "smoke-mcp-tools",
       "purpose": "Smoke read-only do servidor MCP: chama tools/list (NUNCA tools mutantes) contra dist/launcher|index.",
       "when": "apos build, antes de declarar mudanca de tools carregada",
-      "how": "node scripts/smoke-mcp-tools.mjs [--entry <launcher|index>]",
-      "inputs": "entrypoint compilado",
+      "how": "node scripts/smoke-mcp-tools.mjs (--workspace <dir> | --mcp-json <path> | --config-toml <path>) [--server <name>] [--audit-config-toml <cfg> ...] [--flow-smoke] [--require-memory-v2] [--audit-only] [--fail-on-config-conflict]",
+      "inputs": "entrypoint compilado (direto via --workspace) ou servidor de --mcp-json/--config-toml + --server; configs Codex visiveis p/ --audit-config-toml",
       "outputs": "lista de tools real (prova TOOLS-REAL; list_dir/regex NAO valem)",
       "capabilities": [
         "smoke-tools-list"
@@ -445,7 +448,7 @@
         "regra local AGENTS: validar list_tools real apos build"
       ],
       "sources": {
-        "scripts/smoke-mcp-tools.mjs": "4fa549cbaef6ded0495061d5445e7c0a1cc7479a7af73849132769d34e9e9930"
+        "scripts/smoke-mcp-tools.mjs": "81e0bc70938ab8f4ca98c9ea21b0b65cba227b874d418c0f5ce5ff8fdbb79229"
       }
     },
     {

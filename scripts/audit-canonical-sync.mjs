@@ -6,9 +6,9 @@
   const _av = process.argv.slice(2);
   const _docFlag = (f) => _av.includes(f) && (_av.indexOf(f) === _av.length - 1 || String(_av[_av.indexOf(f) + 1]).startsWith("--"));
   if (_docFlag("--help") || _docFlag("--schema") || _docFlag("--usage")) {
-    const _doc = {"tool": "audit-canonical-sync", "purpose": "auditoria de sincronia dos contratos canonicos (npm run audit:canonical)", "contract": "dex.triade.v1", "inputs": ["(sem args) audita todos os pares"], "outputs": ["stdout relatorio; exit 1 em drift"]};
+    const _doc = {"tool": "audit-canonical-sync", "purpose": "auditoria de sincronia dos contratos canonicos (npm run audit:canonical)", "contract": "dex.triade.v1", "inputs": ["(sem args) audita todos os pares", "--local-only audita apenas a ESTRUTURA local (pares declarados, copias existentes e nao-vazias), sem depender das fontes globais — o CI usa (o runner nao tem ~/.agents)"], "outputs": ["stdout relatorio; exit 1 em drift"]};
     if (_docFlag("--schema")) console.log(JSON.stringify(_doc, null, 2));
-    else console.log('usage: node scripts/audit-canonical-sync.mjs — audita sincronia global x local dos contratos canonicos (exit != 0 em drift).');
+    else console.log('usage: node scripts/audit-canonical-sync.mjs [--local-only] — audita sincronia global x local dos contratos canonicos (exit != 0 em drift); --local-only: apenas a ESTRUTURA local (uso do CI; nao precisa de ~/.agents).');
     process.exit(0);
   }
 }

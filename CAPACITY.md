@@ -1,3 +1,30 @@
+## Reavaliação — frente C: ajudas anunciam as flags e rota --espec (2026-12-06, ISSUE-LOCAL-0048/0047)
+
+Delta sobre `211c948`: (a) ISSUE-LOCAL-0048 — `scripts/smoke-mcp-tools.mjs` e
+`scripts/audit-canonical-sync.mjs` passam a anunciar em `--help`/`--schema`/
+`--usage` todas as flags que o parser lê, inclusive `--local-only` no audit e
+`--mcp-json`/`--config-toml`/`--server`/`--audit-config-toml`/`--flow-smoke`/
+`--require-memory-v2`/`--audit-only`/`--fail-on-config-conflict` no smoke;
+(b) ISSUE-LOCAL-0047 — `tools/mutacao-amostra.py` ganha a rota `--espec`
+(lote `{nome, arquivo, alvo, novo, vezes}` em qualquer arquivo de texto) com as
+invariantes I1 contagem conferida antes de mutar, I2 restauração em `finally`,
+I3 sha pós-lote conferido e I4 SOBREVIVEU nunca é ok (exit 0 = todos PEGARAM,
+1 = houve SOBREVIVENTE, 2 = INVALIDO/guarda); (c) `TOOLSBOOK.json` migra ao
+contrato v3 com `corte` declarado (dono, prazo, motivo) e as três fichas
+tocadas re-ancoradas por sha256. Nenhuma capability entra ou sai da matriz: os
+37 ids e estados seguem iguais. Suíte viva medida nesta janela: `npx vitest run`
+→ 109 arquivos, 1175 passed | 4 skipped (1179), exit 0 (log
+`.agents/TMP/fechamento-cf/suite-full.log`). Recibo
+`reavaliacao_frente_c_ajudas_espec_20261206`.
+
+| Superfície | Delta observado | Evidência |
+|---|---|---|
+| Tríade do audit | anuncia `--local-only`, flag que o parser lê | `scripts/audit-canonical-sync.mjs` |
+| Tríade do smoke | anuncia todas as flags do parser (config, flow, audit) | `scripts/smoke-mcp-tools.mjs` |
+| Rota `--espec` | lote textual com I1–I4 e exit tipado (0 PEGA, 1 SOBREVIVEU, 2 INVALIDO) | `tools/mutacao-amostra.py` |
+| TOOLSBOOK v3 | `version: 3` + `corte` com dono/prazo/motivo; fichas re-ancoradas | `TOOLSBOOK.json`, `toolsbook.py --check` |
+| Matriz CAPACITY | 37 capabilities, mesmos ids e estados — sem re-foto de capability | `tests/capacity-receipt.test.ts` |
+
 ## Reavaliação — frente F: porteira anuncia a linha que confere (2026-12-06, ISSUE-LOCAL-0054)
 
 Delta sobre `a931edf`: o modo `--desafio` de `spt-kit/porteira-repertorio.mjs`

@@ -8,6 +8,13 @@ escopo, evidencias e lacunas quando existirem.
 
 ## [Unreleased] - 2026-07-28
 
+- **Ajudas anunciam todas as flags e rota `--espec` com invariantes (2026-12-06, ISSUE-LOCAL-0048/0047)**:
+  `smoke-mcp-tools` e `audit-canonical-sync` passam a anunciar em
+  `--help`/`--schema`/`--usage` as flags que o parser lê (inclui `--local-only`);
+  `mutacao-amostra.py` ganha a rota `--espec` para lotes em qualquer arquivo de
+  texto com as invariantes I1–I4; `TOOLSBOOK.json` migra ao contrato v3 com
+  `corte` e as fichas tocadas re-ancoradas.
+
 - **Porteira de repertório anuncia a mesma linha que confere (2026-12-06, ISSUE-LOCAL-0054)**:
   o modo `--desafio` passa a imprimir a linha em base 1 (`n + 1`), a mesma que
   `--conferir` exige; antes anunciava `n` (base 0) e o recibo na linha anunciada
