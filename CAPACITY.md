@@ -1,3 +1,20 @@
+## Reavaliação — cura da ISSUE-LOCAL-0051: frescor do TOOLSBOOK lê o índice (2026-12-06)
+
+Delta sobre `ecd5a96`: `tests/issue-0021-corte-d.test.ts` troca a leitura do
+catálogo e dos blobs de `git show HEAD:<path>` por `git show :<path>` (índice),
+para a trava de frescor do TOOLSBOOK não ler o HEAD no meio de um merge. A cura
+acrescenta testes de integração de merge (HEAD antigo + índice novo), cartão
+velho e staging parcial. Nenhuma capability entra ou sai da matriz: os 37 ids e
+estados seguem iguais. Suíte viva medida nesta janela: `npx vitest run` →
+108 arquivos, 1173 passed | 4 skipped (1177), exit 0, 254,17 s. Recibo
+`reavaliacao_cura_0051_indice_20261206`.
+
+| Superfície | Delta observado | Evidência |
+|---|---|---|
+| Frescor do TOOLSBOOK | leitura canônica passa a ser o índice (`:path`), não o HEAD | `tests/issue-0021-corte-d.test.ts` |
+| Merge | teste simula HEAD antigo + índice novo e exige verde | `tests/issue-0021-corte-d.test.ts` |
+| Matriz CAPACITY | 37 capabilities, mesmos ids e estados — sem re-foto de capability | `tests/capacity-receipt.test.ts` |
+
 ## Reavaliação — allowlist R10 dos stubs de nascimento (2026-12-04)
 
 Delta sobre `2bd0d40`: `tools/duplicacao-allowlist.json` registra a exceção R10 para o par

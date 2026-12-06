@@ -8,6 +8,14 @@ escopo, evidencias e lacunas quando existirem.
 
 ## [Unreleased] - 2026-07-28
 
+- **Frescor do TOOLSBOOK lê o índice no merge (2026-12-06, ISSUE-LOCAL-0051)**:
+  a trava de frescor de `tests/issue-0021-corte-d.test.ts` passa a ler o
+  catálogo e os blobs do **índice** (`git show :<path>`), não do `HEAD`; no
+  meio de um merge o HEAD ainda é o lado antigo e a trava reprovava um catálogo
+  fresco. Testes novos cobrem merge simulado (HEAD antigo + índice novo),
+  cartão velho e staging parcial. Suíte: 108 arquivos, 1173 aprovados, 4
+  pulados (1177), exit 0.
+
 - **Documentação do fiscal do motor (2026-11-30, issue #54)**: o `--schema` e a
   ajuda do `validate-flow-engine-boundary` passam a dizer que record/replay é
   API JS (cwd + chamada), não flag CLI — alinhando com o contrato que removeu

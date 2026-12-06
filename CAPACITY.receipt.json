@@ -2562,5 +2562,14 @@
   "delta": "Sobre 2bd0d40: excecao R10 versionada para o par de stubs identicos das fixtures de nascimento (stub-verificador.py:main x verificar-recibo.py:main) — ambos simulam o mesmo verificador dex-testemunha em testes, nao sao duplicacao de producao. Nenhuma capability nova; as 37 seguem com mesmos ids e estados. Reavaliacao viva da suite no mesmo bloco.",
   "head": "2bd0d40d247527fd4f0138a3d8b2d896f1e9d93e",
   "tree_hash": "dad803f72236eb9e8d01a2d9cb7d6b8651c6daa4"
+ },
+ "reavaliacao_cura_0051_indice_20261206": {
+  "date": "2026-12-06",
+  "scope": [
+   "tests/issue-0021-corte-d.test.ts",
+   "CAPACITY.md",
+   "CAPACITY.receipt.json"
+  ],
+  "delta": "Sobre ecd5a96: a trava de frescor do TOOLSBOOK em tests/issue-0021-corte-d.test.ts passa a ler o catalogo e os blobs do INDICE (git show :<path>) em vez do HEAD, para nao ler o HEAD no meio de um merge. Novos testes de integracao cobrem merge simulado (HEAD antigo + indice novo), cartao velho e staging parcial. Nenhuma capability entra ou sai: 37 ids e estados iguais. Suite viva: 108 arquivos, 1173 passed | 4 skipped (1177), exit 0, 254,17 s."
  }
 }
