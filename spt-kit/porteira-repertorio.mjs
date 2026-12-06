@@ -277,7 +277,7 @@ function linhaDesafio() {
 const desafio = linhaDesafio();
 
 if (soDesafio) {
-  console.log(JSON.stringify({ trilho_sha256: sha, desafio: desafio ? { linha_nao_vazia: desafio.n, total: desafio.total, trecho_exigido: desafio.linha } : null }, null, 2));
+  console.log(JSON.stringify({ trilho_sha256: sha, desafio: desafio ? { linha_nao_vazia: desafio.n + 1, total: desafio.total, trecho_exigido: desafio.linha } : null }, null, 2));
   process.exit(0);
 }
 

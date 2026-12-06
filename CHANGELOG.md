@@ -8,6 +8,12 @@ escopo, evidencias e lacunas quando existirem.
 
 ## [Unreleased] - 2026-07-28
 
+- **Porteira de repertório anuncia a mesma linha que confere (2026-12-06, ISSUE-LOCAL-0054)**:
+  o modo `--desafio` passa a imprimir a linha em base 1 (`n + 1`), a mesma que
+  `--conferir` exige; antes anunciava `n` (base 0) e o recibo na linha anunciada
+  era recusado por off-by-one. O teste de paridade novo cobre o número anunciado
+  e o `--conferir` na linha anunciada.
+
 - **Frescor do TOOLSBOOK lê o índice no merge (2026-12-06, ISSUE-LOCAL-0051)**:
   a trava de frescor de `tests/issue-0021-corte-d.test.ts` passa a ler o
   catálogo e os blobs do **índice** (`git show :<path>`), não do `HEAD`; no

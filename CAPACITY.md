@@ -1,3 +1,22 @@
+## Reavaliação — frente F: porteira anuncia a linha que confere (2026-12-06, ISSUE-LOCAL-0054)
+
+Delta sobre `a931edf`: o modo `--desafio` de `spt-kit/porteira-repertorio.mjs`
+passa a imprimir `linha_nao_vazia` em base 1 (`n + 1`), a mesma linha que o
+modo `--conferir` exige; antes anunciava `n` (base 0) e o recibo gravado na
+linha anunciada era recusado por off-by-one. O teste novo
+`tests/spt-kit-porteira-paridade-off-by-one.test.ts` cobre a paridade do número
+anunciado e o `--conferir` na linha anunciada. Nenhuma capability entra ou sai
+da matriz: os 37 ids e estados seguem iguais. Suíte viva medida nesta janela:
+`npx vitest run` → 109 arquivos, 1175 passed | 4 skipped (1179), exit 0 (log
+`.agents/TMP/fechamento-cf/suite-full.log`). Recibo
+`reavaliacao_frente_f_porteira_0054_20261206`.
+
+| Superfície | Delta observado | Evidência |
+|---|---|---|
+| Porteira `--desafio` | número anunciado passa de `n` (0-based) para `n + 1` (1-based) | `spt-kit/porteira-repertorio.mjs` l.280 |
+| Paridade | teste novo exige anúncio == linha que `--conferir` usa | `tests/spt-kit-porteira-paridade-off-by-one.test.ts` |
+| Matriz CAPACITY | 37 capabilities, mesmos ids e estados — sem re-foto de capability | `tests/capacity-receipt.test.ts` |
+
 ## Reavaliação — cura da ISSUE-LOCAL-0051: frescor do TOOLSBOOK lê o índice (2026-12-06)
 
 Delta sobre `ecd5a96`: `tests/issue-0021-corte-d.test.ts` troca a leitura do
