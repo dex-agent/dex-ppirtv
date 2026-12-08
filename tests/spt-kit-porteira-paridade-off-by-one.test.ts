@@ -28,11 +28,12 @@ function run(argv: string[], env: Record<string, string> = {}) {
   return { code: r.status, out: String(r.stdout || ""), err: String(r.stderr || "") };
 }
 
-// Replica exata do contador da porteira (linha 269-276): n e 0-based.
+// Replica exata do contador da porteira (linhaDesafio): n e 0-based, derivado
+// entre as linhas ELEGIVEIS (>= 20 caracteres aparados) desde a cura 0060.
 function desafioContador(shaHex: string): { nZeroBased: number; linhaUmBaseado: number; trecho: string; total: number } {
-  const naoVazias = idxLinhas.filter((l) => l.trim().length > 0);
-  const n = Number(BigInt("0x" + shaHex.slice(0, 16)) % BigInt(naoVazias.length));
-  return { nZeroBased: n, linhaUmBaseado: n + 1, trecho: naoVazias[n].trim(), total: naoVazias.length };
+  const elegiveis = idxLinhas.filter((l) => l.trim().length >= 20);
+  const n = Number(BigInt("0x" + shaHex.slice(0, 16)) % BigInt(elegiveis.length));
+  return { nZeroBased: n, linhaUmBaseado: n + 1, trecho: elegiveis[n].trim(), total: elegiveis.length };
 }
 
 beforeAll(() => {

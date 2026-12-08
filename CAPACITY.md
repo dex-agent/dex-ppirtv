@@ -1,3 +1,32 @@
+## Reavaliação — porteira deriva o desafio só entre linhas elegíveis (2026-12-08, ISSUE-LOCAL-0060)
+
+Delta sobre `8e8cca2`: a `linhaDesafio()` de `spt-kit/porteira-repertorio.mjs`
+passa a considerar somente linhas com ≥ 20 caracteres aparados (o piso que o
+verificador dex-testemunha aceita); antes derivava entre TODAS as não-vazias e
+podia anunciar trecho curto que o verificador reprovaria — recibo inconvergível
+por construção (caso real medido: trilho CRG 71dfe17f, desafio derivado
+`## uv (reviewed)`, 16 chars; pós-cura o mesmo trilho deriva a linha 45/78 com
+trecho de 99 chars). Índice sem linha elegível vira desafio `null` com NÃO
+MEDIDO honesto. Teste novo `spt-kit/tests/porteira-desafio.test.mjs` (400
+variantes + caso degenerado) prova RED→GREEN; as réplicas dos testes vitest
+(`linhaDesafioFixture`, `desafioContador`) foram atualizadas ao contador
+elegível (12/12 GREEN) e o wording da recusa da porteira passou de
+`-nao-vazia` para `-elegivel`. Nenhuma capability entra ou sai da matriz: os
+37 ids e estados seguem iguais. Suíte viva medida nesta janela:
+`npx vitest run` → 109 arquivos, 1161 passed | 15 failed | 4 skipped (1180)
+(log `.agents/TEMP/0060-porteira-desafio/suite-full.log`) — as 15 falhas são
+de 3 arquivos de playbook (issue-0030, issue-0042/43, issue-local-0031) em
+estado em voo de outra janela, fora do escopo deste corte; as 3 falhas de
+porteira existentes antes eram réplicas stale e foram curadas neste corte.
+Recibo `reavaliacao_porteira_desafio_0060_20261208`.
+
+| Superfície | Delta observado | Evidência |
+|---|---|---|
+| Porteira `linhaDesafio()` | filtro de elegibilidade ≥ 20 chars; sem elegível → desafio `null` | `spt-kit/porteira-repertorio.mjs` l.273-282 |
+| Propriedade | 400 variantes de trilho: nenhum trecho < 20; degenerado honesto | `spt-kit/tests/porteira-desafio.test.mjs` |
+| Réplica dos testes | `linhaDesafioFixture`/`desafioContador` espelham o contador elegível | `tests/spt-kit-porteira-repertorio.test.ts` · `tests/spt-kit-porteira-paridade-off-by-one.test.ts` |
+| Matriz CAPACITY | 37 capabilities, mesmos ids e estados — sem re-foto | `tests/capacity-receipt.test.ts` |
+
 ## Reavaliação — frente C: ajudas anunciam as flags e rota --espec (2026-12-06, ISSUE-LOCAL-0048/0047)
 
 Delta sobre `211c948`: (a) ISSUE-LOCAL-0048 — `scripts/smoke-mcp-tools.mjs` e

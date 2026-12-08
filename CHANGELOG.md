@@ -8,6 +8,16 @@ escopo, evidencias e lacunas quando existirem.
 
 ## [Unreleased] - 2026-07-28
 
+- **Porteira de repertório deriva o desafio só entre linhas elegíveis (2026-12-08, ISSUE-LOCAL-0060)**:
+  `linhaDesafio()` passa a filtrar linhas com menos de 20 caracteres aparados
+  (o mínimo que o verificador dex-testemunha aceita); antes derivava entre
+  TODAS as não-vazias e podia anunciar um trecho curto que o verificador
+  reprovaria — recibo inconvergível por construção (medido no trilho CRG
+  71dfe17f, desafio `## uv (reviewed)`, 16 chars). Índice sem linha elegível
+  vira desafio `null` com NÃO MEDIDO honesto. Teste novo
+  `spt-kit/tests/porteira-desafio.test.mjs` prova RED→GREEN com 400 variantes
+  e o caso degenerado.
+
 - **Ajudas anunciam todas as flags e rota `--espec` com invariantes (2026-12-06, ISSUE-LOCAL-0048/0047)**:
   `smoke-mcp-tools` e `audit-canonical-sync` passam a anunciar em
   `--help`/`--schema`/`--usage` as flags que o parser lê (inclui `--local-only`);

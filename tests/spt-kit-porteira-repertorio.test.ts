@@ -54,9 +54,11 @@ function reciboDoc(extra: Record<string, unknown> = {}) {
 }
 
 function linhaDesafioFixture(): string {
-  const naoVazias = idxLinhas.filter((l) => l.trim().length > 0);
-  const n = Number(BigInt("0x" + sha.slice(0, 16)) % BigInt(naoVazias.length));
-  return naoVazias[n].trim();
+  // Replica do contador da porteira POS-0060: a derivacao considera somente
+  // linhas elegiveis (>= 20 caracteres aparados), nao todas as nao-vazias.
+  const elegiveis = idxLinhas.filter((l) => l.trim().length >= 20);
+  const n = Number(BigInt("0x" + sha.slice(0, 16)) % BigInt(elegiveis.length));
+  return elegiveis[n].trim();
 }
 
 beforeAll(() => {

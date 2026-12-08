@@ -1050,10 +1050,10 @@
   ]
  },
  "objeto": "dex-PPIRTV - servidor MCP executor PPIRTV + launcher + dex-agent local",
- "fotografia_id": "2026-12-04-allowlist-r10",
- "head": "2bd0d40d247527fd4f0138a3d8b2d896f1e9d93e",
+ "fotografia_id": "2026-12-08-porteira-0060",
+ "head": "8e8cca261c17278e83ec0bd427a2182d487ea341",
  "tree_hash": "dad803f72236eb9e8d01a2d9cb7d6b8651c6daa4",
- "generated_at": "2026-12-04T19:33:08Z",
+ "generated_at": "2026-12-08T23:41:28Z",
  "ambiente": "Windows Server; Node 24.16; workspace C:/CodexProjetos/dex-PPIRTV; MCP stdio local; reavaliacao viva 2026-12-04 (suite 283.84s)",
  "escopo": [
   "Capacidades acionaveis por consumidores: agente MCP, dono, casa"
@@ -1074,12 +1074,12 @@
   "CAPACITY.md"
  ],
  "suite": {
-  "passed": 1170,
-  "failed": 0,
+  "passed": 1161,
+  "failed": 15,
   "skipped": 4,
-  "total": 1174,
-  "files": 108,
-  "command": "npx vitest run (2026-12-04, janela 0212: 108 arq, 1170|4 (1174), exit 0, 283.84s)"
+  "total": 1180,
+  "files": 109,
+  "command": "npx vitest run (2026-12-08, janela 483c: 109 arq, 1161|15|4; 15 falhas de playbook em voo de outra janela, fora do corte 0060; log .agents/TEMP/0060-porteira-desafio/suite-full.log)"
  },
  "tools_count": 32,
  "capabilities": [
@@ -2599,5 +2599,20 @@
    "CAPACITY.receipt.json"
   ],
   "delta": "Sobre ecd5a96: a trava de frescor do TOOLSBOOK em tests/issue-0021-corte-d.test.ts passa a ler o catalogo e os blobs do INDICE (git show :<path>) em vez do HEAD, para nao ler o HEAD no meio de um merge. Novos testes de integracao cobrem merge simulado (HEAD antigo + indice novo), cartao velho e staging parcial. Nenhuma capability entra ou sai: 37 ids e estados iguais. Suite viva: 108 arquivos, 1173 passed | 4 skipped (1177), exit 0, 254,17 s."
+ },
+ "reavaliacao_porteira_desafio_0060_20261208": {
+  "date": "2026-12-08",
+  "scope": [
+   "spt-kit/porteira-repertorio.mjs",
+   "spt-kit/tests/porteira-desafio.test.mjs",
+   "tests/spt-kit-porteira-repertorio.test.ts",
+   "tests/spt-kit-porteira-paridade-off-by-one.test.ts",
+   "CAPACITY.md",
+   "CAPACITY.receipt.json",
+   "CHANGELOG.md"
+  ],
+  "delta": "ISSUE-LOCAL-0060: linhaDesafio() filtra linhas < 20 caracteres aparados (piso do verificador dex-testemunha); sem elegivel devolve desafio null com NAO MEDIDO honesto. Caso real: trilho CRG 71dfe17f derivava ## uv (reviewed) (16 chars) e agora deriva linha 45/78 (99 chars). RED->GREEN por spt-kit/tests/porteira-desafio.test.mjs (400 variantes + degenerado). Replicas dos testes vitest (linhaDesafioFixture/desafioContador) atualizadas ao contador elegivel (12/12 GREEN); wording da recusa -nao-vazia -> -elegivel. Nenhuma capability entra ou sai; 37 ids e estados iguais. Suite viva: 1161 passed | 15 failed | 4 skipped (1180), 109 arquivos; as 15 sao playbook em voo de outra janela.",
+  "head": "8e8cca261c17278e83ec0bd427a2182d487ea341",
+  "tree_hash": "e5824575a9c62d3e1d57b14c9ba030fb50f3cd73"
  }
 }

@@ -266,13 +266,20 @@ if (!trilhoBytes) { console.error(`S13: trilho inexistente: ${trilhoPath}`); pro
 const sha = createHash("sha256").update(trilhoBytes).digest("hex");
 
 // --- desafio de linha do TOOLSBOOK.index.md (derivado do sha do Trilho)
+// O desafio exige um trecho LITERAL da linha derivada, e o verificador
+// dex-testemunha reprova qualquer trecho com menos de 20 caracteres
+// (MIN_CARACTERES). Derivar entre linhas curtas produzia recibos
+// inconvergíveis por construção (ISSUE-LOCAL-0060): a derivacao considera
+// somente linhas elegiveis (>= 20 caracteres aparados).
+const MINIMO_DESAFIO = 20;
 function linhaDesafio() {
   const idx = `${ws}/TOOLSBOOK.index.md`;
   if (!existsSync(idx)) return null;
   const naoVazias = readFileSync(idx, "utf8").split(/\r?\n/).filter((l) => l.trim().length > 0);
-  if (!naoVazias.length) return null;
-  const n = Number(BigInt("0x" + sha.slice(0, 16)) % BigInt(naoVazias.length));
-  return { n, total: naoVazias.length, linha: naoVazias[n].trim() };
+  const elegiveis = naoVazias.filter((l) => l.trim().length >= MINIMO_DESAFIO);
+  if (!elegiveis.length) return null;
+  const n = Number(BigInt("0x" + sha.slice(0, 16)) % BigInt(elegiveis.length));
+  return { n, total: elegiveis.length, linha: elegiveis[n].trim() };
 }
 const desafio = linhaDesafio();
 
@@ -332,7 +339,7 @@ for (const obg of ["o_que_sabemos", "consulta_toolsbook", "tropecos_previstos"])
 }
 if (desafio) {
   const bate = ts.some((t) => t.obrigacao === "consulta_toolsbook" && t.tipo === "citacao" && String(t.trecho || "").trim() === desafio.linha);
-  if (!bate) add(`desafio de linha: trecho da citacao (obrigacao consulta_toolsbook, fonte TOOLSBOOK.index.md) nao bate com a linha ${desafio.n + 1}-nao-vazia de ${desafio.total}; rode --desafio para ver a linha exigida`);
+  if (!bate) add(`desafio de linha: trecho da citacao (obrigacao consulta_toolsbook, fonte TOOLSBOOK.index.md) nao bate com a linha ${desafio.n + 1}-elegivel de ${desafio.total}; rode --desafio para ver a linha exigida`);
 } else {
   add("TOOLSBOOK.index.md ausente no workspace — desafio NAO MEDIDO (fail-closed)");
 }
