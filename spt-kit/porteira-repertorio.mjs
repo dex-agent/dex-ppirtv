@@ -299,11 +299,22 @@ if (String(status).toUpperCase() === "RASCUNHO") {
   process.exit(0);
 }
 
-// --- recall_nivel: porteira cobra presenca e enum fora do RASCUNHO (D1, D2)
-let recallNivel = null;
+// --- forma do YAML: parse quebrado rejeita COMO FORMA (nao como campo ausente
+// — revisor-20 P3-1: catch silenciado derivava "recall_nivel_ausente" com rota
+// nao acionavel num bloco que nem parseia; classe repetida pela 0261)
+let yamlOk = true;
+let yamlDoc = null;
 if (m) {
-  try { recallNivel = (parse(m[1]) || {}).recall_nivel; } catch { /* forma invalida ja e S00 do preflight */ }
+  try { yamlDoc = parse(m[1]) || {}; } catch { yamlOk = false; }
 }
+if (!yamlOk) {
+  console.error(`S13: porteira de repertorio — YAML do front matter invalido (forma_invalida)`);
+  console.error(`    rota: corrija o YAML primeiro — o preflight (S00/S10) mostra os erros reais de sintaxe; as cobrancas de recall_nivel/fronteira so fazem sentido em YAML valido`);
+  process.exit(1);
+}
+
+// --- recall_nivel: porteira cobra presenca e enum fora do RASCUNHO (D1, D2)
+let recallNivel = yamlDoc.recall_nivel ?? null;
 const niveisValidos = ["N1", "N2", "N3", "N4", "N5"];
 if (!recallNivel) {
   console.error(`S13: porteira de repertorio — Trilho ATIVO sem recall_nivel (recall_nivel_ausente)`);
@@ -319,10 +330,7 @@ if (!niveisValidos.includes(String(recallNivel))) {
 // --- fronteira: porteira cobra PRESENCA nao-vazia fora do RASCUNHO
 // (ISSUE-LOCAL-0261, GO do dono via registry 2026-12-09; irma do recall_nivel,
 // campo mora dentro do abertura; conteudo semantico e da LLM — lei 1)
-let fronteira = null;
-if (m) {
-  try { fronteira = ((parse(m[1]) || {}).abertura || {}).fronteira; } catch { /* forma invalida ja e S00 do preflight */ }
-}
+let fronteira = ((yamlDoc.abertura || {}).fronteira) ?? null;
 if (!fronteira || !String(fronteira).trim()) {
   console.error(`S13: porteira de repertorio — Trilho ATIVO sem abertura.fronteira (fronteira_ausente)`);
   console.error(`    rota: preencha abertura.fronteira no bloco YAML (este trabalho cruza a fronteira semantico x deterministico? nao = segue; sim = convoque dex-auditoria-fronteiras + mentor-documental-fronteira-estocastico-deterministica como cooperadores das fases que tocam a fronteira e finque a bandeira: teste de regressao na dor) e regrave o recibo`);

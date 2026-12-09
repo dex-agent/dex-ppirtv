@@ -178,8 +178,20 @@ describe("recall_nivel — porteira de repertorio (S13)", () => {
     // Porta atual (ANTES da cura A-03): nao conhece recall_nivel, entao nao rejeita por falta dele.
     // O teste espera rejeicao tipada por recall_nivel_ausente — RED enquanto a porteira nao cobrar.
     const junto = (r.out + r.err).toLowerCase();
-    expect(junto).toContain("recall_nivel");
+    // Assercao tipada integral (revisor-20: a fraca "recall_nivel" deixava passar
+    // qualquer stderr com a palavra e exit 1)
+    expect(junto).toContain("recall_nivel_ausente");
     expect(r.code).toBe(1);
+  });
+
+  it("YAML malformado recebe reject de FORMA (nao recall_nivel_ausente com rota nao acionavel) — P3-1 do revisor-20", () => {
+    const quebrado = path.join(ws, "trilho-yaml-quebrado.md");
+    writeFileSync(quebrado, "---\ndex_contract: spt\nversion: 3\nstatus: 'PRONTO'\nrecall_nivel: [quebrado: sem-fecho\n---\n\n# corpo\n");
+    const r = runPorteira(["--conferir", quebrado, "--workspace", ws], { PORTEIRA_VERIFICADOR: stubPath });
+    const junto = r.out + r.err;
+    expect(r.code).toBe(1);
+    expect(junto).toContain("forma_invalida");
+    expect(junto).not.toContain("recall_nivel_ausente");
   });
 });
 

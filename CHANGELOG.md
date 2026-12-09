@@ -8,6 +8,14 @@ escopo, evidencias e lacunas quando existirem.
 
 ## [Unreleased] - 2026-07-28
 
+- **Porteira rejeita YAML malformado como forma, não como campo ausente (2026-12-09, P3-1 do 2º revisor do 6c9e70f)**:
+  o catch silenciado do parse derivava `recall_nivel_ausente` (classe repetida
+  pela 0261 como `fronteira_ausente`) com rota não acionável em trilho com
+  YAML quebrado. Cura: parse único no topo com reject tipado `forma_invalida`
+  apontando o preflight S00/S10 (erros reais de sintaxe) antes das cobranças de
+  campo. RED→GREEN pago; asserção do teste irmão fortalecida para o código
+  tipado literal. Veredito do 2º revisor (revisor-20, outra família):
+  ACEITAR_COM_CORRECOES — nenhum P1/P2 no diff do 0061.
 - **Trilho responde a fronteira semântico×determinístico e a porteira cobra (2026-12-09, ISSUE-LOCAL-0261 do registry)**:
   o bloco `abertura` do Trilho ganha o campo `fronteira` — pergunta condicional
   com CONVOCAÇÃO de especialistas (reconstrucao fiel do refinamento do dono (registry 0261 l.59, que e prosa; o unico literal, l.58, foi superado de proposito)):

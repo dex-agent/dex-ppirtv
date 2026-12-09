@@ -207,6 +207,16 @@ describe("fronteira — porteira de repertorio (S13)", () => {
     const r = runPorteira(["--conferir", trilhoRascunhoSem, "--workspace", ws], { PORTEIRA_VERIFICADOR: stubPath });
     expect(r.code, `saida: ${r.out} | ${r.err}`).toBe(0);
   });
+
+  it("YAML malformado recebe reject de FORMA (nao fronteira_ausente com rota nao acionavel) — P3-1 do revisor-20, classe repetida pela 0261", () => {
+    const quebrado = path.join(ws, "trilho-yaml-quebrado.md");
+    writeFileSync(quebrado, "---\ndex_contract: spt\nversion: 3\nstatus: 'PRONTO'\nabertura:\n  fronteira: [quebrado: sem-fecho\n---\n\n# corpo\n");
+    const r = runPorteira(["--conferir", quebrado, "--workspace", ws], { PORTEIRA_VERIFICADOR: stubPath });
+    const junto = r.out + r.err;
+    expect(r.code).toBe(1);
+    expect(junto).toContain("forma_invalida");
+    expect(junto).not.toContain("fronteira_ausente");
+  });
 });
 
 describe("fronteira — preflight (S10, irmao do recall_nivel)", () => {

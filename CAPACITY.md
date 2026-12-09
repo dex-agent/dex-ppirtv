@@ -1,3 +1,15 @@
+## Reavaliação — P3-1 do 2º revisor: porteira rejeita forma inválida como forma (2026-12-09)
+
+Delta sobre `3610854` (veredito revisor-20, ACEITAR_COM_CORRECOES): a porteira
+silenciava o parse do YAML e derivava `recall_nivel_ausente` (classe repetida
+pela 0261 como `fronteira_ausente`) em trilho com YAML malformado — rota não
+acionável num bloco que nem parseia. Cura: parse único no topo com reject
+tipado `forma_invalida` apontando o preflight (S00/S10 mostra os erros reais),
+antes das cobranças de campo. RED pago (EXIT=1 com a rota errada) → GREEN 45/45
+nos 5 focais + asserção fraca do teste irmão fortalecida
+(`recall_nivel_ausente` literal). Sem capability nova na matriz (37 ids).
+Recibo `reavaliacao_p31_porteira_forma_invalida_261209`.
+
 ## Reavaliação — emenda CI da paridade 0064: workspace dinâmico no fixture (2026-12-09)
 
 Delta sobre `9ccc819` (run 48371461111, ubuntu failure): o fixture cravava
