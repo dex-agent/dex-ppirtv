@@ -2785,6 +2785,8 @@
   ],
   "delta": "ISSUE-LOCAL-0059 lane 2: vitest 3.2.7->5.1.2 (dois majors, --save-exact) remedia tinypool (RCE) e vitest (path traversal); audit 4->1 (critical 2->0; resta zod high <4.6.6, fix major, pendencia com o dono); ZERO reparo — vitest.config.ts e tests/ intocados; suite 1201|0|4 identica a lane 1, suite-diff por nome exit 0; types exit 0. Nenhuma capability nova; 37 ids e estados iguais.",
   "head": "bf812b834df4accea5bb3e7a2d9be96794e165ac",
-  "tree_hash": "d16b1d564b8cf52fdc5e1b47ffab98b44107f204"
+  "tree_hash": "d16b1d564b8cf52fdc5e1b47ffab98b44107f204",
+  "commit_lane1": "bf812b8",
+  "er19": "cadeia check sem capacity exit 0 em arvore limpa (npm ci + audit:canonical + flow-engine + build + types + suite)"
  }
 }

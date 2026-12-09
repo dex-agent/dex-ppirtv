@@ -11,7 +11,7 @@ da 0059 → pendência com o dono no fechamento). **Zero reparo**: a suíte de
 1; suite-diff por nome exit 0). Tipos limpos sob os tipos novos
 (check:types exit 0). src/** intocado pela lane (o src sujo da árvore é a
 0065 da janela irmã). Decisão registrada em
-`.agents/TEMP/0059-dependencias/decisao-lane2.md`. Nenhuma capability entra
+`.agents/TEMP/0059-dependencias/decisao-lane2.md`. Execução: lane 1 commitada em `bf812b8`; cadeia check SEM o passo capacity verde em árvore limpa (`npm ci` + audit:canonical + flow-engine + build + types + suíte, ER-19 exit 0). Ressalva de corrida: este par CAPACITY entrou no HEAD via o commit `7119507` da janela irmã (0065), que o carregou no meio da operação da lane 2 — este commit adiciona o delta de execução. Nenhuma capability entra
 ou sai: os 37 ids e estados seguem iguais. Recibo
 `reavaliacao_dependencias_lane2_0059_20261209`.
 
