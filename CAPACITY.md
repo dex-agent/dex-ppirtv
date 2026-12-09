@@ -1,3 +1,12 @@
+## Reavaliação — ISSUE-LOCAL-0064: teste de paridade kit×MCP (2026-12-09)
+
+Delta sobre `43bafd2`: `tests/issue-local-0064-paridade-kit-mcp.test.ts` (3/3)
+— o `spt_validate` REAL (spawn de `dist/index.js`, protocolo 2024-11-05) contra
+trilho com `abertura.fronteira` (valida), sem (D1 valida) e vazia (reprova com
+`fronteira`, mesma forma da porteira). Vacina da classe do ouro da 0063: check
+verde não prova paridade kit×MCP. Sem capability nova na matriz (37 ids).
+Recibo `reavaliacao_issue0064_paridade_kit_mcp_261209`.
+
 ## Reavaliação — ficha spt-preflight re-ancorada ao sha da emenda fronteira (2026-12-09)
 
 Delta sobre `a566700`: a emenda 0261 mudou `spt-kit/preflight.mjs` e o CI run

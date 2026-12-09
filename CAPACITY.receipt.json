@@ -1,4 +1,13 @@
 {
+ "reavaliacao_issue0064_paridade_kit_mcp_261209": {
+  "date": "2026-12-09",
+  "scope": [
+   "tests/issue-local-0064-paridade-kit-mcp.test.ts",
+   "CAPACITY.md",
+   "CAPACITY.receipt.json"
+  ],
+  "delta": "Sobre 43bafd2 (ISSUE-LOCAL-0064, registry): teste de paridade kit x MCP — spt_validate REAL (spawn dist/index.js, protocolo 2024-11-05) contra trilho com abertura.fronteira (valida true), sem (D1 valida true) e vazia (reprova com fronteira — mesma forma da porteira). Vacina da classe do ouro da 0063: check verde nao prova paridade kit x MCP. Fixtures dentro do workspace (spt_path fora reprova por binding — tropeco medido). Sem capability nova na matriz: 37 ids."
+ },
  "reavaliacao_fronteira_0261_20261209": {
   "date": "2026-12-09",
   "scope": [
