@@ -8,6 +8,19 @@ escopo, evidencias e lacunas quando existirem.
 
 ## [Unreleased] - 2026-07-28
 
+- **Trilho declara `recall_nivel` e a porteira cobra (2026-12-09, ISSUE-LOCAL-0061)**:
+  o bloco YAML do Trilho ganha `recall_nivel` (enum `N1|N2|N3|N4|N5`, default
+  `N1` aplicado no motor, código próprio `RECALL_NIVEL_INVALIDO`; N0 nunca é
+  válido); a porteira de repertório cobra a DECLARAÇÃO fora de RASCUNHO
+  (rejects tipados `recall_nivel_ausente`/`RECALL_NIVEL_INVALIDO` com rota de
+  cura) e o preflight S10 trata a chave como CONHECIDA sem torná-la obrigatória
+  (transição compatível D1: Trilhos antigos não quebram no motor). Tipografia
+  dos 6 níveis mora na nota citável global `RECALL-NIVEIS` (fonte única; o kit
+  guarda só o ponteiro). SCHEMA rev 7 supersede rev 6. Teste novo com 6 casos
+  (motor, porteira, preflight) pago RED→GREEN. Origem: 5 falhas de recall na
+  lane do grafo 740/741 com cobrança do dono ("definir no SPT qual vai ser o
+  nível de recall"); execução na thread principal após ordem do dono
+  (engenharia densa não vai a subagente).
 - **Porteira de repertório deriva o desafio só entre linhas elegíveis (2026-12-08, ISSUE-LOCAL-0060)**:
   `linhaDesafio()` passa a filtrar linhas com menos de 20 caracteres aparados
   (o mínimo que o verificador dex-testemunha aceita); antes derivava entre

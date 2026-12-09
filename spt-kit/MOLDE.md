@@ -13,6 +13,25 @@ que cobra por escrito o Trilho registryado via `node spt-kit/porteira-repertorio
 comando de cura). Leitura e 1-2 passos seguem isentos (`--somente-leitura`,
 `--passos <3`).
 
+## recall_nivel (contrato de forma; conteudo e da nota citavel)
+
+O bloco YAML declara `recall_nivel` com o contrato de forma da maquina:
+enum `N1|N2|N3|N4|N5`, default `N1` e codigo proprio `RECALL_NIVEL_INVALIDO`
+(N0 nunca e valor valido). O default `N1` e pago quando o trilho nao declara
+outro; `N4` quando o assunto tem bancada dona viva; `N5` para incidente.
+
+A tipografia dos seis niveis (N0..N5 + regras de escalada) mora somente na
+nota citavel global `niveis-recall-spt-schema.md`, localizador `RECALL-NIVEIS`
+(`~/.agents/notas-citaveis/notas/`) — este spt-kit so guarda o ponteiro por
+nome + localizador e o enum de forma; nunca copia a tipografia para cá.
+
+Fronteira (doc 10 lei 1): a maquina (zod + porteira + preflight) cobra a
+FORMA (presenca fora de RASCUNHO + enum); o CONTEUDO (recall pago de verdade,
+hit aberto, escalada +1) e da sessao/fechamento.
+
+Vacina do enfeite: nao acrescente nada antes da primeira linha `---` do bloco
+YAML; o header de prosa deste molde nao e copiado para o trilho (gera S00).
+
 ---
 dex_contract: spt
 version: 3
@@ -20,6 +39,7 @@ status: 'RASCUNHO'
 owner: 'TODO-PREENCHER owner (skill dona da criacao)'
 date: 'TODO-PREENCHER YYYY-MM-DD'
 workspace: 'TODO-PREENCHER caminho absoluto do workspace'
+recall_nivel: 'N1'
 abertura:
   contexto: 'TODO-PREENCHER o que ja sabemos disso ($dex-find-contexto-integrado: achados + fontes vivas)'
   ferramentas: 'TODO-PREENCHER quais ferramentas/scripts/skills/receitas temos disso ($dex-find-tools + TOOLSBOOK)'

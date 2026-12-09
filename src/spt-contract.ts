@@ -149,6 +149,8 @@ const sptV3Schema: z.ZodType<SptV3Contract> = z
       })
       .strict()
       .optional(),
+    // recall_nivel tipado: enum N1..N5, default N1. N0 nunca e valor valido.
+    recall_nivel: z.enum(["N1", "N2", "N3", "N4", "N5"] as const).default("N1"),
     requirements: z.array(requirementSchema).min(1, "must contain at least one requirement"),
     tasks: z.array(taskSchema).min(1, "must contain at least one task"),
     closure_gates: requiredTextList
@@ -190,7 +192,12 @@ export function parseSptDocument(input: string): SptParseResult {
         const quoteHint = /expected string, received object/i.test(issue.message)
           ? " (hint: quote list items containing ': ' — a 'text: more' item becomes a YAML mapping)"
           : "";
-        return `${prefix}.${issuePath}: ${issue.message}${quoteHint}`;
+        let mensagem = issue.message;
+        // Codigo proprio para recall_nivel fora do enum (N0 nao e valor valido).
+        if (Array.isArray(issue.path) && issue.path[0] === "recall_nivel") {
+          mensagem = `RECALL_NIVEL_INVALIDO: ${mensagem}`;
+        }
+        return `${prefix}.${issuePath}: ${mensagem}${quoteHint}`;
       })
     );
   }

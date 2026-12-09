@@ -152,6 +152,9 @@ export type SptV3Contract = Omit<
   // R19 (transicao compativel): opcional no motor — ausencia vira WARNING
   // (nao missing); presente = validado completo. Porta dura = preflight S12.
   abertura?: { contexto: string; ferramentas: string; mentor: string };
+  // recall_nivel tipado (enum N1..N5, default N1 aplicado pelo motor).
+  // N0 nunca e valor valido: fora do enum, rejeitado com codigo RECALL_NIVEL_INVALIDO.
+  recall_nivel?: "N1" | "N2" | "N3" | "N4" | "N5";
   requirements: SptV3Requirement[];
   tasks: SptV3Task[];
   closure_gates: string[];

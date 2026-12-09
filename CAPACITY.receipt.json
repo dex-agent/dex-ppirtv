@@ -16,8 +16,8 @@
    "tests/spt-kit-porteira-paridade-off-by-one.test.ts",
    "CHANGELOG.md"
   ],
-  "delta": "Sobre 192ce8c (corte ISSUE-LOCAL-0061, executado na thread principal): recall_nivel tipado no Trilho SPT (enum N1..N5, default N1 no motor, codigo RECALL_NIVEL_INVALIDO, N0 proibido); porteira cobra a declaracao fora de RASCUNHO com rejects tipados; preflight S10 trata recall_nivel como chave conhecida NAO obrigatoria (transicao compativel D1) e checa o enum; SCHEMA rev 7 supersede rev 6; 6 casos de teste novo (motor/porteira/preflight) + 2 suites existentes curadas (fixtures ganham recall_nivel N1 — regressao provada pelo revisor independente com baseline e curada sem enfraquecer a porteira); rota S13 repassa a rota especifica do recall_nivel e rota de motor anterior ao campo. Nenhuma capability entra ou sai da matriz: spt-preflight ganha detalhe no S10/S13 (ficha no TOOLSBOOK re-ancorada). Suite: teste novo 6/6; porteira 10/10; paridade 2/2; npm run check re-executado com exit REAL apos cura do pipe mascarado.",
-  "head": "192ce8cc3f1beefbecb2b27930010f5b7f1c1cbc"
+  "delta": "Sobre a0a3494 (corte ISSUE-LOCAL-0061, executado na thread principal): recall_nivel tipado no Trilho SPT (enum N1..N5, default N1 no motor, codigo RECALL_NIVEL_INVALIDO, N0 proibido); porteira cobra a declaracao fora de RASCUNHO com rejects tipados; preflight S10 trata recall_nivel como chave conhecida NAO obrigatoria (transicao compativel D1) e checa o enum; SCHEMA rev 7 supersede rev 6; 6 casos de teste novo (motor/porteira/preflight) + 2 suites existentes curadas (fixtures ganham recall_nivel N1 — regressao provada pelo revisor independente com baseline e curada sem enfraquecer a porteira); rota S13 repassa a rota especifica do recall_nivel e rota de motor anterior ao campo. Nenhuma capability entra ou sai da matriz: spt-preflight ganha detalhe no S10/S13 (ficha no TOOLSBOOK re-ancorada). Suite: teste novo 6/6; porteira 10/10; paridade 2/2; npm run check re-executado com exit REAL apos cura do pipe mascarado.",
+  "head": "a0a34943abf0dd8c635e064f2676ba78a83fa997"
  },
  "reavaliacao_toolsbook_pos_compactacao_20261209": {
   "date": "2026-12-09",
@@ -1097,10 +1097,10 @@
   ]
  },
  "objeto": "dex-PPIRTV - servidor MCP executor PPIRTV + launcher + dex-agent local",
- "fotografia_id": "2026-12-09-playbook-consumidor-0030",
- "head": "192ce8cc3f1beefbecb2b27930010f5b7f1c1cbc",
- "tree_hash": "17aa6026b226fd0b50adcd4fe67e30cfb7533b48",
- "generated_at": "2026-12-09T14:08:20Z",
+ "fotografia_id": "2026-12-09-recall-nivel-0061",
+ "head": "a0a34943abf0dd8c635e064f2676ba78a83fa997",
+ "tree_hash": "b62719c3864c549a9f477b920284be42c0b83f2c",
+ "generated_at": "2026-12-09T15:21:21Z",
  "ambiente": "Windows Server; Node 24.16; workspace C:/CodexProjetos/dex-PPIRTV; MCP stdio local; reavaliacao viva 2026-12-04 (suite 283.84s)",
  "escopo": [
   "Capacidades acionaveis por consumidores: agente MCP, dono, casa"
@@ -2636,7 +2636,7 @@
   ],
   "delta": "Sobre 2bd0d40: excecao R10 versionada para o par de stubs identicos das fixtures de nascimento (stub-verificador.py:main x verificar-recibo.py:main) — ambos simulam o mesmo verificador dex-testemunha em testes, nao sao duplicacao de producao. Nenhuma capability nova; as 37 seguem com mesmos ids e estados. Reavaliacao viva da suite no mesmo bloco.",
   "head": "2bd0d40d247527fd4f0138a3d8b2d896f1e9d93e",
-  "tree_hash": "17aa6026b226fd0b50adcd4fe67e30cfb7533b48"
+  "tree_hash": "b62719c3864c549a9f477b920284be42c0b83f2c"
  },
  "reavaliacao_cura_0051_indice_20261206": {
   "date": "2026-12-06",

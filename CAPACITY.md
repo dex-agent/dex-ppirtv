@@ -1,6 +1,6 @@
 ## Reavaliação — corte ISSUE-LOCAL-0061: recall_nivel no Trilho SPT (2026-12-09)
 
-Delta sobre `192ce8c`: `recall_nivel` tipado no Trilho SPT — enum
+Delta sobre `a0a3494`: `recall_nivel` tipado no Trilho SPT — enum
 `N1|N2|N3|N4|N5`, default `N1` aplicado no motor
 (`src/spt-contract.ts` + `src/domain.ts`), código próprio
 `RECALL_NIVEL_INVALIDO` (N0 proibido); porteira de repertório cobra a

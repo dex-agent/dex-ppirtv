@@ -299,6 +299,23 @@ if (String(status).toUpperCase() === "RASCUNHO") {
   process.exit(0);
 }
 
+// --- recall_nivel: porteira cobra presenca e enum fora do RASCUNHO (D1, D2)
+let recallNivel = null;
+if (m) {
+  try { recallNivel = (parse(m[1]) || {}).recall_nivel; } catch { /* forma invalida ja e S00 do preflight */ }
+}
+const niveisValidos = ["N1", "N2", "N3", "N4", "N5"];
+if (!recallNivel) {
+  console.error(`S13: porteira de repertorio — Trilho ATIVO sem recall_nivel (recall_nivel_ausente)`);
+  console.error(`    rota: acrescente recall_nivel: 'N1' (ou N2..N5) ao bloco YAML do Trilho e regrave o recibo (o trilho_sha256 vincula aos BYTES do Trilho)`);
+  process.exit(1);
+}
+if (!niveisValidos.includes(String(recallNivel))) {
+  console.error(`S13: porteira de repertorio — recall_nivel invalido '${String(recallNivel)}' (RECALL_NIVEL_INVALIDO: so N1|N2|N3|N4|N5 sao validos)`);
+  console.error(`    rota: corrija recall_nivel para N1..N5 e regrave o recibo`);
+  process.exit(1);
+}
+
 // --- recibo com trilho_sha256 igual
 const dirRecibos = `${ws}/.agents/receipts/repertorio-spt`;
 let recibo = null;

@@ -44,3 +44,13 @@ O recibo de repertório (`dex.repertorio.spt.v1`) é cobrado AQUI, na instancia�
    `node spt-kit/porteira-repertorio.mjs --desafio <seu-spt.md> --workspace <ws>`
 4. Re-confira: `node spt-kit/porteira-repertorio.mjs --conferir <seu-spt.md> --workspace <ws>` — exit 0.
 Trilho editado (hash novo) cobra de novo; reexecução do mesmo Trilho fica válida.
+
+## recall_nivel (N1..N5)
+
+O MOLDE declara o campo `recall_nivel` (enum `N1|N2|N3|N4|N5`, default `N1`,
+codigo `RECALL_NIVEL_INVALIDO`; N0 nunca e valor valido). A tipografia dos
+niveis mora na nota citavel global `niveis-recall-spt-schema.md`
+(localizador `RECALL-NIVEIS`); o kit guarda so o ponteiro e o enum de forma.
+
+Closeout: ao fechar o Trilho, cite o `recall_nivel` executado no fechamento
+do bloco (qual nivel foi pago e por qual bloco).

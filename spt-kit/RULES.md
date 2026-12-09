@@ -63,11 +63,14 @@ wrapper com outro nome que pule tests/ permanece julgamento de agente.
 O sha256 de `MOLDE.md` é registrado em `SCHEMA/dex.spt.v3.schm.md`.
 Verificação: `preflight.mjs --checksum <arquivo>` compara e acusa **S09** em divergência.
 
-## S10: shape dos 22 campos (fora da numeração R)
-Presença e shape dos 22 campos do `dex.spt.v3` (lista espelhada de
+## S10: shape dos 22 campos + recall_nivel conhecida (fora da numeração R)
+Presença e shape dos 22 campos obrigatórios do `dex.spt.v3` (lista espelhada de
 `SCHEMA/dex.spt.v3.schm.md`; bump junto quando o schema mudar). Campo obrigatório
 ausente, `plan` fora de array de strings, `tasks` sem objetos, `uncertainties`
-com menos de 1 item e chave desconhecida acusam **S10**.
+com menos de 1 item e chave desconhecida acusam **S10**. `recall_nivel` é chave
+CONHECIDA mas NÃO obrigatória no S10 (ISSUE-LOCAL-0061/D1): o motor aplica
+default `N1`, a porteira cobra a DECLARAÇÃO fora de RASCUNHO e um valor fora do
+enum `N1|N2|N3|N4|N5` acusa **S10** com `RECALL_NIVEL_INVALIDO`.
 Verificação: preflight confere a lista, os 3 shapes e as chaves; `spt_validate`
 permanece a autoridade do schema estrito.
 **Paridade com o motor (GitHub #51):** quando `dist/spt-contract.js` está ao

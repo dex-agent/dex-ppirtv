@@ -8,6 +8,8 @@ import { existsSync, readFileSync } from "node:fs";
 import { createHash } from "node:crypto";
 import { parseDocument } from "yaml";
 import { spawnSync } from "node:child_process";
+import os from "node:os";
+import path from "node:path";
 
 const args = process.argv.slice(2);
 
@@ -62,8 +64,12 @@ function loadFront(file) {
   return doc;
 }
 
-// S10: shape dos 21 campos — lista espelha SCHEMA/dex.spt.v3.schm.md (bump junto quando o schema mudar)
+// S10: shape — 22 campos obrigatorios + recall_nivel como CHAVE CONHECIDA (nao
+// obrigatoria: a presenca e cobrada pela porteira FORA de RASCUNHO e o motor
+// aplica default N1 — ISSUE-LOCAL-0061/D1; lista espelha SCHEMA/dex.spt.v3.schm.md,
+// bump junto quando o schema mudar)
 const REQUIRED_FIELDS = ["dex_contract", "version", "status", "owner", "date", "workspace", "abertura", "origin", "goal", "context", "problem", "decision", "scope", "requirements", "plan", "tasks", "closure_gates", "risks", "uncertainties", "gates", "validation", "execution_prompt"];
+const KNOWN_FIELDS = [...REQUIRED_FIELDS, "recall_nivel"];
 
 function checkRequiredShape(d) {
   const ausentes = REQUIRED_FIELDS.filter((k) => d[k] === undefined || d[k] === null);
@@ -71,8 +77,13 @@ function checkRequiredShape(d) {
   if (!Array.isArray(d.plan) || d.plan.some((p) => typeof p !== "string")) add("S10", "plan deve ser array de strings");
   if (!Array.isArray(d.tasks) || d.tasks.some((t) => typeof t !== "object" || t === null)) add("S10", "tasks devem ser array de objetos");
   if (!Array.isArray(d.uncertainties) || d.uncertainties.length < 1) add("S10", "uncertainties exige no minimo 1 item");
-  const desconhecidas = Object.keys(d).filter((k) => !REQUIRED_FIELDS.includes(k));
-  if (desconhecidas.length) add("S10", `chave desconhecida: ${desconhecidas.join(", ")}; validas: ${REQUIRED_FIELDS.join(", ")}`);
+  const desconhecidas = Object.keys(d).filter((k) => !KNOWN_FIELDS.includes(k));
+  if (desconhecidas.length) add("S10", `chave desconhecida: ${desconhecidas.join(", ")}; validas: ${KNOWN_FIELDS.join(", ")}`);
+  if (d.recall_nivel !== undefined) {
+    const niveis = ["N1", "N2", "N3", "N4", "N5"];
+    if (!niveis.includes(String(d.recall_nivel)))
+      add("S10", `recall_nivel invalido '${String(d.recall_nivel)}' (RECALL_NIVEL_INVALIDO: so N1|N2|N3|N4|N5; N0 nunca e valor valido)`);
+  }
   // R19 (abertura obrigatoria): as 3 perguntas base de TODO trabalho viram
   // gate — o hook cobra a FORMA (presenca nao-vazia dos 3 campos), o LLM
   // paga e mostra o CONTEUDO (doc 10 lei 1; plaquinha global
@@ -168,7 +179,9 @@ async function conferirComOMotor(frontPresente) {
     // (campo extra) e recebe a rota de correção de campo, nunca a de update.
     const rota = /Unrecognized key\(s\) in object: 'abertura'/.test(erro)
       ? " — o motor DESTA instalação é anterior ao bloco abertura (R19): atualize o motor antes de usar este kit (ordem: motor primeiro, kit depois)"
-      : " — corrija o campo citado; a lista oficial é o schema do motor (src/spt-contract.ts)";
+      : /Unrecognized key\(s\) in object: 'recall_nivel'/.test(erro)
+        ? " — o motor DESTA instalação é anterior ao campo recall_nivel (ISSUE-LOCAL-0061): atualize o motor antes de usar este kit (ordem: motor primeiro, kit depois); NÃO remova o campo — a porteira cobra a declaração fora de RASCUNHO"
+        : " — corrija o campo citado; a lista oficial é o schema do motor (src/spt-contract.ts)";
     add("S10", `rejeitado pelo motor: ${erro}${rota}`);
   }
 }
@@ -187,11 +200,36 @@ function conferirPorteira(sptPath) {
     console.log("nota: porteira-repertorio.mjs ausente ao lado do preflight — kit parcial: S13 desligado (declaracao, nao prova); copie o spt-kit inteiro para habilitar a porteira de repertorio.");
     return;
   }
-  const r = spawnSync(process.execPath, [porteiraUrl.pathname.replace(/^\/([A-Za-z]:)/, "$1"), "--conferir", sptPath, "--workspace", process.cwd()], { encoding: "utf8" });
+  // ISSUE-LOCAL-0061: a porteira confere testemunhas com o verificador da
+  // dex-testemunha; o padrão do kit procura ${ws}/dex-testemunha/... (copie o
+  // pacote), mas na janela do repo o verificador REAL mora na skill global —
+  // injeta no env quando existir. Nem global nem copia: fail-closed declarado
+  // com a rota (testemunhas NAO MEDIDAS nunca viram prova).
+  function spawnEnv(sptPathRef) {
+    const env = { ...process.env };
+    const global = path.join(os.homedir(), ".agents", "skills", "dex-testemunha", "scripts", "verificar-recibo.py");
+    if (!env.PORTEIRA_VERIFICADOR && existsSync(global)) env.PORTEIRA_VERIFICADOR = global;
+    return env;
+  }
+  const r = spawnSync(process.execPath, [porteiraUrl.pathname.replace(/^\/([A-Za-z]:)/, "$1"), "--conferir", sptPath, "--workspace", process.cwd()], { encoding: "utf8", env: spawnEnv(sptPath) });
   if (r.status === 0) return; // rascunho nao cobra; recibo valido passa
   const bruto = String(r.stderr || r.stdout || "");
-  const linhas = bruto.split(String.fromCharCode(10)).filter((l) => l.trim() && !/^\s*-\s/.test(l) && !l.startsWith("    "));
+  const todas = bruto.split(String.fromCharCode(10)).filter((l) => l.trim());
+  const linhas = todas.filter((l) => !/^\s*-\s/.test(l) && !l.startsWith("    "));
   const cabeca = linhas.find((l) => l.includes("S13")) || linhas[0] || `porteira saiu com exit ${r.status}`;
+  // ISSUE-LOCAL-0061: recusa de recall_nivel JA TRAZ a rota especifica da
+  // porteira (recall_nivel_ausente / RECALL_NIVEL_INVALIDO) — as linhas de
+  // rota dela são INDENTADAS (4 espaços), então extraí-las do BRUTO (o filtro
+  // de indentação abaixo as descartaria; revisão independente 2026-12-09).
+  if (/recall_nivel/.test(cabeca)) {
+    const rotas = todas.filter((l) => l.trim().startsWith("rota:"));
+    add("S13", cabeca.replace(/^S13:\s*/, "") + (rotas.length ? " — " + rotas.map((l) => l.trim().replace(/^rota:\s*/, "rota: ")).join("; ") : ""));
+    return;
+  }
+  if (/verificador ausente/.test(cabeca)) {
+    add("S13", cabeca.replace(/^S13:\s*/, "") + " — rota: instale a skill dex-testemunha no registry ou aponte PORTEIRA_VERIFICADOR para o verificar-recibo.py real (testemunhas NAO MEDIDAS nao viram prova)");
+    return;
+  }
   add("S13", cabeca.replace(/^S13:\s*/, "") + " — rota: node spt-kit/porteira-repertorio.mjs --molde (preencha, pague as 4 perguntas com testemunhas e re-confira)");
 }
 
