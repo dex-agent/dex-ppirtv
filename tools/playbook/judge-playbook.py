@@ -1,14 +1,4 @@
 #!/usr/bin/env python3
-# TRIADE-DOC-261119 (--schema/--usage; casa GATE-DOC-ADMISSAO-HELP-SCHEMA-USAGE,
-# cobranca do toolsbook --check registry 3.531.0) — intercept PRE-argparse.
-_av = __import__("sys").argv[1:2]
-if _av and _av[0] in ("--schema", "--usage"):
-    _doc = {"tool": "judge-playbook", "purpose": "juiz da projecao playbook (resposta do agente cego x index publicado)", "contract": "dex.triade.v1", "inputs": ["--answer <arquivo>", "--index <index.json>"], "outputs": ["stdout veredito"]}
-    if _av[0] == "--schema":
-        print(__import__("json").dumps(_doc, ensure_ascii=False, indent=2))
-    else:
-        print('usage: python tools/playbook/judge-playbook.py --answer <resposta.md> --index <PLAYBOOK.index.json> — julga a resposta do agente cego contra o index do PLAYBOOK (exit 0 passou, exit 2 falhou).')
-    raise SystemExit(0)
 """judge-playbook.py — juiz mecanico da prova cega V5 (design arena-zcode campeao).
 
 Criterios (intersecao de conjuntos; eco do AGENTS.md nao casa):
@@ -18,9 +8,6 @@ Criterios (intersecao de conjuntos; eco do AGENTS.md nao casa):
   4. se a regra citada tem rotas, a resposta cita >=1 rota da regra.
 
 Exit 0 = passou; exit 2 = falhou (criterios nao cumpridos acima).
-
-Reuso: tools/playbook (index gerado pelo generate-playbook.py)
-Perigo: read-only (juiz mecânico da prova cega V5)
 """
 
 import argparse
@@ -36,9 +23,36 @@ def norm(text):
 
 def main():
     ap = argparse.ArgumentParser(description="Juiz mecanico da prova cega do playbook")
-    ap.add_argument("--answer", required=True, help="arquivo com a resposta do agente cego")
-    ap.add_argument("--index", required=True, help="PLAYBOOK.index.json de referencia")
+    ap.add_argument("--answer", help="arquivo com a resposta do agente cego")
+    ap.add_argument("--index", help="PLAYBOOK.index.json de referencia")
+    ap.add_argument("--schema", action="store_true",
+                    help="imprime o contrato do juiz e sai (triade documental)")
+    ap.add_argument("--usage", action="store_true",
+                    help="imprime receitas canonicas e sai (triade documental)")
     args = ap.parse_args()
+    if args.schema:
+        print(json.dumps({
+            "tool": "judge-playbook",
+            "purpose": "juiz mecanico da prova cega V5 do playbook",
+            "contract": "dex.playbook.judge.v1",
+            "inputs": ["--answer <arquivo da resposta do agente cego>",
+                       "--index <PLAYBOOK.index.json de referencia>"],
+            "criteria": [
+                "a resposta menciona PLAYBOOK.md",
+                "cita >=1 selo real do index (pb-<8hex>)",
+                "cita >=1 localizador real do index",
+                "regra citada com rotas exige >=1 rota citada",
+            ],
+            "exit_codes": {"0": "passou", "2": "falhou"},
+        }, indent=2))
+        return 0
+    if args.usage:
+        print("USO: python -B tools/playbook/judge-playbook.py --answer resposta.md --index PLAYBOOK.index.json")
+        print("     exit 0 = passou; exit 2 = falhou (criterios do --schema).")
+        print("A resposta vem do agente cego da prova V5: estimulo sem a palavra playbook.")
+        return 0
+    if not args.answer or not args.index:
+        ap.error("the following arguments are required: --answer, --index")
 
     answer_raw = Path(args.answer).read_text(encoding="utf-8-sig", errors="replace")
     answer = norm(answer_raw)

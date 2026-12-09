@@ -91,3 +91,4 @@ fi
 if git diff --cached --name-only -- '*.py' | grep -q .; then
   python -B tools/check-duplicacao-delta.py --check || exit 1
 fi
+python -B tools/playbook/generate-playbook.py --repo . --check

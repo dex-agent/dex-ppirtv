@@ -151,6 +151,16 @@ Bloqueia pronto quando: houve problema e nenhuma busca vizinha foi feita.
 
 ### P2. Memoria sem lembranca e entulho inutil
 
+Carimbo do dono (2026-12-08):
+
+- “O errado não vira certo por antiguidade: conserte na descoberta — entropia adiada é dívida com juros.”
+- “Fale com a regra, não com o inventário — o que você nomeia, você limita.”
+- “Repetição com correção gera evolução.”
+- “O critério da casa: trabalho que depende de lembrança do dono é dívida/pendência.”
+- “Excesso de confiança gera arrogância.”
+- “Meça antes de agir; medir nunca presumir.”
+
+
 Gatilho: memoria criada/atualizada, aprendizado reutilizavel, memoria movida,
 conhecimento L3 criado ou busca de contexto lembrado.
 

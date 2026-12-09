@@ -1,3 +1,32 @@
+## Reavaliação — base de retomada 2C + ferramentas do playbook na versão dos templates novos (2026-12-09)
+
+Delta sobre `bbd2b31`: (a) `tools/pos-compactacao.py` nasce como motor da
+retomada pós-compactação geração 2C (lê combinados, demandas e o índice de
+memórias do disco; recibo preenchido pela ferramenta, não pela sessão;
+evidência em `evidencias/pos-compactacao/recibo-733425e9-2c-1796601450546.md`);
+(b) `tools/playbook/generate-playbook.py` e `tools/playbook/judge-playbook.py`
+passam à versão dos templates da `dex-playbook-entrada`, com sha256 do conteúdo
+com fim de linha normalizado (CRLF -> LF; cura da classe ISSUE-LOCAL-0051) e
+rebasing de links relativos de fonte em subpasta (ISSUE-LOCAL-0061);
+(c) `tools/playbook/hooks/pre-commit` é preservado com +1 linha do drift gate
+(`generate-playbook.py --check` ao fim); (d) `tools/playbook/playbook-sources.txt`
+deixa de declarar `docs/PLAYBOOK-RULES.md`; (e) `principles/PRINCIPLES.md`
+recebe o carimbo do dono de 2026-12-08; (f) as projeções `PLAYBOOK.md` e
+`PLAYBOOK.index.json` são regeneradas. Nenhuma capability entra ou sai da
+matriz: os 37 ids e estados seguem iguais. Sem execução de suíte neste corte
+(o gate CAPACITY cobrou o par; a última medição viva segue a do corte 0060).
+Recibo `reavaliacao_base_retomada_2c_playbook_20261209`.
+
+| Superfície | Delta observado | Evidência |
+|---|---|---|
+| Retomada 2C | motor novo da retomada pós-compactação; recibo preenchido pela ferramenta | `tools/pos-compactacao.py`, `evidencias/pos-compactacao/` |
+| Gerador/julgador do playbook | templates novos; sha por conteúdo com EOL normalizado; links rebasados | `tools/playbook/generate-playbook.py`, `tools/playbook/judge-playbook.py` |
+| Hook do playbook | preservado, +1 linha do drift gate | `tools/playbook/hooks/pre-commit` |
+| Fontes do playbook | `docs/PLAYBOOK-RULES.md` sai da lista | `tools/playbook/playbook-sources.txt` |
+| Princípios | carimbo do dono de 2026-12-08 | `principles/PRINCIPLES.md` |
+| Projeções | PLAYBOOK.md/index regenerados | `PLAYBOOK.md`, `PLAYBOOK.index.json` |
+| Matriz CAPACITY | 37 capabilities, mesmos ids e estados | `CAPACITY.receipt.json` |
+
 ## Reavaliação — porteira deriva o desafio só entre linhas elegíveis (2026-12-08, ISSUE-LOCAL-0060)
 
 Delta sobre `8e8cca2`: a `linhaDesafio()` de `spt-kit/porteira-repertorio.mjs`

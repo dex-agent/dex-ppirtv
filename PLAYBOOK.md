@@ -4,8 +4,8 @@ description: "Regras de decisao e procedimentos deste projeto - projecao gerada 
 type: playbook
 generated_by: "tools/playbook/generate-playbook.py"
 authority: derived_projection
-sources_revision: "sha256:646a422b7fd9460555002c6e67cb4d3ce06ba7736bfaa7ba18397bcd4883083b"
-sent_revision: "sha256:4168c941ed6490071348f65b62ea8abab2c9d42238f2726d6e3042c5986d82e0"
+sources_revision: "sha256:2fbf9e439e17c2803d11025fc192c57b13c90585f7455fa2ff75d072d1465920"
+sent_revision: "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
 do_not_edit: true
 ---
 # Playbook - dex-PPIRTV
@@ -13,7 +13,7 @@ do_not_edit: true
 ## Como usar este playbook
 
 Projecao GERADA das regras de decisao deste repo; a decisao completa mora na fonte citada.
-Executar uma regra exige ler a fonte; extratos terminam em '...' quando truncados.
+Extratos terminam em '...' quando truncados. Táticas promovidas incluem a ação integral na seção de procedimentos.
 Regenerar apos editar fonte: `python -B tools/playbook/generate-playbook.py --repo . --write`.
 Verificar frescor: `python -B tools/playbook/generate-playbook.py --repo . --check` (exit 0 limpo, exit 2 drift).
 Ativar trava de commit: `git config core.hooksPath tools/playbook/hooks`.
@@ -24,23 +24,73 @@ Destinatario do projeto: `--check-sent` valida as fontes enviadas neste clone.
 ### Painel de Ferramentas
 
 - Localizador: `PAINEL-DE-FERRAMENTAS`
-- Gatilho: na retomada e antes de implementar, consulte as ferramentas e rotas de conhecimento já disponíveis para o projeto.
-- Rotas (nomes, na ordem):
-  - Abra o índice de documentação (`docs/INDEX.md`, na raiz do...
-  - No ambiente de trabalho, consulte o painel local em `AGENTS...
-- Fonte: `docs/PLAYBOOK-RULES.md#L3-L8`
-- Selo: `pb-72414c9b`
+- Gatilho: ### 4. Memorias quentes (L1 vivos — completo em `.agents/GATILHOS-VIVOS.md`)
+- Extrato: (consultar ANTES de qualquer pesquisa web — molde de ecossistema
+- Fonte: `AGENTS.md#L82-L124`
+- Selo: `pb-0eab6c17`
 
-### Documentação publicada e localizável
+### Regras locais
 
-- Localizador: `PPIRTV-DOCUMENTACAO-PUBLICADA-ACHAVEL`
-- Gatilho: ao publicar guia, FAQ, runbook ou contrato explicativo, confira se o destinatário consegue encontrá-lo.
+- Localizador: `PPIRTV-REGUA-PROJETO-LOCAL`
+- Gatilho: mapa quente em `.agents/GATILHOS-VIVOS.md`).
+- Extrato: - `PPIRTV-REGUA-PROJETO-LOCAL` (2026-11-23, candidata): a régua de
+- Fonte: `AGENTS.md#L125-L317`
+- Selo: `pb-12a1b43b`
+
+### Validacao minima
+
+- Localizador: `PPIRTV-CAPACITY-COMMIT-GATE`
+- Gatilho: ndeclarado
+- Extrato: ```powershell
+- Fonte: `AGENTS.md#L367-L389`
+- Selo: `pb-50e598c5`
+
+### Ordens diretas do Comandante Owner o $chato 🗣️
+
+- Localizador: `PPIRTV-CHATO-LIVE-PREFLIGHT`
+- Gatilho: 2. $chato 🗣️ quero que o $dex-memoria v2 fique no estacionamento da $estacionamento ao lado da $garimpeiro e tudo que for achado MEMORÁVEL...
+- Extrato: ### Mandatory live preflight — `PPIRTV-CHATO-LIVE-PREFLIGHT`
 - Rotas (nomes, na ordem):
-  - Vincule o documento no README, no índice de documentação e...
-  - Valide a busca pelo título ou localizador e confira os link...
-  - Confirme que o Git leva o documento: `git ls-files --error-...
-- Fonte: `docs/PLAYBOOK-RULES.md#L9-L14`
-- Selo: `pb-bb6ed9b2`
+  - Mantenha $garimpeiro e $estacionamento ativos durante todo...
+  - $chato 🗣️ quero que o $dex-memoria v2 fique no estacionamen...
+  - Ative o fluxo visual PPIRTV com checklist visual dinâmico u...
+  - Sempre finalize o trabalho analisando "com lentes dos espec...
+- Fonte: `AGENTS.md#L390-L452`
+- Selo: `pb-010c70bc`
+
+### Dex Agent Local
+
+- Localizador: `PPIRTV-GIT-CONSOLIDACAO-SELETIVA-MAIN`
+- Gatilho: - Antes de qualquer consolidacao Git deste repositorio, recupere o gatilho
+- Extrato: - Projeto: `dex-PPIRTV`
+- Fonte: `AGENTS.md#L453-L497`
+- Selo: `pb-484e3605`
+
+### Bootstrap (toda janela nova, nesta ordem)
+
+- Localizador: `TRACKER-LOCAL`
+- Gatilho: operar) → `.agents\GATILHOS-VIVOS.md` (hub de gatilhos quentes de reuso).
+- Extrato: 1. Leia o AGENTS global: `$env:USERPROFILE\.agents\AGENTS.md` (PowerShell) /
+- Rotas (nomes, na ordem):
+  - Leia o AGENTS global: `$env:USERPROFILE\.agents\AGENTS.md`...
+  - Leia este `AGENTS.md` inteiro.
+  - Leia o estado vivo, nesta ordem: `.agents\ACTIVE.md` → `.ag...
+  - Gatilhos L1: `.agents\lembranca.md` — abra L2/L3 somente po...
+- Fonte: `AGENTS.md#L531-L552`
+- Selo: `pb-b25310e4`
+
+### Leitura obrigatoria (bootstrap)
+
+- Localizador: `PENDENTES-LEDGER`
+- Gatilho: 5. `.agents/PENDENTES.md` — ledger de pendências append-only (schema `dex.pendencias.v2`; gatilho `PENDENTES-LEDGER`)
+- Extrato: 1. `AGENTS.md`
+- Rotas (nomes, na ordem):
+  - `AGENTS.md`
+  - `.agents/ACTIVE.md`
+  - `.agents/HANDOFF.md`
+  - `.agents/PLAN-TASKS/ACTIVE.md`
+- Fonte: `AGENTS.md#L580-L587`
+- Selo: `pb-28d80e9f`
 
 ## Runbook <-> Playbook (procedimentos)
 
@@ -54,27 +104,23 @@ Destinatario do projeto: `--check-sent` valida as fontes enviadas neste clone.
 
 | caminho | sha256 | Enviado? |
 | --- | --- | --- |
-| `docs/PLAYBOOK-RULES.md` | `0230fe2800fb45c04483fc36a3eb8c081fba33d05e0d788a3bdb5bb308feb7ad` | sim |
-| `AGENTS.md` | `e6bf035c254bd94c7480b404b071c8696e37b16b788c83bd3986e13dc210e3f9` | nao |
+| `AGENTS.md` | `1a3a87a5d355e958011d2dc7d6d5f67cd25ac09b12c463c05d07fd79d7c61b86` | nao |
 | `.agents/napkin.md` | `190dea1f9cfadd6f5652ca50cc0e2b78cf277631c108e7009ab51d65d5a31b17` | nao |
-| `.agents/PLAN-TASKS/ACTIVE.md` | `5a36681c77741733bc7ac943b640bf73a3d2f3e1c78b7ae9e7c167b099057088` | nao |
+| `.agents/PLAN-TASKS/ACTIVE.md` | `1fde84808dbdb638f8a72293d4d275a7abb43d05a81b815a69a740b86ddb4c64` | nao |
+
+sha256 = conteudo com fim de linha normalizado (CRLF -> LF); so bate com `sha256sum` do arquivo se ele estiver em LF.
 
 ## Superficie enviada vs local
 
 - O clone entrega: raiz commitada (fontes enviadas, PLAYBOOK.md, PLAYBOOK.index.json, tools/).
 - Nao viajam: `.agents/` inteiro (napkin, trilhos, auditorias) - itens marcados (local).
-- Como reagir: regra completa esta na fonte enviada; procedimento (local) pede data e localizador ao dono.
+- Para táticas promovidas, consulte o campo Como neste Playbook. Para extratos locais, consulte a fonte pelo localizador.
 
 ## Secoes nao decodificadas
 
-- Painel de Ferramentas -> `AGENTS.md#L26` (sem localizador declarado (no titulo, numa linha 'Localizador:' ou sozinho na primeira bala))
-- Regras locais -> `AGENTS.md#L69` (sem localizador declarado (no titulo, numa linha 'Localizador:' ou sozinho na primeira bala))
-- Organizacao De Artefatos E Scripts -> `AGENTS.md#L262` (sem localizador declarado (no titulo, numa linha 'Localizador:' ou sozinho na primeira bala))
-- Validacao minima -> `AGENTS.md#L311` (sem localizador declarado (no titulo, numa linha 'Localizador:' ou sozinho na primeira bala))
-- Ordens diretas do Comandante Owner o $chato 🗣️ -> `AGENTS.md#L334` (sem localizador declarado (no titulo, numa linha 'Localizador:' ou sozinho na primeira bala))
-- Dex Agent Local -> `AGENTS.md#L397` (sem localizador declarado (no titulo, numa linha 'Localizador:' ou sozinho na primeira bala))
-- Graphify local -> `AGENTS.md#L442` (sem localizador declarado (no titulo, numa linha 'Localizador:' ou sozinho na primeira bala))
-- Bootstrap (toda janela nova, nesta ordem) -> `AGENTS.md#L475` (sem localizador declarado (no titulo, numa linha 'Localizador:' ou sozinho na primeira bala))
-- Indexação (doutrina da casa) -> `AGENTS.md#L497` (sem localizador declarado (no titulo, numa linha 'Localizador:' ou sozinho na primeira bala))
-- Envio a terceiros -> `AGENTS.md#L504` (sem localizador declarado (no titulo, numa linha 'Localizador:' ou sozinho na primeira bala))
-- Leitura obrigatoria (bootstrap) -> `AGENTS.md#L524` (sem localizador declarado (no titulo, numa linha 'Localizador:' ou sozinho na primeira bala))
+- DEMANDAS — a palavra do dono não se perde (ponteiro da skill `dex-demandas`) -> `AGENTS.md#L4` (sem token de localizador)
+- COMBINADOS — a palavra do dono não se perde (ponteiro da skill `dex-combinados`) -> `AGENTS.md#L33` (sem token de localizador)
+- Organizacao De Artefatos E Scripts -> `AGENTS.md#L318` (sem token de localizador)
+- Graphify local -> `AGENTS.md#L498` (sem token de localizador)
+- Indexação (doutrina da casa) -> `AGENTS.md#L553` (sem token de localizador)
+- Envio a terceiros -> `AGENTS.md#L560` (sem token de localizador)

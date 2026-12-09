@@ -1,7 +1,7 @@
 {
   "version": 3,
   "authority": "llm_authored",
-  "corte": {"dono": "dona do TOOLSBOOK (sessao)", "quando": "2026-12-13", "motivo": "fichas do eixo v2 migram para os campos v3 (estado/prova/ciclo) quando tocadas; a frente C tocou so as fichas audit-canonical-sync, smoke-mcp-tools e mutacao-amostra (uso x parser, 0048/0047) — demais fichas seguem v2 declarado, adesao incremental por desenho do schema v3"},
+  "corte": {"dono": "dona do TOOLSBOOK (sessao)", "quando": "2026-12-13", "motivo": "fichas do eixo v2 migram para os campos v3 (estado/prova/ciclo) quando tocadas; a frente C tocou so as fichas audit-canonical-sync, smoke-mcp-tools e mutacao-amostra (uso x parser, 0048/0047) — demais fichas seguem v2 declarado, adesao incremental por desenho do schema v3; toque de 2026-12-09 (cerca da base de retomada 2C): 5 fichas re-ancoradas por sha (generate-playbook, judge-playbook, pre-commit-gates, code-review-graph-cli, dex-toolsbook-motor — so sha, migracao v3 fica no prazo) + ficha nova pos-compactacao ja em v3"},
   "scope": "dex-PPIRTV: ferramentas executaveis do repo (tools/, scripts/, hooks do playbook) + ferramentas externas em uso direto pelo projeto (es.exe, code-review-graph, motor dex-toolsbook). Fonte autorada: este JSON; TOOLSBOOK.md e TOOLSBOOK.index.md sao projecoes.",
   "inspected": [
     "tools/check-duplicacao-delta.py",
@@ -182,7 +182,7 @@
         "mutacao de sessao 2026-11-23: 7 mutacoes (M1 autodeteccao, M2 par recebido, M3 localizador, M4 gatilho, M5 dedupe, M6 extrato, M7 render) -> 7 PEGA, 0 sobrevivente"
       ],
       "sources": {
-        "tools/playbook/generate-playbook.py": "de84e16125a9e8fbe91cd753772009856ddcee7c1af74904fb05a5a5959be26a"
+        "tools/playbook/generate-playbook.py": "cf3d1cea384f5eb78b3f28331bcab6a5306cc4e4ca21d450c38104d8f7b32ee2"
       }
     },
     {
@@ -206,7 +206,7 @@
         "docstring l.1-6"
       ],
       "sources": {
-        "tools/playbook/judge-playbook.py": "a295092a1c3f86f829aa019d586f78e68ef4357754d0e03e7a68d3a852f2c41b"
+        "tools/playbook/judge-playbook.py": "7bf2547064cf7da190c9765b6054fac341a40eeb3ecdbb020f66d9c6e90f3964"
       }
     },
     {
@@ -236,7 +236,7 @@
         "cura TRACKER-0011 (2026-11-16, D-52 A-00): comentario do gate de duplicacao cita a dona real do motor medir-duplicacao.py (dex-complexidade-ciclomatica) — 1 linha, zero mudanca de comportamento"
       ],
       "sources": {
-        "tools/playbook/hooks/pre-commit": "64ce00a22b9d998fb6506d94b383b1c7178518a7107f1a5a1477e65905262a31"
+        "tools/playbook/hooks/pre-commit": "7d52f33e51e66c422e9076c8f5d8616731b6c325e2a6ab6551fd3b81c46d0056"
       }
     },
     {
@@ -623,7 +623,7 @@
         "memoria ppirtv-desmontagem-flow-engine-aberta-3464 (WinError 183 = rm receipt failed)"
       ],
       "sources": {
-        "tools/playbook/hooks/pre-commit": "64ce00a22b9d998fb6506d94b383b1c7178518a7107f1a5a1477e65905262a31"
+        "tools/playbook/hooks/pre-commit": "7d52f33e51e66c422e9076c8f5d8616731b6c325e2a6ab6551fd3b81c46d0056"
       },
       "external_sources": [
         "owner: skill code-review-graph (registry) | locator: code-review-graph no PATH | revision: nao pinada (lacuna declarada) | evidence: hook pre-commit l.24-31 chama e confere exit; banco .agents/CODE-REVIEW-GRAPH"
@@ -655,7 +655,7 @@
         "--usage do motor"
       ],
       "sources": {
-        "tools/playbook/hooks/pre-commit": "64ce00a22b9d998fb6506d94b383b1c7178518a7107f1a5a1477e65905262a31"
+        "tools/playbook/hooks/pre-commit": "7d52f33e51e66c422e9076c8f5d8616731b6c325e2a6ab6551fd3b81c46d0056"
       },
       "external_sources": [
         "owner: skill dex-toolsbook (registry ~/.agents/skills) | locator: ~/.agents/skills/dex-toolsbook/scripts/toolsbook.py | revision: contrato v2 working_tree do registry (sem pin — ISSUE-LOCAL-0010) | evidence: este TOOLSBOOK.json passa no --check"
@@ -695,6 +695,35 @@
       },
       "owner": "spt-kit (fiscal local); revisao paula-planeja-spt/spt-revisor",
       "next_review": "bump do schema dex.spt.v3 ou novo check Snn"
+    },
+    {
+      "id": "pos-compactacao",
+      "purpose": "Motor da retomada pos-compactacao (geracao 2C): recibo PREENCHIDO pela ferramenta com memoria quente (indices de Combinados/Demandas) e recall das memorias do projeto; cobra a REGRA 0 do PROMPT-ABERTURA-JANELA.",
+      "when": "Apos compactacao de sessao, ou quando --checar acusar compactacao sem --auto rodado depois dela.",
+      "how": "python -X utf8 -B tools/pos-compactacao.py --auto --repo . [--json] (grava recibo) | --checar --repo . (exit 0 em dia, exit 1 divida com a cura no stderr) | --schema/--usage do proprio CLI",
+      "inputs": "sessao do host (aberta mode=ro), .agents/COMBINADOS/INDEX.md, .agents/DEMANDAS/INDEX.md, MEMORY.md do projeto (auto-memory)",
+      "outputs": "recibo em evidencias/pos-compactacao/recibo-<sessao>-2c-<ts>.md; contagem do cobrador de combinados e demandas; ponteiro da memoria",
+      "capabilities": [
+        "recibo-de-retomada-2c",
+        "memoria-quente-acervos",
+        "ponteiro-recall-memorias"
+      ],
+      "not_for": [
+        "vasculhar a conversa (le indices, nao transcritos)",
+        "substituir a skill dex-continuidade (so lembra; reconstruir contexto e da skill)"
+      ],
+      "risks": "hook injeta PROMPT-ABERTURA sem prova de entrega: injetou=true e recibo de intencao sao so a FORMA; a entrega se prova na conversa (carimbo honesto)",
+      "evidence": [
+        "--schema do CLI (contract dex.pos-compactacao.gate.v1), salvo em .agents/receipts/schema-dex-padronizador-memory-md-help.txt do bloco 2026-12-08",
+        "recibo evidencias/pos-compactacao/recibo-733425e9-2c-1796601450546.md (2026-12-08, exit 0)",
+        "--checar exit 0 apos --auto (2026-12-08, conferido pela sessao); hook injetou o PROMPT-ABERTURA fim a fim na janela"
+      ],
+      "sources": {
+        "tools/pos-compactacao.py": "aefa9650b882bffcf1418e40773b4247821c2a0b1db385e9150ba10186a873fd"
+      },
+      "owner": "dex-PPIRTV (instalado pelo dex-bootstrap; fonte viva ~/.agents/skills/tools/pos-compactacao.py)",
+      "status": "reviewed",
+      "next_review": "bump da geracao 2C ou mudanca do motor no registry"
     }
   ]
 }
