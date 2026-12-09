@@ -84,6 +84,17 @@ function checkRequiredShape(d) {
     if (!niveis.includes(String(d.recall_nivel)))
       add("S10", `recall_nivel invalido '${String(d.recall_nivel)}' (RECALL_NIVEL_INVALIDO: so N1|N2|N3|N4|N5; N0 nunca e valor valido)`);
   }
+  // ISSUE-LOCAL-0261: abertura.fronteira (irmao do recall_nivel, campo do
+  // abertura) — quando presente, nao-vazio E texto (String(null)="null" nao
+  // engana: typeof cobre null/numero como o irmao pega fora do enum); a
+  // PRESENCA fora de RASCUNHO e cobrada pela porteira S13 (fronteira_ausente)
+  // e o motor aceita optional (transicao compativel: Trilhos historicos
+  // seguem validos). Revisao independente 2026-12-09 (P3-2).
+  if (d.abertura && Object.prototype.hasOwnProperty.call(d.abertura, "fronteira")) {
+    const v = d.abertura.fronteira;
+    if (typeof v !== "string" || !v.trim())
+      add("S10", `abertura.fronteira presente mas vazio ou nao-texto (a porteira cobra a presenca fora de RASCUNHO: fronteira_ausente; resposta 'nao' segue, 'sim' convoca dex-auditoria-fronteiras + mentor-documental-fronteira-estocastico-deterministica)`);
+  }
   // R19 (abertura obrigatoria): as 3 perguntas base de TODO trabalho viram
   // gate — o hook cobra a FORMA (presenca nao-vazia dos 3 campos), o LLM
   // paga e mostra o CONTEUDO (doc 10 lei 1; plaquinha global
@@ -181,6 +192,8 @@ async function conferirComOMotor(frontPresente) {
       ? " — o motor DESTA instalação é anterior ao bloco abertura (R19): atualize o motor antes de usar este kit (ordem: motor primeiro, kit depois)"
       : /Unrecognized key\(s\) in object: 'recall_nivel'/.test(erro)
         ? " — o motor DESTA instalação é anterior ao campo recall_nivel (ISSUE-LOCAL-0061): atualize o motor antes de usar este kit (ordem: motor primeiro, kit depois); NÃO remova o campo — a porteira cobra a declaração fora de RASCUNHO"
+      : /Unrecognized key\(s\) in object: 'fronteira'/.test(erro)
+        ? " — o motor DESTA instalação é anterior ao campo fronteira (ISSUE-LOCAL-0261): atualize o motor antes de usar este kit (ordem: motor primeiro, kit depois); NÃO remova o campo — a porteira cobra a declaração fora de RASCUNHO"
         : " — corrija o campo citado; a lista oficial é o schema do motor (src/spt-contract.ts)";
     add("S10", `rejeitado pelo motor: ${erro}${rota}`);
   }
@@ -221,7 +234,8 @@ function conferirPorteira(sptPath) {
   // porteira (recall_nivel_ausente / RECALL_NIVEL_INVALIDO) — as linhas de
   // rota dela são INDENTADAS (4 espaços), então extraí-las do BRUTO (o filtro
   // de indentação abaixo as descartaria; revisão independente 2026-12-09).
-  if (/recall_nivel/.test(cabeca)) {
+  // ISSUE-LOCAL-0261: fronteira_ausente segue o mesmo desenho (irmao).
+  if (/recall_nivel|fronteira_ausente/.test(cabeca)) {
     const rotas = todas.filter((l) => l.trim().startsWith("rota:"));
     add("S13", cabeca.replace(/^S13:\s*/, "") + (rotas.length ? " — " + rotas.map((l) => l.trim().replace(/^rota:\s*/, "rota: ")).join("; ") : ""));
     return;

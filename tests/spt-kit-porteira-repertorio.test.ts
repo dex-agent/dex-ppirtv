@@ -65,7 +65,7 @@ beforeAll(() => {
   ws = mkdtempSync(path.join(tmpdir(), "porteira-spt-"));
   writeFileSync(path.join(ws, "TOOLSBOOK.index.md"), idxLinhas.join("\n") + "\n");
   trilho = path.join(ws, "trilho-teste.md");
-  const corpo = `---\ndex_contract: spt\nversion: 3\nstatus: 'PRONTO'\nrecall_nivel: 'N1'\n---\n\n# Trilho de teste\n`;
+  const corpo = `---\ndex_contract: spt\nversion: 3\nstatus: 'PRONTO'\nrecall_nivel: 'N1'\nabertura:\n  contexto: 'ctx'\n  ferramentas: 'ferr'\n  mentor: 'mentor'\n  fronteira: 'nao — fixture de teste'\n---\n\n# Trilho de teste\n`;
   writeFileSync(trilho, corpo);
   sha = createHash("sha256").update(readFileSync(trilho)).digest("hex");
 });

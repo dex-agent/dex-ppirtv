@@ -316,6 +316,19 @@ if (!niveisValidos.includes(String(recallNivel))) {
   process.exit(1);
 }
 
+// --- fronteira: porteira cobra PRESENCA nao-vazia fora do RASCUNHO
+// (ISSUE-LOCAL-0261, GO do dono via registry 2026-12-09; irma do recall_nivel,
+// campo mora dentro do abertura; conteudo semantico e da LLM — lei 1)
+let fronteira = null;
+if (m) {
+  try { fronteira = ((parse(m[1]) || {}).abertura || {}).fronteira; } catch { /* forma invalida ja e S00 do preflight */ }
+}
+if (!fronteira || !String(fronteira).trim()) {
+  console.error(`S13: porteira de repertorio — Trilho ATIVO sem abertura.fronteira (fronteira_ausente)`);
+  console.error(`    rota: preencha abertura.fronteira no bloco YAML (este trabalho cruza a fronteira semantico x deterministico? nao = segue; sim = convoque dex-auditoria-fronteiras + mentor-documental-fronteira-estocastico-deterministica como cooperadores das fases que tocam a fronteira e finque a bandeira: teste de regressao na dor) e regrave o recibo`);
+  process.exit(1);
+}
+
 // --- recibo com trilho_sha256 igual
 const dirRecibos = `${ws}/.agents/receipts/repertorio-spt`;
 let recibo = null;

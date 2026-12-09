@@ -1,4 +1,26 @@
 {
+ "reavaliacao_fronteira_0261_20261209": {
+  "date": "2026-12-09",
+  "scope": [
+   "src/spt-contract.ts",
+   "src/domain.ts",
+   "spt-kit/GUIA.md",
+   "spt-kit/preflight.mjs",
+   "spt-kit/porteira-repertorio.mjs",
+   "spt-kit/MOLDE.md",
+   "spt-kit/RULES.md",
+   "SCHEMA/dex.spt.v3.schm.md",
+   "tests/spt-contract-fronteira.test.ts",
+   "tests/spt-kit-porteira-repertorio.test.ts",
+   "tests/spt-kit-porteira-paridade-off-by-one.test.ts",
+   ".agents/PLAN-TASKS/2026-12-09-fronteira-guardrail-spt.md",
+   ".agents/PLAN-TASKS/2026-12-09-recall-nivel-trilho-spt.md",
+   "CHANGELOG.md",
+   "CAPACITY.md",
+   "CAPACITY.receipt.json"
+  ],
+  "delta": "Sobre a05a2d3 (emenda ISSUE-LOCAL-0261 do registry na lane, GO do dono): abertura ganha fronteira (pergunta condicional de fronteira semantico x deterministico com CONVOCACAO de especialistas — reconstrucao fiel do refinamento do dono (registry 0261 l.59, que e prosa; o unico literal, l.58, foi superado de proposito); resposta nao segue; sim inclui dex-auditoria-fronteiras + mentor-documental-fronteira-estocastico-deterministica como cooperadores e finca a bandeira: teste de regressao na dor). TRANSICAO COMPATIVEL D1 irma do recall_nivel: motor zod aceita requiredText.optional(); porteira S13 cobra PRESENCA nao-vazia fora de RASCUNHO com reject tipado fronteira_ausente (apos recall_nivel); preflight S10 acusa valor presente vazio + rota de motor antigo + repasse da rota S13; MOLDE ganha o campo + secao de prosa; RULES S10 declara o irmao; SCHEMA rev 8 supersede rev 7 com sha256 novo do MOLDE (preflight --checksum exit 0); fixtures irma (repertorio/paridade) ganham abertura com fronteira; modo --nascimento intocado (fluxo proprio). Trilho 0061 emendado com fronteira respondida (recibo re-paga no goal_start retroativo da proxima janela). Nenhuma capability entra ou sai da matriz: spt-preflight ganha detalhe S10/S13. Suite: teste novo 9/9 com RED provado antes (EXIT=1: porteira aceitava ATIVO sem fronteira e motor recusava a chave). REVISAO INDEPENDENTE (revisor-16, ACEITAR_COM_CORRECOES, curado no mesmo corte): P2-1 tipo fronteira?: string em src/domain.ts (zod optional engolia o furo de tipo — check:types verde NAO provava paridade tipo x schema; vacina: grep/linha, nao compilador); P3-1 GUIA.md ganha secao irma; P3-2 preflight S10 cobre null/nao-texto (typeof; vacina: caso null no teste do motor); P3-3 frase 'literal' corrigida para reconstrucao fiel (registry 0261 l.59 e prosa). Suite: 10/10."
+ },
  "reavaliacao_ci_timeout_python_frio_20261209": {
   "date": "2026-12-09",
   "scope": [

@@ -151,7 +151,10 @@ export type SptV3Contract = Omit<
   version: 3;
   // R19 (transicao compativel): opcional no motor — ausencia vira WARNING
   // (nao missing); presente = validado completo. Porta dura = preflight S12.
-  abertura?: { contexto: string; ferramentas: string; mentor: string };
+  abertura?: { contexto: string; ferramentas: string; mentor: string; fronteira?: string };
+  // fronteira semantico x deterministico (ISSUE-LOCAL-0261, irma do
+  // recall_nivel): opcional no motor (transicao compativel); a porteira S13
+  // cobra a presenca fora de RASCUNHO (fronteira_ausente).
   // recall_nivel tipado (enum N1..N5, default N1 aplicado pelo motor).
   // N0 nunca e valor valido: fora do enum, rejeitado com codigo RECALL_NIVEL_INVALIDO.
   recall_nivel?: "N1" | "N2" | "N3" | "N4" | "N5";

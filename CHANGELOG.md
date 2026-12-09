@@ -8,6 +8,20 @@ escopo, evidencias e lacunas quando existirem.
 
 ## [Unreleased] - 2026-07-28
 
+- **Trilho responde a fronteira semântico×determinístico e a porteira cobra (2026-12-09, ISSUE-LOCAL-0261 do registry)**:
+  o bloco `abertura` do Trilho ganha o campo `fronteira` — pergunta condicional
+  com CONVOCAÇÃO de especialistas (reconstrucao fiel do refinamento do dono (registry 0261 l.59, que e prosa; o unico literal, l.58, foi superado de proposito)):
+  resposta `nao` segue; `sim` inclui `dex-auditoria-fronteiras` +
+  `mentor-documental-fronteira-estocastico-deterministica` como cooperadores
+  das fases que tocam a fronteira e finca a bandeira (teste de regressão na
+  dor). Transição compatível D1 irmã do `recall_nivel`: motor zod aceita o
+  campo opcional (Trilhos históricos válidos); a porteira de repertório cobra
+  PRESENÇA não-vazia fora de RASCUNHO com reject tipado `fronteira_ausente` e
+  o preflight S10 acusa valor presente vazio + repassa a rota específica. SCHEMA
+  rev 8 supersede rev 7 (sha256 do MOLDE no mesmo commit, S09 conferido). Teste
+  novo com 9 casos pago RED→GREEN; modo `--nascimento` intocado (fluxo
+  próprio). Caso motivador: registry ISSUE-0258 (critério satisfeito por
+  menção em docstring atravessou a fronteira sem ninguém notar).
 - **Trilho declara `recall_nivel` e a porteira cobra (2026-12-09, ISSUE-LOCAL-0061)**:
   o bloco YAML do Trilho ganha `recall_nivel` (enum `N1|N2|N3|N4|N5`, default
   `N1` aplicado no motor, código próprio `RECALL_NIVEL_INVALIDO`; N0 nunca é

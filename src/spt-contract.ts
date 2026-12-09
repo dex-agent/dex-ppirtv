@@ -145,7 +145,15 @@ const sptV3Schema: z.ZodType<SptV3Contract> = z
       .object({
         contexto: requiredText,
         ferramentas: requiredText,
-        mentor: requiredText
+        mentor: requiredText,
+        // fronteira semantico x deterministico (ISSUE-LOCAL-0261, GO do dono
+        // via registry 2026-12-09): TRANSICAO COMPATIVEL — opcional no motor
+        // (frota, replay e Trilhos historicos seguem validos); a porta DURA
+        // de saida de RASCUNHO e a porteira S13 (fronteira_ausente). Resposta
+        // 'nao' segue; 'sim' convoca dex-auditoria-fronteiras + o mentor
+        // mentor-documental-fronteira-estocastico-deterministica como
+        // cooperadores das fases que tocam a fronteira.
+        fronteira: requiredText.optional()
       })
       .strict()
       .optional(),

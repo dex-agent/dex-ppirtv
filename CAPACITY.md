@@ -1,3 +1,40 @@
+## Reavaliação — emenda ISSUE-LOCAL-0261: abertura.fronteira cobrada pela porteira (2026-12-09)
+
+Delta sobre `a05a2d3` (GO do dono via registry, emenda do MOLDE spt-kit na
+lane): o bloco `abertura` ganha o campo `fronteira` — pergunta condicional de
+fronteira semântico×determinístico com CONVOCAÇÃO de especialistas (texto
+reconstrucao fiel do refinamento do dono (registry 0261 l.59, que e prosa; o unico literal, l.58, foi superado de proposito), na ficha registry 0261): resposta `nao` segue;
+`sim` inclui `dex-auditoria-fronteiras` +
+`mentor-documental-fronteira-estocastico-deterministica` como cooperadores das
+fases que tocam a fronteira e finca a bandeira (teste de regressão na dor).
+TRANSIÇÃO COMPATÍVEL D1 irmã do `recall_nivel` (0061): motor zod aceita
+`requiredText.optional()`; porteira S13 cobra PRESENÇA não-vazia fora de
+RASCUNHO com reject tipado `fronteira_ausente` (depois da cobrança do
+`recall_nivel`); preflight S10 acusa valor presente vazio + rota de motor
+antigo + repasse da rota S13; MOLDE ganha o campo + seção de prosa; RULES S10
+declara o irmão; SCHEMA rev 8 supersede rev 7 com sha256 novo do MOLDE (S09
+conferido exit 0); fixtures irmãs (repertório/paridade) ganham `abertura` com
+`fronteira`; modo `--nascimento` intocado (fluxo próprio, igual ao irmão).
+Trilho 0061 emendado com `fronteira` respondida (recibo re-paga no
+goal_start retroativo da próxima janela). Nenhuma capability entra ou sai da
+matriz (37 ids). **Revisão independente (revisor-16, ACEITAR_COM_CORRECOES,
+curada no mesmo corte):** P2-1 tipo `fronteira?: string` em `src/domain.ts`
+(zod optional engolia o furo de tipo — `check:types` verde NÃO provava
+paridade tipo×schema; vacina: grep/linha, não compilador); P3-1 GUIA ganha
+seção irmã; P3-2 preflight S10 cobre null/não-texto (`typeof`; vacina: caso
+null no teste do motor); P3-3 frase "literal" corrigida para reconstrução
+fiel (registry 0261 l.59 é prosa). Suíte: teste novo 10/10 com RED provado
+antes (EXIT=1, 2 falhas reais). Recibo `reavaliacao_fronteira_0261_20261209`.
+
+| Superfície | Delta observado | Evidência |
+|---|---|---|
+| Motor zod + tipo | `abertura.fronteira` opcional (requiredText) + `fronteira?: string` | `src/spt-contract.ts`, `src/domain.ts` |
+| Porteira S13 | reject `fronteira_ausente` fora de RASCUNHO | `spt-kit/porteira-repertorio.mjs` |
+| Preflight | S10 vazio-quando-presente + rota motor antigo + repasse S13 | `spt-kit/preflight.mjs` |
+| Forma pública | campo no abertura + seções de prosa | `spt-kit/MOLDE.md`, `spt-kit/RULES.md`, `spt-kit/GUIA.md`, `SCHEMA/dex.spt.v3.schm.md` (rev 8) |
+| Suíte | 9/9 novo + fixtures irmãs curadas | `tests/spt-contract-fronteira.test.ts`, `tests/spt-kit-porteira-repertorio.test.ts`, `tests/spt-kit-porteira-paridade-off-by-one.test.ts` |
+| Matriz CAPACITY | 37 capabilities, mesmos ids e estados | `CAPACITY.receipt.json` |
+
 ## Reavaliação — CI Windows: timeout 60s no spawn python frio e render sem extrato vazio (2026-12-09)
 
 O `gh run 48335577210` (job `check`, `windows-latest`; `ubuntu-latest`

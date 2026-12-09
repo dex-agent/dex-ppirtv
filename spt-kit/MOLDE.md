@@ -29,6 +29,20 @@ Fronteira (doc 10 lei 1): a maquina (zod + porteira + preflight) cobra a
 FORMA (presenca fora de RASCUNHO + enum); o CONTEUDO (recall pago de verdade,
 hit aberto, escalada +1) e da sessao/fechamento.
 
+## fronteira (contrato de forma; o julgamento e da LLM na desenhista)
+
+O bloco `abertura` declara `fronteira` com a pergunta de fronteira semantico x
+deterministico (ISSUE-LOCAL-0261, GO do dono 2026-12-09): resposta `nao`
+segue; resposta `sim` inclui a skill `dex-auditoria-fronteiras` + o mentor
+`mentor-documental-fronteira-estocastico-deterministica` como COOPERADORES
+OBRIGATORIOS das fases que tocam a fronteira (desenho dos criterios e
+fechamento) e finca a bandeira — teste de regressao na dor.
+
+A maquina cobra a FORMA (porteira S13 `fronteira_ausente`: presenca nao-vazia
+para sair de RASCUNHO; motor aceita opcional em transicao compativel); o
+CONTEUDO (julgar se o trabalho cruza a fronteira) e da desenhista na criacao
+e reaberto no fechamento do bloco (bandeira fincada? sensor vivo?).
+
 Vacina do enfeite: nao acrescente nada antes da primeira linha `---` do bloco
 YAML; o header de prosa deste molde nao e copiado para o trilho (gera S00).
 
@@ -44,6 +58,7 @@ abertura:
   contexto: 'TODO-PREENCHER o que ja sabemos disso ($dex-find-contexto-integrado: achados + fontes vivas)'
   ferramentas: 'TODO-PREENCHER quais ferramentas/scripts/skills/receitas temos disso ($dex-find-tools + TOOLSBOOK)'
   mentor: 'TODO-PREENCHER mentor-documental-<assunto> a interrogar na dificuldade tecnica (hipotese declarada)'
+  fronteira: 'TODO-PREENCHER este trabalho cruza a fronteira semantico x deterministico? (nao = segue; sim = este SPT inclui como COOPERADORES OBRIGATORIOS a skill dex-auditoria-fronteiras + o mentor mentor-documental-fronteira-estocastico-deterministica nas fases que tocam a fronteira — desenho dos criterios e fechamento —, definindo com eles o que e deterministico e o que e semantico, e fincando a bandeira: teste de regressao na dor)'
 origin: 'TODO-PREENCHER decisao ou GO que originou este trilho em 1 frase'
 goal:
   id: 'TODO-PREENCHER slug-lowercase-com-data'

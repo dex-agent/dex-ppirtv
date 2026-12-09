@@ -54,3 +54,15 @@ niveis mora na nota citavel global `niveis-recall-spt-schema.md`
 
 Closeout: ao fechar o Trilho, cite o `recall_nivel` executado no fechamento
 do bloco (qual nivel foi pago e por qual bloco).
+
+## fronteira (semantico x deterministico)
+
+O MOLDE declara o campo `fronteira` no bloco `abertura` (ISSUE-LOCAL-0261):
+pergunta condicional — resposta `nao` segue; `sim` inclui a skill
+`dex-auditoria-fronteiras` + o mentor
+`mentor-documental-fronteira-estocastico-deterministica` como COOPERADORES
+OBRIGATORIOS das fases que tocam a fronteira (desenho dos criterios e
+fechamento) e finca a bandeira: teste de regressao na dor. A maquina cobra a
+FORMA (porteira S13 `fronteira_ausente` fora de RASCUNHO); julgar SE o
+trabalho cruza a fronteira e da desenhista na criacao e reaberto no
+fechamento do bloco (bandeira fincada? sensor vivo?).
