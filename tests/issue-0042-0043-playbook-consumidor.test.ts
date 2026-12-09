@@ -63,7 +63,7 @@ async function cloneConsumidor(sem: "md" | "index" | "nenhum"): Promise<string> 
   return tempRoot;
 }
 
-describe("GitHub #42 + #43 — modo consumidor do gerador do Playbook", () => {
+describe("GitHub #42 + #43 — modo consumidor do gerador do Playbook", { timeout: 60000 }, () => {
   it("produtor minimo sem manifesto gera o primeiro par com exit 0", async () => {
     tempRoot = await mkdtemp(path.join(os.tmpdir(), "ppirtv-0043-produtor-"));
     await writeFile(path.join(tempRoot, "AGENTS.md"), REGRA, "utf8");

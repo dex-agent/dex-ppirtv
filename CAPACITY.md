@@ -1,3 +1,24 @@
+## Reavaliação — CI Windows: timeout 60s no spawn python frio e render sem extrato vazio (2026-12-09)
+
+O `gh run 48335577210` (job `check`, `windows-latest`; `ubuntu-latest`
+passou) reprovou `tests/issue-local-0031-playbook-parser.test.ts` com
+`Test timed out in 15000ms` no 1º caso: `python` frio no runner limpo do
+Windows estourou o teto global de 15s do vitest (infra, não asserção; local
+~170ms). Cura: `timeout: 60000` nos `describe` dos 3 arquivos que spawnam
+python (issue-local-0031, issue-0030, issue-0042-0043), com comentário citando
+a medição de hoje. No render do gerador, `- Extrato:` é omitido quando vazio
+(cura 0031 que faltava no transplante); PLAYBOOK regenerado e FRESCO (2
+regras). Nenhuma capability entra ou sai da matriz: os 37 ids e estados
+seguem iguais. Sem suíte nova além do re-run dos 3 arquivos, verdes. Recibo
+`reavaliacao_ci_timeout_python_frio_20261209`.
+
+| Superfície | Delta observado | Evidência |
+|---|---|---|
+| CI Windows | timeout 60000 nos 3 describes que spawnam python; comentário com a medição | `tests/issue-local-0031-playbook-parser.test.ts`, `tests/issue-0030-playbook-clone-consumidor.test.ts`, `tests/issue-0042-0043-playbook-consumidor.test.ts` |
+| Render do gerador | `- Extrato:` omitido quando vazio (cura 0031) | `tools/playbook/generate-playbook.py` |
+| Projeção | PLAYBOOK.md/index regenerados, FRESCO (2 regras) | `PLAYBOOK.md`, `PLAYBOOK.index.json` |
+| Matriz CAPACITY | 37 capabilities, mesmos ids e estados | `CAPACITY.receipt.json` |
+
 ## Reavaliação — corte ISSUE-LOCAL-0061: recall_nivel no Trilho SPT (2026-12-09)
 
 Delta sobre `a0a3494`: `recall_nivel` tipado no Trilho SPT — enum

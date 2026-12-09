@@ -1,4 +1,18 @@
 {
+ "reavaliacao_ci_timeout_python_frio_20261209": {
+  "date": "2026-12-09",
+  "scope": [
+   "tests/issue-local-0031-playbook-parser.test.ts",
+   "tests/issue-0030-playbook-clone-consumidor.test.ts",
+   "tests/issue-0042-0043-playbook-consumidor.test.ts",
+   "tools/playbook/generate-playbook.py",
+   "PLAYBOOK.md",
+   "PLAYBOOK.index.json",
+   "CAPACITY.md",
+   "CAPACITY.receipt.json"
+  ],
+  "delta": "gh run 48335577210 job check windows-latest reprovou issue-local-0031 com Test timed out in 15000ms no 1o caso: python frio no runner limpo estourou o teto do vitest (infra, nao assercao; local ~170ms; ubuntu passou). Cura: timeout 60000 nos describes dos 3 arquivos que spawnam python, com comentario da medicao de hoje; render omite - Extrato quando vazio (cura 0031 faltante no transplante); PLAYBOOK regenerado FRESCO (2 regras). Nenhuma capability entra ou sai: 37 ids e estados iguais. Sem suite nova alem do re-run dos 3 arquivos, verdes."
+ },
  "reavaliacao_recall_nivel_0061_20261209": {
   "date": "2026-12-09",
   "scope": [
@@ -17,7 +31,7 @@
    "CHANGELOG.md"
   ],
   "delta": "Sobre a0a3494 (corte ISSUE-LOCAL-0061, executado na thread principal): recall_nivel tipado no Trilho SPT (enum N1..N5, default N1 no motor, codigo RECALL_NIVEL_INVALIDO, N0 proibido); porteira cobra a declaracao fora de RASCUNHO com rejects tipados; preflight S10 trata recall_nivel como chave conhecida NAO obrigatoria (transicao compativel D1) e checa o enum; SCHEMA rev 7 supersede rev 6; 6 casos de teste novo (motor/porteira/preflight) + 2 suites existentes curadas (fixtures ganham recall_nivel N1 — regressao provada pelo revisor independente com baseline e curada sem enfraquecer a porteira); rota S13 repassa a rota especifica do recall_nivel e rota de motor anterior ao campo. Nenhuma capability entra ou sai da matriz: spt-preflight ganha detalhe no S10/S13 (ficha no TOOLSBOOK re-ancorada). Suite: teste novo 6/6; porteira 10/10; paridade 2/2; npm run check re-executado com exit REAL apos cura do pipe mascarado.",
-  "head": "a0a34943abf0dd8c635e064f2676ba78a83fa997"
+  "head": "6c9e70f88a16f8ebd2fcce829ad498327c149382"
  },
  "reavaliacao_toolsbook_pos_compactacao_20261209": {
   "date": "2026-12-09",
@@ -1097,10 +1111,10 @@
   ]
  },
  "objeto": "dex-PPIRTV - servidor MCP executor PPIRTV + launcher + dex-agent local",
- "fotografia_id": "2026-12-09-recall-nivel-0061",
- "head": "a0a34943abf0dd8c635e064f2676ba78a83fa997",
- "tree_hash": "b62719c3864c549a9f477b920284be42c0b83f2c",
- "generated_at": "2026-12-09T15:21:21Z",
+ "fotografia_id": "2026-12-09-ci-timeout-python-frio",
+ "head": "6c9e70f88a16f8ebd2fcce829ad498327c149382",
+ "tree_hash": "b2c7867420b579de2c398f03dd7f39ebb3015cc0",
+ "generated_at": "2026-12-09T15:36:46Z",
  "ambiente": "Windows Server; Node 24.16; workspace C:/CodexProjetos/dex-PPIRTV; MCP stdio local; reavaliacao viva 2026-12-04 (suite 283.84s)",
  "escopo": [
   "Capacidades acionaveis por consumidores: agente MCP, dono, casa"
@@ -2636,7 +2650,7 @@
   ],
   "delta": "Sobre 2bd0d40: excecao R10 versionada para o par de stubs identicos das fixtures de nascimento (stub-verificador.py:main x verificar-recibo.py:main) — ambos simulam o mesmo verificador dex-testemunha em testes, nao sao duplicacao de producao. Nenhuma capability nova; as 37 seguem com mesmos ids e estados. Reavaliacao viva da suite no mesmo bloco.",
   "head": "2bd0d40d247527fd4f0138a3d8b2d896f1e9d93e",
-  "tree_hash": "b62719c3864c549a9f477b920284be42c0b83f2c"
+  "tree_hash": "b2c7867420b579de2c398f03dd7f39ebb3015cc0"
  },
  "reavaliacao_cura_0051_indice_20261206": {
   "date": "2026-12-06",

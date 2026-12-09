@@ -70,7 +70,7 @@ async function fonteSintetica(): Promise<string> {
   return tempRoot;
 }
 
-describe("TRACKER 0030 — modo consumidor do PLAYBOOK no clone do destinatário", () => {
+describe("TRACKER 0030 — modo consumidor do PLAYBOOK no clone do destinatário", { timeout: 60000 }, () => {
   it("clone limpo: --check devolve exit 0 com aviso MODO CONSUMIDOR nomeando as fontes ausentes (hoje: exit 2 DRIFT falso)", async () => {
     const clone = await cloneLimpo();
     const r = rodar(clone, ["--check"]);

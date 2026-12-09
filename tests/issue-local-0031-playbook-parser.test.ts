@@ -52,7 +52,9 @@ async function projetar(fontes: Record<string, string>): Promise<{ indice: Indic
   };
 }
 
-describe("ISSUE-LOCAL-0031 — parser do gerador do Playbook", () => {
+// timeout 60000: spawnSync de python é FRIA no runner limpo do CI Windows
+// (medido 2026-12-09: 15s global estourou no primeiro caso — infra, não asserção)
+describe("ISSUE-LOCAL-0031 — parser do gerador do Playbook", { timeout: 60000 }, () => {
   it("token que so aparece em citacao interna do corpo nao nomeia a regra — a secao entra em nao decodificadas", async () => {
     const { indice } = await projetar({
       "AGENTS.md": "# Regras\n\n## Bootstrap\n\nLeia o indice local `TRACKER-LOCAL-QUALQUER-COISA` antes de comecar.\n\n1. Passo um.\n",
