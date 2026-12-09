@@ -1,3 +1,45 @@
+## Reavaliação — dependências npm lane 1 patch/minor (2026-12-09, ISSUE-LOCAL-0059)
+
+Delta sobre `c73d030f`: `npm update` dentro dos ranges do `package.json` remedia
+2 dos 4 críticos do npm audit — `cross-spawn` 7.0.6→7.1.2 (fora de
+7.0.0-7.1.0; injeção de comando no Windows) e `proxy-addr` 2.0.7→2.0.8 (fora de
+1.1.0-2.0.7; IP spoofing), com os pais subindo de minor
+(`@modelcontextprotocol/sdk` 1.32.2, `express` 5.3.0, `vitest` 3.2.7).
+Audit: 17→4 vulnerabilidades (critical 4→2; restam tinypool+vitest, remediação
+na lane 2 com major do vitest 5.1.2 e saída B tipada). Suíte: 1197|0|4 →
+1201|0|4 in-place (zero reprovado novo; baseline por nome de teste) e 1197|0|4
+em árvore limpa (`npm ci` + `npm run check` sem o passo capacity, que é
+cobrado aqui pelo par staged — desvio declarado no Trilho). Majors diretos
+intactos (majors-iguais OK). Trilho `2026-12-09-dependencias-npm-0059`
+(plano da bancada CRG, execução aqui). Nenhuma capability entra ou sai: os
+37 ids e estados seguem iguais. Recibo
+`reavaliacao_dependencias_lane1_0059_20261209`.
+
+| Superfície | Delta observado | Evidência |
+|---|---|---|
+| `package.json` + `package-lock.json` | patch/minor dentro dos ranges; majors diretos iguais ao HEAD | `.agents/TEMP/0059-dependencias/majors-iguais.mjs` exit 0 |
+| npm audit | 17→4 (critical 4→2: restam tinypool, vitest) | `.agents/TEMP/0059-dependencias/audit-lane1.json` + audit-count exit 0 |
+| Suíte | 1197\|0\|4 → 1201\|0\|4 in-place; árvore limpa 1197\|0\|4 | suite-diff exit 0; worktree lane1 |
+| Matriz CAPACITY | 37 capabilities, mesmos ids e estados | `tests/capacity-receipt.test.ts` |
+
+## Reavaliação — ISSUE-LOCAL-0065: blocker do requisito evidence ensina o mecanismo (2026-12-09)
+
+Delta sobre `c73d030` (GO-PADRAO do dono; método INICIAR-ESPECIFICAR +
+desenhista): o blocker do requisito `source: evidence` mandava preencher
+`provided.evidence` — caminho que **por construção nunca satisfaz**
+(`genericEvidenceSatisfied`: evidence anexada com `satisfies` ∩
+`expected_evidence`, OU receipt de teste, OU `criterion_proof`), e o `expected`
+gerado era genérico ("forneca evidence no provided desta fase") — o flow do
+registry ficou em `loop_evidence` com escalation sem saída. Cura DOCUMENTAL
+(semântica intocada — camping): constante `EVIDENCE_REQUIREMENT_EXPECTED` em
+`src/lang-utils.ts` (fonte única; `error-envelope` é módulo puro por design),
+entrada `evidence` no `GATE_FIELD_EXPECTED` do envelope e
+`providedRequirementDiagnostic` emitindo o mecanismo para a key (antes nascia
+null). RED pago (EXIT=1, 3 falhas reais) → GREEN 4/4; `check:types` EXIT=0;
+`check:flow-engine` EXIT=0 (motor intocado); `audit-error-envelope --strict`
+EXIT=0. Sem capability nova na matriz (37 ids). Recibo
+`reavaliacao_issue0065_gate_evidence_formato_261209`.
+
 ## Reavaliação — P3-1 do 2º revisor: porteira rejeita forma inválida como forma (2026-12-09)
 
 Delta sobre `3610854` (veredito revisor-20, ACEITAR_COM_CORRECOES): a porteira

@@ -1,4 +1,17 @@
 {
+ "reavaliacao_issue0065_gate_evidence_formato_261209": {
+  "date": "2026-12-09",
+  "scope": [
+   "src/gate-resolution.ts",
+   "src/error-envelope.ts",
+   "src/lang-utils.ts",
+   "tests/goal-engine-gate-evidence-formato-0065.test.ts",
+   "CHANGELOG.md",
+   "CAPACITY.md",
+   "CAPACITY.receipt.json"
+  ],
+  "delta": "ISSUE-LOCAL-0065 (registry, flow_20261209173848322_4169_0072; GO-PADRAO do dono via metodo INICIAR-ESPECIFICAR + desenhista): o blocker do requisito source=evidence mandava preencher provided.evidence (caminho que por construcao nunca satisfaz — genericEvidenceSatisfied exige evidence anexada com satisfies ∩ expected_evidence, OU receipt de teste, OU criterion_proof) e o expected gerado pelo error-envelope era generico ('forneca evidence no provided desta fase') gerando loop_evidence sem saida. Cura DOCUMENTAL: constante EVIDENCE_REQUIREMENT_EXPECTED no lang-utils (fonte unica — error-envelope e modulo puro por design), entrada evidence no GATE_FIELD_EXPECTED do error-envelope, providedRequirementDiagnostic emite o mecanismo para a key evidence (antes NASCIA null — PROVIDED_REQUIREMENT_KINDS nao tem a key). RED pago (EXIT=1, 3 falhas reais) → GREEN 4/4; check:types EXIT=0; check:flow-engine EXIT=0 (motor intocado); audit-error-envelope --strict EXIT=0. Sem capability nova na matriz: 37 ids."
+ },
  "reavaliacao_p31_porteira_forma_invalida_261209": {
   "date": "2026-12-09",
   "scope": [
@@ -1174,10 +1187,10 @@
   ]
  },
  "objeto": "dex-PPIRTV - servidor MCP executor PPIRTV + launcher + dex-agent local",
- "fotografia_id": "2026-12-09-ci-timeout-python-frio",
- "head": "6c9e70f88a16f8ebd2fcce829ad498327c149382",
+ "fotografia_id": "2026-12-09-dependencias-lane1-0059",
+ "head": "c73d030f9034c85b8c6458d49e7f391fc75895db",
  "tree_hash": "b2c7867420b579de2c398f03dd7f39ebb3015cc0",
- "generated_at": "2026-12-09T15:36:46Z",
+ "generated_at": "2026-12-09T20:25:55Z",
  "ambiente": "Windows Server; Node 24.16; workspace C:/CodexProjetos/dex-PPIRTV; MCP stdio local; reavaliacao viva 2026-12-04 (suite 283.84s)",
  "escopo": [
   "Capacidades acionaveis por consumidores: agente MCP, dono, casa"
@@ -1198,12 +1211,12 @@
   "CAPACITY.md"
  ],
  "suite": {
-  "passed": 1161,
-  "failed": 15,
+  "passed": 1201,
+  "failed": 0,
   "skipped": 4,
-  "total": 1180,
-  "files": 109,
-  "command": "npx vitest run (2026-12-08, janela 483c: 109 arq, 1161|15|4; 15 falhas de playbook em voo de outra janela, fora do corte 0060; log .agents/TEMP/0060-porteira-desafio/suite-full.log)"
+  "total": 1205,
+  "files": 113,
+  "command": "npx vitest run --reporter=json (2026-12-09, lane 1 patch/minor; arvore limpa 1197|0|4; zero reprovado novo vs baseline por nome)"
  },
  "tools_count": 32,
  "capabilities": [
@@ -2748,5 +2761,17 @@
    "PLAYBOOK.index.json"
   ],
   "delta": "Sobre 192ce8c: o gerador novo da dex-playbook-entrada perdeu o MODO CONSUMIDOR do TRACKER 0030 (exit 3 SEM FONTES no clone antes do modo; enviado=False nas 3 fontes nao versionadas, sent_revision=sha vazio). Transplante: fontes_declaradas_ausentes + check_sent_sources com digest_of normalizado (cura 0051 preservada) e manifesto volta a declarar docs/PLAYBOOK-RULES.md (fonte que viaja — decisoes 0030/0050). Testes 0030 (8 its) e 0042-0043 (4 its) verdes. Nenhuma capability muda."
+ },
+ "reavaliacao_dependencias_lane1_0059_20261209": {
+  "date": "2026-12-09",
+  "scope": [
+   "package.json",
+   "package-lock.json",
+   "CAPACITY.md",
+   "CAPACITY.receipt.json"
+  ],
+  "delta": "ISSUE-LOCAL-0059 lane 1: npm update dentro dos ranges — cross-spawn 7.0.6->7.1.2 e proxy-addr 2.0.7->2.0.8 fora das faixas vulneraveis (pais de minor: sdk 1.32.2, express 5.3.0, vitest 3.2.7); audit 17->4 (critical 4->2, restam tinypool+vitest para a lane 2); majors diretos intactos; suite in-place 1201|0|4 e arvore limpa 1197|0|4, zero reprovado novo. Nenhuma capability nova; 37 ids e estados iguais.",
+  "head": "c73d030f9034c85b8c6458d49e7f391fc75895db",
+  "tree_hash": "bbe30ac938b905d2dff92674b72036e3562f4197"
  }
 }
