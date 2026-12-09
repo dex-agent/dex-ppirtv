@@ -8,9 +8,10 @@
    "tests/goal-engine-gate-evidence-formato-0065.test.ts",
    "CHANGELOG.md",
    "CAPACITY.md",
-   "CAPACITY.receipt.json"
+   "CAPACITY.receipt.json",
+   "evidencias/fronteira-0263"
   ],
-  "delta": "ISSUE-LOCAL-0065 (registry, flow_20261209173848322_4169_0072; GO-PADRAO do dono via metodo INICIAR-ESPECIFICAR + desenhista): o blocker do requisito source=evidence mandava preencher provided.evidence (caminho que por construcao nunca satisfaz — genericEvidenceSatisfied exige evidence anexada com satisfies ∩ expected_evidence, OU receipt de teste, OU criterion_proof) e o expected gerado pelo error-envelope era generico ('forneca evidence no provided desta fase') gerando loop_evidence sem saida. Cura DOCUMENTAL: constante EVIDENCE_REQUIREMENT_EXPECTED no lang-utils (fonte unica — error-envelope e modulo puro por design), entrada evidence no GATE_FIELD_EXPECTED do error-envelope, providedRequirementDiagnostic emite o mecanismo para a key evidence (antes NASCIA null — PROVIDED_REQUIREMENT_KINDS nao tem a key). RED pago (EXIT=1, 3 falhas reais) → GREEN 4/4; check:types EXIT=0; check:flow-engine EXIT=0 (motor intocado); audit-error-envelope --strict EXIT=0. Sem capability nova na matriz: 37 ids."
+  "delta": "ISSUE-LOCAL-0065 (registry, flow_20261209173848322_4169_0072; GO-PADRAO do dono via metodo INICIAR-ESPECIFICAR + desenhista): o blocker do requisito source=evidence mandava preencher provided.evidence (caminho que por construcao nunca satisfaz — genericEvidenceSatisfied exige evidence anexada com satisfies ∩ expected_evidence, OU receipt de teste, OU criterion_proof) e o expected gerado pelo error-envelope era generico ('forneca evidence no provided desta fase') gerando loop_evidence sem saida. Cura DOCUMENTAL: constante EVIDENCE_REQUIREMENT_EXPECTED no lang-utils (fonte unica — error-envelope e modulo puro por design), entrada evidence no GATE_FIELD_EXPECTED do error-envelope, providedRequirementDiagnostic emite o mecanismo para a key evidence (antes NASCIA null — PROVIDED_REQUIREMENT_KINDS nao tem a key). RED pago (EXIT=1, 3 falhas reais) → GREEN 4/4; check:types EXIT=0; check:flow-engine EXIT=0 (motor intocado); audit-error-envelope --strict EXIT=0. Sem capability nova na matriz: 37 ids. EMENDA pos-revisor-5 (ACEITAR_COM_CORRECOES, nenhum P1/P2 de codigo): (1) INTEGRIDADE — o commit bf812b8 da lane 0059 (dependencias, OUTRA missao no mesmo worktree) levou o par CAPACITY desta reavaliacao SEM o codigo da 0065; o commit da 0065 leva o par novo da arvore e a ficha declara a contaminacao; (2) P3 codigo morto removido (ternario inalcancavel no diagnostic apos o early return); (3) import movido para o topo do error-envelope com o cabecalho atualizado; (4) vizinho P2 da classe (verdict/review_evidence_coherent no fallback generico + providedIgnoredKeys silencioso) virou ISSUE-LOCAL-0066 na lane (RELATE, nao cure). Escopo do commit SELETIVO: sem package.json/lock/recibo pos-compactacao (lane 0059 em curso)."
  },
  "reavaliacao_p31_porteira_forma_invalida_261209": {
   "date": "2026-12-09",
@@ -1187,10 +1188,10 @@
   ]
  },
  "objeto": "dex-PPIRTV - servidor MCP executor PPIRTV + launcher + dex-agent local",
- "fotografia_id": "2026-12-09-dependencias-lane1-0059",
- "head": "c73d030f9034c85b8c6458d49e7f391fc75895db",
+ "fotografia_id": "2026-12-09-dependencias-lane2-0059",
+ "head": "bf812b834df4accea5bb3e7a2d9be96794e165ac",
  "tree_hash": "b2c7867420b579de2c398f03dd7f39ebb3015cc0",
- "generated_at": "2026-12-09T20:25:55Z",
+ "generated_at": "2026-12-09T20:33:08Z",
  "ambiente": "Windows Server; Node 24.16; workspace C:/CodexProjetos/dex-PPIRTV; MCP stdio local; reavaliacao viva 2026-12-04 (suite 283.84s)",
  "escopo": [
   "Capacidades acionaveis por consumidores: agente MCP, dono, casa"
@@ -1216,7 +1217,7 @@
   "skipped": 4,
   "total": 1205,
   "files": 113,
-  "command": "npx vitest run --reporter=json (2026-12-09, lane 1 patch/minor; arvore limpa 1197|0|4; zero reprovado novo vs baseline por nome)"
+  "command": "npx vitest run --reporter=json (2026-12-09, lane 2 vitest 5.1.2; zero reprovado novo vs baseline por nome; decisao-lane2.md)"
  },
  "tools_count": 32,
  "capabilities": [
@@ -2773,5 +2774,17 @@
   "delta": "ISSUE-LOCAL-0059 lane 1: npm update dentro dos ranges — cross-spawn 7.0.6->7.1.2 e proxy-addr 2.0.7->2.0.8 fora das faixas vulneraveis (pais de minor: sdk 1.32.2, express 5.3.0, vitest 3.2.7); audit 17->4 (critical 4->2, restam tinypool+vitest para a lane 2); majors diretos intactos; suite in-place 1201|0|4 e arvore limpa 1197|0|4, zero reprovado novo. Nenhuma capability nova; 37 ids e estados iguais.",
   "head": "c73d030f9034c85b8c6458d49e7f391fc75895db",
   "tree_hash": "bbe30ac938b905d2dff92674b72036e3562f4197"
+ },
+ "reavaliacao_dependencias_lane2_0059_20261209": {
+  "date": "2026-12-09",
+  "scope": [
+   "package.json",
+   "package-lock.json",
+   "CAPACITY.md",
+   "CAPACITY.receipt.json"
+  ],
+  "delta": "ISSUE-LOCAL-0059 lane 2: vitest 3.2.7->5.1.2 (dois majors, --save-exact) remedia tinypool (RCE) e vitest (path traversal); audit 4->1 (critical 2->0; resta zod high <4.6.6, fix major, pendencia com o dono); ZERO reparo — vitest.config.ts e tests/ intocados; suite 1201|0|4 identica a lane 1, suite-diff por nome exit 0; types exit 0. Nenhuma capability nova; 37 ids e estados iguais.",
+  "head": "bf812b834df4accea5bb3e7a2d9be96794e165ac",
+  "tree_hash": "d16b1d564b8cf52fdc5e1b47ffab98b44107f204"
  }
 }

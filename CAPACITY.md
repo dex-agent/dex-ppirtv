@@ -1,3 +1,27 @@
+## Reavaliação — dependências npm lane 2: vitest 5.1.2 (2026-12-09, ISSUE-LOCAL-0059)
+
+Delta sobre `bf812b8`: `npm install --save-dev --save-exact vitest@5.1.2`
+(dois majors, 3.2.7→5.1.2) remedia os 2 críticos restantes — `tinypool`
+(prototype pollution → RCE, absorvido pelo vitest 5) e `vitest` (path
+traversal via @vitest/mocker). Audit: 4→**1** vulnerabilidade (critical
+**0**; resta 1 high — `zod` <4.6.6, fix 4.6.7 também major, fora do escopo
+da 0059 → pendência com o dono no fechamento). **Zero reparo**: a suíte de
+109 arquivos rodou sob o vitest 5 sem tocar `vitest.config.ts` nem
+`tests/**` — 1205 total, 1201 passed, 0 failed, 4 skipped (idêntica à lane
+1; suite-diff por nome exit 0). Tipos limpos sob os tipos novos
+(check:types exit 0). src/** intocado pela lane (o src sujo da árvore é a
+0065 da janela irmã). Decisão registrada em
+`.agents/TEMP/0059-dependencias/decisao-lane2.md`. Nenhuma capability entra
+ou sai: os 37 ids e estados seguem iguais. Recibo
+`reavaliacao_dependencias_lane2_0059_20261209`.
+
+| Superfície | Delta observado | Evidência |
+|---|---|---|
+| `package.json` + `package-lock.json` | vitest 5.1.2 exato; tinypool absorvido | `npm ls vitest tinypool` |
+| npm audit | 4→1 (critical 2→0; resta zod high, pendência) | `.agents/TEMP/0059-dependencias/audit-lane2.json` + audit-count exit 0 |
+| Suíte sob vitest 5 | 1201\|0\|4 in-place, zero reprovado novo, zero reparo | suite-diff exit 0; `decisao-lane2.md` |
+| Matriz CAPACITY | 37 capabilities, mesmos ids e estados | `tests/capacity-receipt.test.ts` |
+
 ## Reavaliação — dependências npm lane 1 patch/minor (2026-12-09, ISSUE-LOCAL-0059)
 
 Delta sobre `c73d030f`: `npm update` dentro dos ranges do `package.json` remedia
@@ -37,8 +61,14 @@ entrada `evidence` no `GATE_FIELD_EXPECTED` do envelope e
 `providedRequirementDiagnostic` emitindo o mecanismo para a key (antes nascia
 null). RED pago (EXIT=1, 3 falhas reais) → GREEN 4/4; `check:types` EXIT=0;
 `check:flow-engine` EXIT=0 (motor intocado); `audit-error-envelope --strict`
-EXIT=0. Sem capability nova na matriz (37 ids). Recibo
-`reavaliacao_issue0065_gate_evidence_formato_261209`.
+EXIT=0. Sem capability nova na matriz (37 ids). **Emenda pós-revisor-5
+(ACEITAR_COM_CORRECOES, nenhum P1/P2 de código):** integridade — o commit
+`bf812b8` da lane 0059 (dependências, OUTRA missão no mesmo worktree) levou o
+par CAPACITY desta reavaliação SEM o código da 0065 (audit trail afirmava cura
+sem histórico); o commit da 0065 leva o par novo e a ficha declara a
+contaminação; P3 código morto removido; import no topo; vizinho P2 da classe
+virou ISSUE-LOCAL-0066. Escopo do commit SELETIVO (sem package/lock — lane
+0059 em curso). Recibo `reavaliacao_issue0065_gate_evidence_formato_261209`.
 
 ## Reavaliação — P3-1 do 2º revisor: porteira rejeita forma inválida como forma (2026-12-09)
 

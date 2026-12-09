@@ -5,7 +5,9 @@
 // Modulo puro, sem dependencia do engine: toda funcao recebe strings/arrays
 // e devolve o envelope que ensina o destravamento (codigo desambiguado,
 // numeros do estado, sequencia literal com args do schema vivo, sem campos
-// vazios).
+// vazios). Unica dependencia: lang-utils (folha, sem runtime deps) para a
+// constante EVIDENCE_REQUIREMENT_EXPECTED (ISSUE-LOCAL-0065).
+import { EVIDENCE_REQUIREMENT_EXPECTED } from "./lang-utils.js";
 
 export type EnvelopeStep = {
   order: number;
@@ -305,7 +307,12 @@ const GATE_FIELD_EXPECTED: Record<string, string> = {
   test_executed: "boolean true no provided apos suite real executada com exit 0",
   residual_risks: "array de riscos residuais no provided do veredito",
   next_step: "string com o proximo passo e quando",
-  memoria_viva_reconciled: "boolean true somente apos a cadeia memoria-viva real"
+  memoria_viva_reconciled: "boolean true somente apos a cadeia memoria-viva real",
+  // ISSUE-LOCAL-0065: requisito source=evidence NUNCA e satisfeito por
+  // provided.evidence (a satisfacao real e genericEvidenceSatisfied —
+  // gate-resolution); o expected ensina o mecanismo em vez do fallback
+  // generico que gerava loop_evidence sem saida no flow do registry.
+  evidence: EVIDENCE_REQUIREMENT_EXPECTED
 };
 
 export function advanceGatesPending(

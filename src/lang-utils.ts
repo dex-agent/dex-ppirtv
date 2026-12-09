@@ -63,3 +63,12 @@ export function errorMessage(error: unknown): string {
   return error instanceof Error ? error.message : String(error);
 }
 
+// ISSUE-LOCAL-0065 (registry, flow_20261209173848322_4169_0072): o expected do
+// blocker do requisito source=evidence mandava preencher provided.evidence —
+// caminho que por construcao nunca satisfaz (a satisfacao real e
+// genericEvidenceSatisfied, src/gate-resolution.ts). O texto do mecanismo mora
+// AQUI (fonte unica): gate-resolution.ts (diagnostic do campo) e
+// error-envelope.ts (modulo puro, sem depender do motor) importam dela —
+// decisao da sessao 2026-12-09: texto por key, sem refatorar assinaturas.
+export const EVIDENCE_REQUIREMENT_EXPECTED =
+  "anexe evidence via evidence_add cuja lista satisfies intercepte o expected_evidence do flow (ou receipt de teste valido, ou criterion_proof aprovado SPT v3); o campo provided.evidence nao e o mecanismo";

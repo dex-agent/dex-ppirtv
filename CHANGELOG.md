@@ -8,6 +8,18 @@ escopo, evidencias e lacunas quando existirem.
 
 ## [Unreleased] - 2026-07-28
 
+- **Blocker do requisito `evidence` (gate da fase teste) ensina o mecanismo real (2026-12-09, ISSUE-LOCAL-0065)**:
+  o `expected` gerado pelo envelope mandava preencher `provided.evidence` —
+  caminho que por construção nunca satisfaz (a satisfação real é evidence
+  ANEXADA via `evidence_add` com `satisfies` ∩ `expected_evidence` do flow, ou
+  receipt de teste válido, ou `criterion_proof` aprovado SPT v3 —
+  `genericEvidenceSatisfied`) e gerava `loop_evidence` sem saída. O `expected`
+  e o diagnostic do campo agora documentam o mecanismo (constante única em
+  `lang-utils`; `error-envelope` puro preservado; diagnostic da key antes nascia
+  null). Semântica de satisfação INTOCADA (camping rules do motor;
+  `check:flow-engine` EXIT=0). RED→GREEN pago + `audit-error-envelope --strict`
+  EXIT=0. Caso real: flow do registry travado com escalation
+  convergence_transversal (3 tentativas com formatos que nunca satisfariam).
 - **Porteira rejeita YAML malformado como forma, não como campo ausente (2026-12-09, P3-1 do 2º revisor do 6c9e70f)**:
   o catch silenciado do parse derivava `recall_nivel_ausente` (classe repetida
   pela 0261 como `fronteira_ausente`) com rota não acionável em trilho com

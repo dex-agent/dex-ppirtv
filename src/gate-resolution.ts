@@ -1,7 +1,7 @@
 import type { AnyPhase, Evidence, Flow, GateRecord, Verdict } from "./domain.js";
 import { REQUIREMENT_KINDS_BY_KEY, type GateRequirement, type GateRequirementKind } from "./phase-profile.js";
 import { normalizeReviewPath } from "./review-snapshot.js";
-import { stringArray as toStringArray, unique } from "./lang-utils.js";
+import { EVIDENCE_REQUIREMENT_EXPECTED, stringArray as toStringArray, unique } from "./lang-utils.js";
 
 export type GateRequirementResolution = {
   key: string;
@@ -42,6 +42,15 @@ const EXPLICIT_EVIDENCE_REQUIREMENTS = new Set([
   "regression_risks",
   "test_executed"
 ]);
+
+// ISSUE-LOCAL-0065 (registry, flow_20261209173848322_4169_0072): o expected do
+// blocker do requisito source=evidence mandava preencher provided.evidence —
+// caminho que por construcao nunca satisfaz (a satisfacao real e
+// genericEvidenceSatisfied abaixo). O texto do mecanismo mora em lang-utils
+// (fonte unica: este modulo e o error-envelope — modulo puro, sem depender do
+// motor — importam dela; decisao da sessao 2026-12-09: texto por key, sem
+// refatorar assinaturas).
+const EVIDENCE_SOURCE_KEYS = new Set(["evidence"]);
 
 const REVIEW_KINDS = new Set(["code_review", "review"]);
 const TEST_KINDS = new Set(["test", "test_log", "test_run"]);
@@ -633,6 +642,15 @@ export function providedRequirementDiagnostic(
   key: string,
   value: unknown
 ): ProvidedRequirementDiagnostic | null {
+  // ISSUE-LOCAL-0065: para requisito source=evidence a key nao tem entrada em
+  // PROVIDED_REQUIREMENT_KINDS (o tipo contratado dela mora no phase-profile,
+  // non_empty_string) e o diagnostic NASCIA null — o operador ficava sem a
+  // forma. Aqui o diagnostic ensina o mecanismo real (a satisfacao nao vem do
+  // provided de jeito nenhum; R10 nao se aplica porque o tipo contratado
+  // existe na fonte dos requisitos).
+  if (EVIDENCE_SOURCE_KEYS.has(key)) {
+    return { field: key, received: describeProvidedValue(value), expected: EVIDENCE_REQUIREMENT_EXPECTED };
+  }
   const kind = PROVIDED_REQUIREMENT_KINDS[key];
   if (!kind) {
     return null;
