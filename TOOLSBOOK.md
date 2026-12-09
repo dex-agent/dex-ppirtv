@@ -1088,7 +1088,7 @@ bump do schema dex.spt.v3 ou novo check Snn
 - spt-kit/fixtures/trilho-valido-v3.md (Trilho valido versionado usado como base das mutacoes)
 
 **Fontes examinadas:**
-- `spt-kit/preflight.mjs` — SHA256 `201a5b1603d1a29bf247457a37f1f40c71da90809d1a4b76a09a2a125ab06f19`
+- `spt-kit/preflight.mjs` — SHA256 `ea98184af33d34035430a5684b15f4b2688901bebf60e6542b1e9f9783d8cd02`
 
 ## pos-compactacao
 

@@ -1,3 +1,14 @@
+## Reavaliação — ficha spt-preflight re-ancorada ao sha da emenda fronteira (2026-12-09)
+
+Delta sobre `a566700`: a emenda 0261 mudou `spt-kit/preflight.mjs` e o CI run
+48367385241 derrubou o P2-8 da 0021 (`expected 201a5b16… vs actual
+ea98184a…`) — a ficha `spt-preflight` no TOOLSBOOK ficou com o sha do blob
+antigo. Cura: re-ancoragem para `ea98184a…` + `--render`/`--index`
+regenerados com redirecionamento real. Nenhuma capability entra ou sai da
+matriz (37 ids). Sem suíte nova de produto: o P2-8 lê o TOOLSBOOK do índice e
+valida após o commit. Recibo
+`reavaliacao_toolsbook_reancora_spt_preflight_261209`.
+
 ## Reavaliação — emenda ISSUE-LOCAL-0261: abertura.fronteira cobrada pela porteira (2026-12-09)
 
 Delta sobre `a05a2d3` (GO do dono via registry, emenda do MOLDE spt-kit na

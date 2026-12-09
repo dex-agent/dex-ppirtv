@@ -829,6 +829,17 @@
   ]
  },
  "schema": "dex.capacity.snapshot.v1",
+ "reavaliacao_toolsbook_reancora_spt_preflight_261209": {
+  "date": "2026-12-09",
+  "scope": [
+   "TOOLSBOOK.json",
+   "TOOLSBOOK.md",
+   "TOOLSBOOK.index.md",
+   "CAPACITY.md",
+   "CAPACITY.receipt.json"
+  ],
+  "delta": "Sobre a566700: ficha spt-preflight re-ancorada ao sha ea98184a (a emenda fronteira mudou spt-kit/preflight.mjs e o CI run 48367385241 derrubou o P2-8 da 0021: expected 201a5b16 vs actual ea98184a). Projecoes TOOLSBOOK.md/index regeneradas com redirecionamento real. Nenhuma capability entra ou sai da matriz: 37 ids e estados iguais. Sem suite nova de produto: o teste P2-8 le o TOOLSBOOK do indice (cura) e valida apos o commit."
+ },
  "reavaliacao_issue19_goal_status_binding_drift": {
   "date": "2026-11-13",
   "scope": [
