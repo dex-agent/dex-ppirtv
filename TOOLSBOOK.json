@@ -5,6 +5,7 @@
   "scope": "dex-PPIRTV: ferramentas executaveis do repo (tools/, scripts/, hooks do playbook) + ferramentas externas em uso direto pelo projeto (es.exe, code-review-graph, motor dex-toolsbook). Fonte autorada: este JSON; TOOLSBOOK.md e TOOLSBOOK.index.md sao projecoes.",
   "inspected": [
     "tools/check-duplicacao-delta.py",
+    "tools/pos-compactacao.py",
     "tools/mutacao-amostra.py",
     "tools/test-symbol-coverage.py",
     "tools/duplicacao-allowlist.json",

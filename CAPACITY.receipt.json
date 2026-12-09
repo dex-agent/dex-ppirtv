@@ -1,4 +1,15 @@
 {
+ "reavaliacao_toolsbook_pos_compactacao_20261209": {
+  "date": "2026-12-09",
+  "scope": [
+   "TOOLSBOOK.json",
+   "TOOLSBOOK.md",
+   "TOOLSBOOK.index.md",
+   "CAPACITY.md",
+   "CAPACITY.receipt.json"
+  ],
+  "delta": "Sobre 39699f9: inspected ganha tools/pos-compactacao.py; --render e --index gravam de verdade TOOLSBOOK.md e TOOLSBOOK.index.md (as chamadas anteriores absorviam o stdout; o byte-identico era nao-gravado, nao projecao igual); ficha com 9 hits no .md e 2 no .index.md; --check structural_fresh. Nenhuma capability entra ou sai: 37 ids e estados iguais. Sem suite nova: delta de livro/projecao, nao toca src/tests/scripts/package."
+ },
  "reavaliacao_base_retomada_2c_playbook_20261209": {
   "date": "2026-12-09",
   "scope": [
@@ -1066,10 +1077,10 @@
   ]
  },
  "objeto": "dex-PPIRTV - servidor MCP executor PPIRTV + launcher + dex-agent local",
- "fotografia_id": "2026-12-09-retomada-2c-playbook",
- "head": "bbd2b311a7c15e5558b27589b1b1549fda0f631a",
- "tree_hash": "3dd6f9c20c8061d8ea5375c99baa2b16af617e1b",
- "generated_at": "2026-12-09T12:58:47Z",
+ "fotografia_id": "2026-12-09-toolsbook-pos-compactacao",
+ "head": "39699f99c0744eac7b75b396ccae5703904aae50",
+ "tree_hash": "17aa6026b226fd0b50adcd4fe67e30cfb7533b48",
+ "generated_at": "2026-12-09T13:16:12Z",
  "ambiente": "Windows Server; Node 24.16; workspace C:/CodexProjetos/dex-PPIRTV; MCP stdio local; reavaliacao viva 2026-12-04 (suite 283.84s)",
  "escopo": [
   "Capacidades acionaveis por consumidores: agente MCP, dono, casa"
@@ -2605,7 +2616,7 @@
   ],
   "delta": "Sobre 2bd0d40: excecao R10 versionada para o par de stubs identicos das fixtures de nascimento (stub-verificador.py:main x verificar-recibo.py:main) — ambos simulam o mesmo verificador dex-testemunha em testes, nao sao duplicacao de producao. Nenhuma capability nova; as 37 seguem com mesmos ids e estados. Reavaliacao viva da suite no mesmo bloco.",
   "head": "2bd0d40d247527fd4f0138a3d8b2d896f1e9d93e",
-  "tree_hash": "3dd6f9c20c8061d8ea5375c99baa2b16af617e1b"
+  "tree_hash": "17aa6026b226fd0b50adcd4fe67e30cfb7533b48"
  },
  "reavaliacao_cura_0051_indice_20261206": {
   "date": "2026-12-06",
@@ -2628,7 +2639,7 @@
    "CHANGELOG.md"
   ],
   "delta": "ISSUE-LOCAL-0060: linhaDesafio() filtra linhas < 20 caracteres aparados (piso do verificador dex-testemunha); sem elegivel devolve desafio null com NAO MEDIDO honesto. Caso real: trilho CRG 71dfe17f derivava ## uv (reviewed) (16 chars) e agora deriva linha 45/78 (99 chars). RED->GREEN por spt-kit/tests/porteira-desafio.test.mjs (400 variantes + degenerado). Replicas dos testes vitest (linhaDesafioFixture/desafioContador) atualizadas ao contador elegivel (12/12 GREEN); wording da recusa -nao-vazia -> -elegivel. Nenhuma capability entra ou sai; 37 ids e estados iguais. Suite viva: 1161 passed | 15 failed | 4 skipped (1180), 109 arquivos; as 15 sao playbook em voo de outra janela.",
-  "head": "bbd2b311a7c15e5558b27589b1b1549fda0f631a",
+  "head": "39699f99c0744eac7b75b396ccae5703904aae50",
   "tree_hash": "e5824575a9c62d3e1d57b14c9ba030fb50f3cd73"
  }
 }

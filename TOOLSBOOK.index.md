@@ -6,8 +6,8 @@ Resumo de descoberta, não prova de adequação nem cobertura total.
 
 ## mutacao-amostra (reviewed)
 
-Harness canonico de MUTACAO DE AMOSTRA: muta 1 literal num simbolo TS, roda tsc+vitest e devolve veredito executavel (PEGA / SOBREVIVEU / INVALIDO).
-Quando: Corte de rede REDE-CORTE-POR-MODULO; provar que it vigia a mutacao (vigilia e o juiz); caracterizar lacuna (b).
+Harness canonico de MUTACAO DE AMOSTRA: rota literal (muta 1 literal num simbolo TS, roda tsc+vitest) + rota --espec (lote {nome, arquivo, alvo, novo, vezes} em qualquer arquivo de texto; emenda 0047, promove o harness de sessao .agents/TMP/mut-p/muta.py); devolve veredito executavel (PEGA / SOBREVIVEU / INVALIDO).
+Quando: Corte de rede REDE-CORTE-POR-MODULO; provar que it vigia a mutacao (vigilia e o juiz); caracterizar lacuna (b); alvos textuais fora de simbolo TS (.mjs/.py/.md/.txt — use --espec).
 
 ## test-symbol-coverage (reviewed)
 
@@ -126,3 +126,8 @@ Revisão: warning — external_sources_not_checked; reopen the canonical owner
 
 validador estrutural local de Trilho SPT v3 antes do goal_start (fiscal S00-S12; regras locais + PARIDADE COM O MOTOR: quando dist/spt-contract.js esta ao lado do kit, reporta como S10 o que o schema do motor rejeita)
 Quando: rodar ANTES de qualquer goal_start e ao lapidar um Trilho; also consumido por fixtures de teste que validam o fiscal; no kit copiado para outro workspace roda sem o motor ao lado e avisa que a paridade esta desligada
+
+## pos-compactacao (reviewed)
+
+Motor da retomada pos-compactacao (geracao 2C): recibo PREENCHIDO pela ferramenta com memoria quente (indices de Combinados/Demandas) e recall das memorias do projeto; cobra a REGRA 0 do PROMPT-ABERTURA-JANELA.
+Quando: Apos compactacao de sessao, ou quando --checar acusar compactacao sem --auto rodado depois dela.

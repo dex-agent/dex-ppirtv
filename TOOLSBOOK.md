@@ -10,6 +10,7 @@ Adequacao semantica e prontidao de commit: nao avaliadas pelo motor.
 
 Inspecionado:
 - tools/check-duplicacao-delta.py
+- tools/pos-compactacao.py
 - tools/mutacao-amostra.py
 - tools/test-symbol-coverage.py
 - tools/duplicacao-allowlist.json
@@ -44,22 +45,22 @@ Nao inspecionado:
 **Estado autorado:** reviewed
 
 **purpose:**
-Harness canonico de MUTACAO DE AMOSTRA: muta 1 literal num simbolo TS, roda tsc+vitest e devolve veredito executavel (PEGA / SOBREVIVEU / INVALIDO).
+Harness canonico de MUTACAO DE AMOSTRA: rota literal (muta 1 literal num simbolo TS, roda tsc+vitest) + rota --espec (lote {nome, arquivo, alvo, novo, vezes} em qualquer arquivo de texto; emenda 0047, promove o harness de sessao .agents/TMP/mut-p/muta.py); devolve veredito executavel (PEGA / SOBREVIVEU / INVALIDO).
 
 **when:**
-Corte de rede REDE-CORTE-POR-MODULO; provar que it vigia a mutacao (vigilia e o juiz); caracterizar lacuna (b).
+Corte de rede REDE-CORTE-POR-MODULO; provar que it vigia a mutacao (vigilia e o juiz); caracterizar lacuna (b); alvos textuais fora de simbolo TS (.mjs/.py/.md/.txt — use --espec).
 
 **how:**
-python -B tools/mutacao-amostra.py --src src/<mod>.ts --simbolo <nome-real> --literal '<exato count==1>' --mutacao '<novo>' --teste 'tests/<arquivo>.test.ts' [--saida .json]
+python -B tools/mutacao-amostra.py --src src/<mod>.ts --simbolo <nome-real> --literal '<exato count==1>' --mutacao '<novo>' --teste 'tests/<arquivo>.test.ts' [--saida .json] | python -B tools/mutacao-amostra.py --espec <espec.json> --teste '<args do vitest>' [--saida .json] (rota 0047: lista {nome, arquivo, alvo, novo, vezes}; tsc so quando o alvo e .ts)
 
 **inputs:**
-src, simbolo (aceita generics apos emenda D-49), literal exato (count==1, single-line), mutacao, arquivo(s) de teste
+rota literal: src, simbolo (aceita generics apos emenda D-49), literal exato (count==1, single-line), mutacao, arquivo(s) de teste; rota --espec: lista JSON {nome, arquivo, alvo, novo, vezes} (vezes default 1; alvo com \n casa em arquivo CRLF), args do seletor de vitest em --teste
 
 **outputs:**
-JSON receipt {valido, sobreviveu, failed, passed, restaurado, viva_no_disco}; exit 0=veredito VALIDO (NAO significa PEGA), 2=INVALIDO/guarda
+rota literal: JSON {valido, sobreviveu, failed, passed, restaurado, viva_no_disco}; exit 0=veredito VALIDO (leia o campo sobreviveu — SOBREVIVEU e lacuna, nunca ok), 2=INVALIDO/guarda, 1=crash. Rota --espec: JSON {mutacoes[], sobreviventes[], invalidos[], restaurado, sha_pos_lote, sha_antes, sha_depois}; exit 0=todos PEGARAM, 1=houve SOBREVIVENTE (lacuna; nunca ok) ou crash inesperado, 2=INVALIDO/guarda/entrada invalida (lista vazia ou sem item valido, campo de tipo errado, arquivo fora da raiz do repo — P2-1/P2-4)
 
 **risks:**
-MUTA o alvo no disco durante o run (finally restaura byte-exato; conferir sha pos-lote); mutante que quebra tsc = INVALIDO, nunca PEGA.
+MUTA o alvo no disco durante o run (finally restaura byte-exato; conferir sha pos-lote — na rota --espec os campos sha_antes/sha_depois conferem por arquivo); mutante que quebra tsc = INVALIDO, nunca PEGA; SOBREVIVEU nunca e ok (na rota --espec vira exit 1).
 
 **owner:**
 tio-testador
@@ -73,11 +74,13 @@ proximo corte de rede (D-51+): conferir se lacunas de span reaparecem
 - baseline-verde-antes
 - restauracao-byte-exata
 - lock-O_EXCL-entre-lotes
+- rota-espec-texto-livre (0047: I1 contagem conferida ANTES de mutar, I2 restauracao em finally, I3 sha pos-lote conferido, I4 SOBREVIVEU nunca ok)
 
 **not_for:**
-- literal multi-linha em arquivo CRLF (detector ensina single-line)
+- literal multi-linha em arquivo CRLF (detector ensina single-line) — rota literal; a rota --espec casa \n com CRLF por desenho
 - generic-de-generic (>1 nivel de chaves)
 - export const multi-linha sem ';' (span indefinido)
+- alvo que quebra tsc (mutante INVALIDO na rota literal; rota --espec: tsc so quando o alvo e .ts)
 
 **evidence:**
 - docstring l.1-61 (vacinas D-45..D-49)
@@ -85,7 +88,7 @@ proximo corte de rede (D-51+): conferir se lacunas de span reaparecem
 - .agents/AUDITORIAS/2026-11-13-rede-review-snapshot/MUTACOES/
 
 **Fontes examinadas:**
-- `tools/mutacao-amostra.py` — SHA256 `e682fd5894e4549d8476ad6a1fa6da5f463797e95a1e43f303f9165d54f2cd40`
+- `tools/mutacao-amostra.py` — SHA256 `0aad16c67dcb2417441622175758a5c51038a248ebd757834da65a19eb5c6d21`
 
 ## test-symbol-coverage
 
@@ -215,7 +218,7 @@ no primeiro falso positivo real
 - gate RED b07daf1 (allowlist vazia = baseline 0 grupos)
 
 **Fontes examinadas:**
-- `tools/duplicacao-allowlist.json` — SHA256 `cfc5b4a82260060d80652e6625a03f692f813ccb5d1454990e724f9c148db9ca`
+- `tools/duplicacao-allowlist.json` — SHA256 `8e23c8cc8f5e10124d063925101c6475f49e91e1ac352b78e54108e43e5772d6`
 
 ## generate-playbook
 
@@ -264,7 +267,7 @@ ao adicionar/remover fonte de decisao
 - mutacao de sessao 2026-11-23: 7 mutacoes (M1 autodeteccao, M2 par recebido, M3 localizador, M4 gatilho, M5 dedupe, M6 extrato, M7 render) -> 7 PEGA, 0 sobrevivente
 
 **Fontes examinadas:**
-- `tools/playbook/generate-playbook.py` — SHA256 `de84e16125a9e8fbe91cd753772009856ddcee7c1af74904fb05a5a5959be26a`
+- `tools/playbook/generate-playbook.py` — SHA256 `cf3d1cea384f5eb78b3f28331bcab6a5306cc4e4ca21d450c38104d8f7b32ee2`
 
 ## judge-playbook
 
@@ -304,7 +307,7 @@ quando o formato do index mudar
 - docstring l.1-6
 
 **Fontes examinadas:**
-- `tools/playbook/judge-playbook.py` — SHA256 `a295092a1c3f86f829aa019d586f78e68ef4357754d0e03e7a68d3a852f2c41b`
+- `tools/playbook/judge-playbook.py` — SHA256 `7bf2547064cf7da190c9765b6054fac341a40eeb3ecdbb020f66d9c6e90f3964`
 
 ## pre-commit-gates
 
@@ -350,7 +353,7 @@ D-50+ (gate TOOLSBOOK reaparelhado ao contrato v2 nesta sessao)
 - cura TRACKER-0011 (2026-11-16, D-52 A-00): comentario do gate de duplicacao cita a dona real do motor medir-duplicacao.py (dex-complexidade-ciclomatica) — 1 linha, zero mudanca de comportamento
 
 **Fontes examinadas:**
-- `tools/playbook/hooks/pre-commit` — SHA256 `64ce00a22b9d998fb6506d94b383b1c7178518a7107f1a5a1477e65905262a31`
+- `tools/playbook/hooks/pre-commit` — SHA256 `7d52f33e51e66c422e9076c8f5d8616731b6c325e2a6ab6551fd3b81c46d0056`
 
 ## post-merge-paridade
 
@@ -445,10 +448,10 @@ Audita por hash se as copias locais dos contratos globais divirgem da fonte glob
 npm run audit:canonical; antes de declarar pronto contrato compartilhado
 
 **how:**
-node scripts/audit-canonical-sync.mjs
+node scripts/audit-canonical-sync.mjs [--local-only] (local-only: so a ESTRUTURA local — uso do CI; sem ~/.agents)
 
 **inputs:**
-canonical-pairs.mjs
+canonical-pairs.mjs; --local-only (sem arg) valida a estrutura local sem as fontes globais
 
 **outputs:**
 relatorio de divergencia por par
@@ -472,7 +475,7 @@ no 5o par
 - D-39: audit pegou sync ao vivo (2f901fe)
 
 **Fontes examinadas:**
-- `scripts/audit-canonical-sync.mjs` — SHA256 `2449cebdb092dcebac43e0ff7084ae88c74e108b851263233f7e529e62b719f4`
+- `scripts/audit-canonical-sync.mjs` — SHA256 `94725aa6d2a508ae8eab844193c266089097f9ecc8a10056a44dbe733b0e9d2b`
 
 ## check-capacity
 
@@ -663,10 +666,10 @@ Smoke read-only do servidor MCP: chama tools/list (NUNCA tools mutantes) contra 
 apos build, antes de declarar mudanca de tools carregada
 
 **how:**
-node scripts/smoke-mcp-tools.mjs [--entry <launcher|index>]
+node scripts/smoke-mcp-tools.mjs (--workspace <dir> | --mcp-json <path> | --config-toml <path>) [--server <name>] [--audit-config-toml <cfg> ...] [--flow-smoke] [--require-memory-v2] [--audit-only] [--fail-on-config-conflict]
 
 **inputs:**
-entrypoint compilado
+entrypoint compilado (direto via --workspace) ou servidor de --mcp-json/--config-toml + --server; configs Codex visiveis p/ --audit-config-toml
 
 **outputs:**
 lista de tools real (prova TOOLS-REAL; list_dir/regex NAO valem)
@@ -690,7 +693,7 @@ mudanca de servidor/tools
 - regra local AGENTS: validar list_tools real apos build
 
 **Fontes examinadas:**
-- `scripts/smoke-mcp-tools.mjs` — SHA256 `4fa549cbaef6ded0495061d5445e7c0a1cc7479a7af73849132769d34e9e9930`
+- `scripts/smoke-mcp-tools.mjs` — SHA256 `81e0bc70938ab8f4ca98c9ea21b0b65cba227b874d418c0f5ce5ff8fdbb79229`
 
 ## record-goal-progress
 
@@ -983,7 +986,7 @@ sem mudanca prevista
 - owner: skill code-review-graph (registry) | locator: code-review-graph no PATH | revision: nao pinada (lacuna declarada) | evidence: hook pre-commit l.24-31 chama e confere exit; banco .agents/CODE-REVIEW-GRAPH
 
 **Fontes examinadas:**
-- `tools/playbook/hooks/pre-commit` — SHA256 `64ce00a22b9d998fb6506d94b383b1c7178518a7107f1a5a1477e65905262a31`
+- `tools/playbook/hooks/pre-commit` — SHA256 `7d52f33e51e66c422e9076c8f5d8616731b6c325e2a6ab6551fd3b81c46d0056`
 
 ## dex-toolsbook-motor
 
@@ -1032,7 +1035,7 @@ ISSUE-LOCAL-0010 (pinar versao da skill na frota)
 - owner: skill dex-toolsbook (registry ~/.agents/skills) | locator: ~/.agents/skills/dex-toolsbook/scripts/toolsbook.py | revision: contrato v2 working_tree do registry (sem pin — ISSUE-LOCAL-0010) | evidence: este TOOLSBOOK.json passa no --check
 
 **Fontes examinadas:**
-- `tools/playbook/hooks/pre-commit` — SHA256 `64ce00a22b9d998fb6506d94b383b1c7178518a7107f1a5a1477e65905262a31`
+- `tools/playbook/hooks/pre-commit` — SHA256 `7d52f33e51e66c422e9076c8f5d8616731b6c325e2a6ab6551fd3b81c46d0056`
 
 ## spt-preflight
 
@@ -1083,4 +1086,49 @@ bump do schema dex.spt.v3 ou novo check Snn
 - spt-kit/fixtures/trilho-valido-v3.md (Trilho valido versionado usado como base das mutacoes)
 
 **Fontes examinadas:**
-- `spt-kit/preflight.mjs` — SHA256 `9397ee1cdf17097dbbf7fff5266d514c14df7c637663819061a7265509763ce7`
+- `spt-kit/preflight.mjs` — SHA256 `109f4777a2e1b9e674d6838bd087291c364796dc044617804372401a377c8f51`
+
+## pos-compactacao
+
+**Estado autorado:** reviewed
+
+**purpose:**
+Motor da retomada pos-compactacao (geracao 2C): recibo PREENCHIDO pela ferramenta com memoria quente (indices de Combinados/Demandas) e recall das memorias do projeto; cobra a REGRA 0 do PROMPT-ABERTURA-JANELA.
+
+**when:**
+Apos compactacao de sessao, ou quando --checar acusar compactacao sem --auto rodado depois dela.
+
+**how:**
+python -X utf8 -B tools/pos-compactacao.py --auto --repo . [--json] (grava recibo) | --checar --repo . (exit 0 em dia, exit 1 divida com a cura no stderr) | --schema/--usage do proprio CLI
+
+**inputs:**
+sessao do host (aberta mode=ro), .agents/COMBINADOS/INDEX.md, .agents/DEMANDAS/INDEX.md, MEMORY.md do projeto (auto-memory)
+
+**outputs:**
+recibo em evidencias/pos-compactacao/recibo-<sessao>-2c-<ts>.md; contagem do cobrador de combinados e demandas; ponteiro da memoria
+
+**risks:**
+hook injeta PROMPT-ABERTURA sem prova de entrega: injetou=true e recibo de intencao sao so a FORMA; a entrega se prova na conversa (carimbo honesto)
+
+**owner:**
+dex-PPIRTV (instalado pelo dex-bootstrap; fonte viva ~/.agents/skills/tools/pos-compactacao.py)
+
+**next_review:**
+bump da geracao 2C ou mudanca do motor no registry
+
+**capabilities:**
+- recibo-de-retomada-2c
+- memoria-quente-acervos
+- ponteiro-recall-memorias
+
+**not_for:**
+- vasculhar a conversa (le indices, nao transcritos)
+- substituir a skill dex-continuidade (so lembra; reconstruir contexto e da skill)
+
+**evidence:**
+- --schema do CLI (contract dex.pos-compactacao.gate.v1), salvo em .agents/receipts/schema-dex-padronizador-memory-md-help.txt do bloco 2026-12-08
+- recibo evidencias/pos-compactacao/recibo-733425e9-2c-1796601450546.md (2026-12-08, exit 0)
+- --checar exit 0 apos --auto (2026-12-08, conferido pela sessao); hook injetou o PROMPT-ABERTURA fim a fim na janela
+
+**Fontes examinadas:**
+- `tools/pos-compactacao.py` — SHA256 `aefa9650b882bffcf1418e40773b4247821c2a0b1db385e9150ba10186a873fd`

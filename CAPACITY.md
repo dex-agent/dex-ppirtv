@@ -1,3 +1,23 @@
+## Reavaliação — ficha do motor da retomada no TOOLSBOOK (2026-12-09)
+
+Delta sobre `39699f9`: `inspected` ganha `tools/pos-compactacao.py`; as
+chamadas de `--render` e `--index` passam a gravar de verdade em
+`TOOLSBOOK.md` e `TOOLSBOOK.index.md` (as anteriores absorviam o stdout; o
+"byte-idêntico" era não-gravado, não projeção igual). A ficha
+`pos-compactacao` aparece agora com 9 hits em `TOOLSBOOK.md` e 2 em
+`TOOLSBOOK.index.md`; `--check` segue `structural_fresh`. Nenhuma capability
+entra ou sai da matriz: os 37 ids e estados seguem iguais. Sem execução de
+suíte neste corte (delta de livro e projeção; não toca
+`src/tests/scripts/package`). Recibo
+`reavaliacao_toolsbook_pos_compactacao_20261209`.
+
+| Superfície | Delta observado | Evidência |
+|---|---|---|
+| Cobertura do livro | `inspected` lista `tools/pos-compactacao.py` | `TOOLSBOOK.json` |
+| Projeção humana | `--render`/`--index` gravados de verdade; ficha com 9 hits no `.md` e 2 no `.index.md` | `TOOLSBOOK.md`, `TOOLSBOOK.index.md` |
+| Frescor estrutural | `--check` = `structural_fresh` | `toolsbook.py --check TOOLSBOOK.json` |
+| Matriz CAPACITY | 37 capabilities, mesmos ids e estados | `CAPACITY.receipt.json` |
+
 ## Reavaliação — base de retomada 2C + ferramentas do playbook na versão dos templates novos (2026-12-09)
 
 Delta sobre `bbd2b31`: (a) `tools/pos-compactacao.py` nasce como motor da
