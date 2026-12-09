@@ -28,7 +28,7 @@ function documento(fronteira: string): string {
     "status: 'ATIVO'",
     "owner: 'teste-paridade-0064'",
     "date: '2026-12-09'",
-    "workspace: 'C:/CodexProjetos/dex-PPIRTV'",
+    `workspace: '${repoRoot.split(path.sep).join("/")}'`,
     "recall_nivel: 'N1'",
     "origin: teste causal",
     "goal:",
@@ -125,7 +125,7 @@ describe("ISSUE-LOCAL-0064 — paridade kit x MCP (spt_validate real)", { timeou
     const p = path.join(ws, "com-fronteira.md");
     writeFileSync(p, documento("nao — corte mecanico"));
     const r = await sptValidate(repoRoot, p);
-    expect(r.valid, `bruto: ${r.bruto.slice(0, 300)}`).toBe(true);
+    expect(r.valid, `bruto: ${r.bruto.slice(0, 600)}`).toBe(true);
     expect(r.bruto).not.toContain("Unrecognized key");
   });
 
@@ -133,7 +133,7 @@ describe("ISSUE-LOCAL-0064 — paridade kit x MCP (spt_validate real)", { timeou
     const p = path.join(ws, "sem-fronteira.md");
     writeFileSync(p, documento("__AUSENTE__"));
     const r = await sptValidate(repoRoot, p);
-    expect(r.valid, `bruto: ${r.bruto.slice(0, 300)}`).toBe(true);
+    expect(r.valid, `bruto: ${r.bruto.slice(0, 600)}`).toBe(true);
   });
 
   it("abertura.fronteira presente e vazia reprova no MCP (mesma forma que a porteira recusa)", async () => {

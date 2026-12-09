@@ -1,3 +1,14 @@
+## Reavaliação — emenda CI da paridade 0064: workspace dinâmico no fixture (2026-12-09)
+
+Delta sobre `9ccc819` (run 48371461111, ubuntu failure): o fixture cravava
+`workspace: 'C:/CodexProjetos/dex-PPIRTV'` no YAML do trilho de teste — no
+runner linux o workspace real é `/home/runner/...` e o `spt_validate` reprova
+por workspace mismatch (`contract_version: 3` = parse ok, semântica reprovada;
+`execution_eligible: true` mascarava). Cura: workspace dinâmico
+(`repoRoot.split(path.sep).join("/")`) + bruto do expect ampliado para 600
+caracteres (diagnóstico). Sem capability nova na matriz (37 ids). Recibo
+`reavaliacao_issue0064_emenda_workspace_ci_261209`.
+
 ## Reavaliação — ISSUE-LOCAL-0064: teste de paridade kit×MCP (2026-12-09)
 
 Delta sobre `43bafd2`: `tests/issue-local-0064-paridade-kit-mcp.test.ts` (3/3)
