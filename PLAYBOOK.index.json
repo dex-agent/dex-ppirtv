@@ -3,86 +3,33 @@
   "generated_by": "tools/playbook/generate-playbook.py",
   "authority": "derived_projection",
   "repo_name": "dex-PPIRTV",
-  "sources_revision": "sha256:2fbf9e439e17c2803d11025fc192c57b13c90585f7455fa2ff75d072d1465920",
-  "sent_revision": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "sources_revision": "sha256:0d0824e340601687481c2057e0bafb32d31f8653b81e966a3763e4c8f741dad5",
+  "sent_revision": "sha256:4168c941ed6490071348f65b62ea8abab2c9d42238f2726d6e3042c5986d82e0",
   "rules": [
     {
-      "seal": "pb-0eab6c17",
+      "seal": "pb-72414c9b",
       "locator": "PAINEL-DE-FERRAMENTAS",
       "title": "Painel de Ferramentas",
-      "gatilho": "### 4. Memorias quentes (L1 vivos — completo em `.agents/GATILHOS-VIVOS.md`)",
-      "extrato": "(consultar ANTES de qualquer pesquisa web — molde de ecossistema",
-      "rotas": [],
-      "fonte": "AGENTS.md#L82-L124"
-    },
-    {
-      "seal": "pb-12a1b43b",
-      "locator": "PPIRTV-REGUA-PROJETO-LOCAL",
-      "title": "Regras locais",
-      "gatilho": "mapa quente em `.agents/GATILHOS-VIVOS.md`).",
-      "extrato": "- `PPIRTV-REGUA-PROJETO-LOCAL` (2026-11-23, candidata): a régua de",
-      "rotas": [],
-      "fonte": "AGENTS.md#L125-L317"
-    },
-    {
-      "seal": "pb-50e598c5",
-      "locator": "PPIRTV-CAPACITY-COMMIT-GATE",
-      "title": "Validacao minima",
-      "gatilho": "ndeclarado",
-      "extrato": "```powershell",
-      "rotas": [],
-      "fonte": "AGENTS.md#L367-L389"
-    },
-    {
-      "seal": "pb-010c70bc",
-      "locator": "PPIRTV-CHATO-LIVE-PREFLIGHT",
-      "title": "Ordens diretas do Comandante Owner o $chato 🗣️",
-      "gatilho": "2. $chato 🗣️ quero que o $dex-memoria v2 fique no estacionamento da $estacionamento ao lado da $garimpeiro e tudo que for achado MEMORÁVEL...",
-      "extrato": "### Mandatory live preflight — `PPIRTV-CHATO-LIVE-PREFLIGHT`",
+      "gatilho": "na retomada e antes de implementar, consulte as ferramentas e rotas de conhecimento já disponíveis para o projeto.",
+      "extrato": "",
       "rotas": [
-        "Mantenha $garimpeiro e $estacionamento ativos durante todo...",
-        "$chato 🗣️ quero que o $dex-memoria v2 fique no estacionamen...",
-        "Ative o fluxo visual PPIRTV com checklist visual dinâmico u...",
-        "Sempre finalize o trabalho analisando \"com lentes dos espec..."
+        "Abra o índice de documentação (`docs/INDEX.md`, na raiz do...",
+        "No ambiente de trabalho, consulte o painel local em `AGENTS..."
       ],
-      "fonte": "AGENTS.md#L390-L452"
+      "fonte": "docs/PLAYBOOK-RULES.md#L3-L8"
     },
     {
-      "seal": "pb-484e3605",
-      "locator": "PPIRTV-GIT-CONSOLIDACAO-SELETIVA-MAIN",
-      "title": "Dex Agent Local",
-      "gatilho": "- Antes de qualquer consolidacao Git deste repositorio, recupere o gatilho",
-      "extrato": "- Projeto: `dex-PPIRTV`",
-      "rotas": [],
-      "fonte": "AGENTS.md#L453-L497"
-    },
-    {
-      "seal": "pb-b25310e4",
-      "locator": "TRACKER-LOCAL",
-      "title": "Bootstrap (toda janela nova, nesta ordem)",
-      "gatilho": "operar) → `.agents\\GATILHOS-VIVOS.md` (hub de gatilhos quentes de reuso).",
-      "extrato": "1. Leia o AGENTS global: `$env:USERPROFILE\\.agents\\AGENTS.md` (PowerShell) /",
+      "seal": "pb-bb6ed9b2",
+      "locator": "PPIRTV-DOCUMENTACAO-PUBLICADA-ACHAVEL",
+      "title": "Documentação publicada e localizável",
+      "gatilho": "ao publicar guia, FAQ, runbook ou contrato explicativo, confira se o destinatário consegue encontrá-lo.",
+      "extrato": "",
       "rotas": [
-        "Leia o AGENTS global: `$env:USERPROFILE\\.agents\\AGENTS.md`...",
-        "Leia este `AGENTS.md` inteiro.",
-        "Leia o estado vivo, nesta ordem: `.agents\\ACTIVE.md` → `.ag...",
-        "Gatilhos L1: `.agents\\lembranca.md` — abra L2/L3 somente po..."
+        "Vincule o documento no README, no índice de documentação e...",
+        "Valide a busca pelo título ou localizador e confira os link...",
+        "Confirme que o Git leva o documento: `git ls-files --error-..."
       ],
-      "fonte": "AGENTS.md#L531-L552"
-    },
-    {
-      "seal": "pb-28d80e9f",
-      "locator": "PENDENTES-LEDGER",
-      "title": "Leitura obrigatoria (bootstrap)",
-      "gatilho": "5. `.agents/PENDENTES.md` — ledger de pendências append-only (schema `dex.pendencias.v2`; gatilho `PENDENTES-LEDGER`)",
-      "extrato": "1. `AGENTS.md`",
-      "rotas": [
-        "`AGENTS.md`",
-        "`.agents/ACTIVE.md`",
-        "`.agents/HANDOFF.md`",
-        "`.agents/PLAN-TASKS/ACTIVE.md`"
-      ],
-      "fonte": "AGENTS.md#L580-L587"
+      "fonte": "docs/PLAYBOOK-RULES.md#L9-L14"
     }
   ],
   "mesa": {
@@ -96,30 +43,76 @@
   "nao_decodificadas": [
     {
       "titulo": "DEMANDAS — a palavra do dono não se perde (ponteiro da skill `dex-demandas`)",
-      "ancora": "AGENTS.md#L4"
+      "ancora": "AGENTS.md#L4",
+      "motivo": "sem localizador declarado (no titulo, numa linha 'Localizador:' ou sozinho na primeira bala)"
     },
     {
       "titulo": "COMBINADOS — a palavra do dono não se perde (ponteiro da skill `dex-combinados`)",
-      "ancora": "AGENTS.md#L33"
+      "ancora": "AGENTS.md#L33",
+      "motivo": "sem localizador declarado (no titulo, numa linha 'Localizador:' ou sozinho na primeira bala)"
+    },
+    {
+      "titulo": "Painel de Ferramentas",
+      "ancora": "AGENTS.md#L82",
+      "motivo": "sem localizador declarado (no titulo, numa linha 'Localizador:' ou sozinho na primeira bala)"
+    },
+    {
+      "titulo": "Regras locais",
+      "ancora": "AGENTS.md#L125",
+      "motivo": "sem localizador declarado (no titulo, numa linha 'Localizador:' ou sozinho na primeira bala)"
     },
     {
       "titulo": "Organizacao De Artefatos E Scripts",
-      "ancora": "AGENTS.md#L318"
+      "ancora": "AGENTS.md#L318",
+      "motivo": "sem localizador declarado (no titulo, numa linha 'Localizador:' ou sozinho na primeira bala)"
+    },
+    {
+      "titulo": "Validacao minima",
+      "ancora": "AGENTS.md#L367",
+      "motivo": "sem localizador declarado (no titulo, numa linha 'Localizador:' ou sozinho na primeira bala)"
+    },
+    {
+      "titulo": "Ordens diretas do Comandante Owner o $chato 🗣️",
+      "ancora": "AGENTS.md#L390",
+      "motivo": "sem localizador declarado (no titulo, numa linha 'Localizador:' ou sozinho na primeira bala)"
+    },
+    {
+      "titulo": "Dex Agent Local",
+      "ancora": "AGENTS.md#L453",
+      "motivo": "sem localizador declarado (no titulo, numa linha 'Localizador:' ou sozinho na primeira bala)"
     },
     {
       "titulo": "Graphify local",
-      "ancora": "AGENTS.md#L498"
+      "ancora": "AGENTS.md#L498",
+      "motivo": "sem localizador declarado (no titulo, numa linha 'Localizador:' ou sozinho na primeira bala)"
+    },
+    {
+      "titulo": "Bootstrap (toda janela nova, nesta ordem)",
+      "ancora": "AGENTS.md#L531",
+      "motivo": "sem localizador declarado (no titulo, numa linha 'Localizador:' ou sozinho na primeira bala)"
     },
     {
       "titulo": "Indexação (doutrina da casa)",
-      "ancora": "AGENTS.md#L553"
+      "ancora": "AGENTS.md#L553",
+      "motivo": "sem localizador declarado (no titulo, numa linha 'Localizador:' ou sozinho na primeira bala)"
     },
     {
       "titulo": "Envio a terceiros",
-      "ancora": "AGENTS.md#L560"
+      "ancora": "AGENTS.md#L560",
+      "motivo": "sem localizador declarado (no titulo, numa linha 'Localizador:' ou sozinho na primeira bala)"
+    },
+    {
+      "titulo": "Leitura obrigatoria (bootstrap)",
+      "ancora": "AGENTS.md#L580",
+      "motivo": "sem localizador declarado (no titulo, numa linha 'Localizador:' ou sozinho na primeira bala)"
     }
   ],
   "fontes": [
+    {
+      "caminho": "docs/PLAYBOOK-RULES.md",
+      "sha256": "0230fe2800fb45c04483fc36a3eb8c081fba33d05e0d788a3bdb5bb308feb7ad",
+      "enviado": true
+    },
     {
       "caminho": "AGENTS.md",
       "sha256": "1a3a87a5d355e958011d2dc7d6d5f67cd25ac09b12c463c05d07fd79d7c61b86",

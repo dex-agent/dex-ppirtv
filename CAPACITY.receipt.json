@@ -1,4 +1,24 @@
 {
+ "reavaliacao_recall_nivel_0061_20261209": {
+  "date": "2026-12-09",
+  "scope": [
+   "src/domain.ts",
+   "src/spt-contract.ts",
+   "spt-kit/preflight.mjs",
+   "spt-kit/porteira-repertorio.mjs",
+   "spt-kit/MOLDE.md",
+   "spt-kit/GUIA.md",
+   "spt-kit/fixtures/trilho-valido-v3.md",
+   "spt-kit/RULES.md",
+   "SCHEMA/dex.spt.v3.schm.md",
+   "tests/spt-contract-recall-nivel.test.ts",
+   "tests/spt-kit-porteira-repertorio.test.ts",
+   "tests/spt-kit-porteira-paridade-off-by-one.test.ts",
+   "CHANGELOG.md"
+  ],
+  "delta": "Sobre 192ce8c (corte ISSUE-LOCAL-0061, executado na thread principal): recall_nivel tipado no Trilho SPT (enum N1..N5, default N1 no motor, codigo RECALL_NIVEL_INVALIDO, N0 proibido); porteira cobra a declaracao fora de RASCUNHO com rejects tipados; preflight S10 trata recall_nivel como chave conhecida NAO obrigatoria (transicao compativel D1) e checa o enum; SCHEMA rev 7 supersede rev 6; 6 casos de teste novo (motor/porteira/preflight) + 2 suites existentes curadas (fixtures ganham recall_nivel N1 — regressao provada pelo revisor independente com baseline e curada sem enfraquecer a porteira); rota S13 repassa a rota especifica do recall_nivel e rota de motor anterior ao campo. Nenhuma capability entra ou sai da matriz: spt-preflight ganha detalhe no S10/S13 (ficha no TOOLSBOOK re-ancorada). Suite: teste novo 6/6; porteira 10/10; paridade 2/2; npm run check re-executado com exit REAL apos cura do pipe mascarado.",
+  "head": "192ce8cc3f1beefbecb2b27930010f5b7f1c1cbc"
+ },
  "reavaliacao_toolsbook_pos_compactacao_20261209": {
   "date": "2026-12-09",
   "scope": [
@@ -1077,10 +1097,10 @@
   ]
  },
  "objeto": "dex-PPIRTV - servidor MCP executor PPIRTV + launcher + dex-agent local",
- "fotografia_id": "2026-12-09-toolsbook-pos-compactacao",
- "head": "39699f99c0744eac7b75b396ccae5703904aae50",
+ "fotografia_id": "2026-12-09-playbook-consumidor-0030",
+ "head": "192ce8cc3f1beefbecb2b27930010f5b7f1c1cbc",
  "tree_hash": "17aa6026b226fd0b50adcd4fe67e30cfb7533b48",
- "generated_at": "2026-12-09T13:16:12Z",
+ "generated_at": "2026-12-09T14:08:20Z",
  "ambiente": "Windows Server; Node 24.16; workspace C:/CodexProjetos/dex-PPIRTV; MCP stdio local; reavaliacao viva 2026-12-04 (suite 283.84s)",
  "escopo": [
   "Capacidades acionaveis por consumidores: agente MCP, dono, casa"
@@ -2641,5 +2661,15 @@
   "delta": "ISSUE-LOCAL-0060: linhaDesafio() filtra linhas < 20 caracteres aparados (piso do verificador dex-testemunha); sem elegivel devolve desafio null com NAO MEDIDO honesto. Caso real: trilho CRG 71dfe17f derivava ## uv (reviewed) (16 chars) e agora deriva linha 45/78 (99 chars). RED->GREEN por spt-kit/tests/porteira-desafio.test.mjs (400 variantes + degenerado). Replicas dos testes vitest (linhaDesafioFixture/desafioContador) atualizadas ao contador elegivel (12/12 GREEN); wording da recusa -nao-vazia -> -elegivel. Nenhuma capability entra ou sai; 37 ids e estados iguais. Suite viva: 1161 passed | 15 failed | 4 skipped (1180), 109 arquivos; as 15 sao playbook em voo de outra janela.",
   "head": "39699f99c0744eac7b75b396ccae5703904aae50",
   "tree_hash": "e5824575a9c62d3e1d57b14c9ba030fb50f3cd73"
+ },
+ "reavaliacao_playbook_consumidor_0030_20261209": {
+  "date": "2026-12-09",
+  "scope": [
+   "tools/playbook/generate-playbook.py",
+   "tools/playbook/playbook-sources.txt",
+   "PLAYBOOK.md",
+   "PLAYBOOK.index.json"
+  ],
+  "delta": "Sobre 192ce8c: o gerador novo da dex-playbook-entrada perdeu o MODO CONSUMIDOR do TRACKER 0030 (exit 3 SEM FONTES no clone antes do modo; enviado=False nas 3 fontes nao versionadas, sent_revision=sha vazio). Transplante: fontes_declaradas_ausentes + check_sent_sources com digest_of normalizado (cura 0051 preservada) e manifesto volta a declarar docs/PLAYBOOK-RULES.md (fonte que viaja — decisoes 0030/0050). Testes 0030 (8 its) e 0042-0043 (4 its) verdes. Nenhuma capability muda."
  }
 }

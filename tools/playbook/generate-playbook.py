@@ -53,6 +53,14 @@ GENERATED_MARKERS = ("graphify-local", "registry-catalog-shadow", "playbook-poin
 
 MARK_RE = re.compile(r"<!--\s*([A-Za-z][A-Za-z0-9-]*)\s*:\s*(start|end)\s*-->", re.IGNORECASE)
 TOKEN_RE = re.compile(r"`([A-Z][A-Z0-9]+(?:-[A-Z0-9]+)+)`")
+# ISSUE-LOCAL-0031 (transplantado do gerador da rev 0030, restaurado em
+# 2026-12-09): parser por DECLARACAO — citacao interna nunca nomeia a regra.
+LOCALIZADOR_RE = re.compile(r"^\s*(?:[-*]\s*)?Localizador:\s*(.+)$", re.IGNORECASE)
+GATILHO_RE = re.compile(r"^\s*(?:[-*]\s*)?Gatilho:\s*(.+)$", re.IGNORECASE)
+SO_TOKEN_RE = re.compile(r"^[-*]\s*`([A-Z][A-Z0-9]+(?:-[A-Z0-9]+)+)`\s*$")
+FENCE_RE = re.compile(r"^\s*(```|~~~)")
+BULLET_RE = re.compile(r"^[-*]\s+")
+NAO_DECLARADO = "não declarado"
 NAPKIN_RE = re.compile(
     r"^(\d+)\.\s*\*\*\[(\d{4}-\d{2}-\d{2})(?:,\s*[^\]]+)?\]\s*"
     r"(?:\[([A-Z][A-Z0-9_-]{5,})\]\s*)?(.+?)\*\*"
@@ -141,32 +149,88 @@ def split_sections(lines, mask):
     return sections
 
 
+def tokens_of(text):
+    return [t for t in TOKEN_RE.findall(text) if len(t) >= 12]
+
+
+def locator_of(title, body):
+    """ISSUE-LOCAL-0031: token que DECLARA o nome da regra — no titulo, numa
+    linha 'Localizador:' ou sozinho na primeira bala do corpo. Citacao interna
+    nunca nomeia a regra; sem declaracao devolve ''."""
+    no_titulo = tokens_of(title)
+    if no_titulo:
+        return no_titulo[0]
+    for ln in body[1:]:
+        m = LOCALIZADOR_RE.match(ln)
+        if m:
+            declarado = tokens_of(m.group(1))
+            if declarado:
+                return declarado[0]
+    primeira = next((ln for ln in body[1:] if ln.strip()), "")
+    m = SO_TOKEN_RE.match(primeira.strip())
+    return m.group(1) if m else ""
+
+
+def gatilho_of(body):
+    """Valor da linha que declara 'Gatilho:'; '' quando a fonte nao declara."""
+    for ln in body[1:]:
+        m = GATILHO_RE.match(ln)
+        if m and m.group(1).strip():
+            return clip(m.group(1).strip(), 140)
+    return ""
+
+
+def extrato_of(body):
+    """Primeira linha de prosa do corpo: pula titulo, localizador, gatilho,
+    rota numerada e cerca de codigo. '' quando a fonte nao tem prosa."""
+    em_cerca = False
+    for ln in body[1:]:
+        if FENCE_RE.match(ln):
+            em_cerca = not em_cerca
+            continue
+        alvo = ln.strip()
+        if (em_cerca or not alvo or alvo.startswith("#")
+                or LOCALIZADOR_RE.match(ln) or GATILHO_RE.match(ln)
+                or ROUTE_RE.match(ln) or SO_TOKEN_RE.match(alvo)):
+            continue
+        return clip(BULLET_RE.sub("", alvo), 140)
+    return ""
+
+
+def dedupe_rules(rules):
+    """ISSUE-LOCAL-0031: primeira ocorrencia de cada localizador ganha; a
+    repetida vira nao decodificada apontando a fonte que ganhou."""
+    vencedora, unicas, repetidas = {}, [], []
+    for rule in rules:
+        if rule["locator"] in vencedora:
+            repetidas.append({
+                "titulo": rule["title"],
+                "ancora": rule["fonte"],
+                "motivo": "localizador `%s` ja projetado por `%s`" % (rule["locator"], vencedora[rule["locator"]]),
+            })
+            continue
+        vencedora[rule["locator"]] = rule["fonte"]
+        unicas.append(rule)
+    return unicas, repetidas
+
+
 def parse_rules_file(repo, rel):
     path = repo / Path(rel)
     if not path.exists():
         return [], []
     lines = read_lines(path)
-    mask = generated_mask(lines)
-    sections = split_sections(lines, mask)
+    sections = split_sections(lines, generated_mask(lines))
     rules, undecoded = [], []
     for title, start, body in sections:
-        text = "\n".join(body)
-        tokens = [t for t in TOKEN_RE.findall(text) if len(t) >= 12]
-        anchor = "%s#L%d-L%d" % (rel, start + 1, start + len(body))
-        if not tokens:
-            undecoded.append({"titulo": title, "ancora": "%s#L%d" % (rel, start + 1)})
+        locator = locator_of(title, body)
+        if not locator:
+            undecoded.append({
+                "titulo": title,
+                "ancora": "%s#L%d" % (rel, start + 1),
+                "motivo": "sem localizador declarado (no titulo, numa linha 'Localizador:' ou sozinho na primeira bala)",
+            })
             continue
-        locator = tokens[0]
-        gatilho = "ndeclarado"
-        for ln in body:
-            if "gatilho" in ln.lower():
-                gatilho = rebase_links(clip(ln, 140), rel)
-                break
-        extrato = ""
-        for ln in body[1:]:
-            if ln.strip():
-                extrato = rebase_links(clip(ln, 140), rel)
-                break
+        anchor = "%s#L%d-L%d" % (rel, start + 1, start + len(body))
         rotas = []
         for ln in body[1:]:
             r = ROUTE_RE.match(ln)
@@ -178,8 +242,8 @@ def parse_rules_file(repo, rel):
             "seal": seal_of(locator, anchor),
             "locator": locator,
             "title": title,
-            "gatilho": gatilho,
-            "extrato": extrato,
+            "gatilho": rebase_links(clip(gatilho_of(body) or NAO_DECLARADO, 140), rel),
+            "extrato": rebase_links(clip(extrato_of(body), 140), rel),
             "rotas": rotas,
             "fonte": anchor,
         })
@@ -344,6 +408,20 @@ def resolve_sources(repo, override):
     return solved
 
 
+def fontes_declaradas_ausentes(repo, override):
+    """Fontes DECLARADAS (override ou manifesto) ausentes no disco — TRACKER
+    0030: so fonte declarada ausente sinaliza clone consumidor; candidato da
+    autodeteccao e opcional e nao declara nada (GitHub #43)."""
+    if override:
+        rels = [s.strip().replace("\\", "/") for s in override.split(",") if s.strip()]
+    else:
+        cfg = repo / CONFIG_NAME
+        if not cfg.exists():
+            return []
+        rels = [ln.strip().replace("\\", "/") for ln in read_lines(cfg) if ln.strip() and not ln.startswith("#")]
+    return [rel for rel in rels if not (repo / Path(rel)).exists()]
+
+
 def git_ls_files(repo):
     try:
         out = subprocess.run(
@@ -389,6 +467,10 @@ def collect(repo, override):
         r, u = parse_rules_file(repo, rel)
         rules.extend(r)
         undecoded.extend(u)
+    # ISSUE-LOCAL-0031: dedupe por localizador entre fontes — a repetida vira
+    # nao decodificada apontando a fonte que ganhou.
+    rules, repetidas = dedupe_rules(rules)
+    undecoded.extend(repetidas)
     return {
         "repo_name": repo.resolve().name,
         "rules": rules,
@@ -441,7 +523,8 @@ def render(repo, data):
         out.append("")
         out.append("- Localizador: `%s`" % rule["locator"])
         out.append("- Gatilho: %s" % rule["gatilho"])
-        out.append("- Extrato: %s" % rule["extrato"])
+        if rule["extrato"]:
+            out.append("- Extrato: %s" % rule["extrato"])
         if rule["rotas"]:
             out.append("- Rotas (nomes, na ordem):")
             for r in rule["rotas"]:
@@ -542,6 +625,70 @@ def write_bytes(path, text):
         fh.write(text)
 
 
+def check_sent(repo, idx_path):
+    """Confere as fontes ENVIADAS citadas no PLAYBOOK.index.json recebido."""
+    if not idx_path.exists():
+        print("PLAYBOOK.index.json ausente neste clone (exit 2)")
+        return 2
+    idx = json.loads(idx_path.read_text(encoding="utf-8-sig"))
+    problems = []
+    for row in idx.get("fontes", []):
+        if not row.get("enviado"):
+            continue
+        path = repo / Path(row["caminho"])
+        if not path.exists():
+            problems.append("fonte enviada ausente: %s" % row["caminho"])
+            continue
+        if digest_of(path) != row["sha256"]:
+            problems.append("sha256 divergente: %s" % row["caminho"])
+    if revision_of(idx.get("fontes", []), only_sent=True) != idx.get("sent_revision"):
+        problems.append("sent_revision divergente")
+    if problems:
+        print("CHECK-SENT FALHOU (exit 2):")
+        for p in problems:
+            print("  - " + p)
+        return 2
+    print("CHECK-SENT OK: %d fontes enviadas conferem" % sum(1 for r in idx.get("fontes", []) if r.get("enviado")))
+    return 0
+
+
+def check_sent_sources(repo, md_path, idx_path):
+    """TRACKER 0030 (transplantado do gerador da rev 0030): o clone consumidor
+    confere o PAR RECEBIDO (PLAYBOOK.md + PLAYBOOK.index.json) + as fontes
+    ENVIADAS citadas no indice. Rota do MODO CONSUMIDOR para --check e
+    --check-sent; --write e recusado antes (exit 2)."""
+    faltando = [rotulo for caminho, rotulo in ((md_path, "PLAYBOOK.md"), (idx_path, "PLAYBOOK.index.json")) if not caminho.exists()]
+    if faltando:
+        print("CHECK-SENT FALHOU (exit 2):")
+        for rotulo in faltando:
+            print("  - arquivo recebido ausente: %s" % rotulo)
+        return 2
+    try:
+        idx = json.loads(idx_path.read_text(encoding="utf-8-sig"))
+    except (ValueError, OSError) as error:
+        print("CHECK-SENT FALHOU (exit 2): PLAYBOOK.index.json ilegivel: %s" % error)
+        return 2
+
+    problems = []
+    sent = [row for row in idx.get("fontes", []) if row.get("enviado")]
+    for row in sent:
+        path = repo / Path(row["caminho"])
+        if not path.is_file():
+            problems.append("fonte enviada ausente: %s" % row["caminho"])
+            continue
+        if digest_of(path) != row["sha256"]:
+            problems.append("sha256 divergente: %s" % row["caminho"])
+    if revision_of(sent, only_sent=True) != idx.get("sent_revision"):
+        problems.append("sent_revision divergente")
+    if problems:
+        print("CHECK-SENT FALHOU (exit 2):")
+        for problem in problems:
+            print("  - " + problem)
+        return 2
+    print("CHECK-SENT OK: %d fontes enviadas conferem" % len(sent))
+    return 0
+
+
 def main():
     ap = argparse.ArgumentParser(description="Projecao PLAYBOOK (generico, dex-playbook-entrada)")
     ap.add_argument("--repo", default=".")
@@ -574,6 +721,21 @@ def main():
         print("FONTE EDITADA -> regenere NA MESMA SESSAO (hook pre-commit cobra FRESCO).")
         return 0
     repo = Path(args.repo).resolve()
+
+    # MODO CONSUMIDOR (TRACKER 0030, GitHub #42/#43/#57): fonte DECLARADA
+    # (manifesto/override) ausente sinaliza clone do destinatario — o clone
+    # confere o par recebido pelas fontes enviadas, nunca regenera.
+    ausentes = fontes_declaradas_ausentes(repo, args.sources)
+    if ausentes:
+        md_path, idx_path = repo / "PLAYBOOK.md", repo / "PLAYBOOK.index.json"
+        print("MODO CONSUMIDOR: %d fonte(s) declarada(s) ausente(s) neste clone: %s"
+              % (len(ausentes), ", ".join(ausentes)))
+        print("  o projeto fonte confere a projecao completa; este clone confere as fontes enviadas.")
+        if args.write:
+            print("RECUSA: --write degradaria a projecao recebida (fontes ausentes) — clone consumidor nao regenera (exit 2).")
+            print("  Para conferir as fontes ENVIADAS neste clone: --check-sent")
+            return 2
+        return check_sent_sources(repo, md_path, idx_path)
 
     try:
         data = collect(repo, args.sources)
@@ -619,29 +781,7 @@ def main():
         return 0
 
     if args.check_sent:
-        if not idx_path.exists():
-            print("PLAYBOOK.index.json ausente neste clone (exit 2)")
-            return 2
-        idx = json.loads(idx_path.read_text(encoding="utf-8-sig"))
-        problems = []
-        for row in idx.get("fontes", []):
-            if not row.get("enviado"):
-                continue
-            path = repo / Path(row["caminho"])
-            if not path.exists():
-                problems.append("fonte enviada ausente: %s" % row["caminho"])
-                continue
-            if digest_of(path) != row["sha256"]:
-                problems.append("sha256 divergente: %s" % row["caminho"])
-        if revision_of(idx.get("fontes", []), only_sent=True) != idx.get("sent_revision"):
-            problems.append("sent_revision divergente")
-        if problems:
-            print("CHECK-SENT FALHOU (exit 2):")
-            for p in problems:
-                print("  - " + p)
-            return 2
-        print("CHECK-SENT OK: %d fontes enviadas conferem" % sum(1 for r in idx.get("fontes", []) if r.get("enviado")))
-        return 0
+        return check_sent(repo, idx_path)
 
 
 if __name__ == "__main__":

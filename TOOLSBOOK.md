@@ -265,9 +265,10 @@ ao adicionar/remover fonte de decisao
 - tests/issue-0042-0043-playbook-consumidor.test.ts (4 its: produtor minimo exit 0; clone sem md / sem index / check-sent exit 2)
 - tests/issue-local-0031-playbook-parser.test.ts (10 its: localizador por declaracao x citacao interna; gatilho; extrato; linha omitida; dedupe; grafia)
 - mutacao de sessao 2026-11-23: 7 mutacoes (M1 autodeteccao, M2 par recebido, M3 localizador, M4 gatilho, M5 dedupe, M6 extrato, M7 render) -> 7 PEGA, 0 sobrevivente
+- ISSUE-LOCAL-0062/faxina (2026-12-09): modo consumidor do TRACKER 0030 re-transplantado no gerador novo (fontes_declaradas_ausentes + check_sent_sources com digest_of normalizado) — o gerador novo dava exit 3 SEM FONTES no clone consumidor antes do modo; manifesto voltou a declarar docs/PLAYBOOK-RULES.md (fonte que viaja, decisões 0030/0050)
 
 **Fontes examinadas:**
-- `tools/playbook/generate-playbook.py` — SHA256 `cf3d1cea384f5eb78b3f28331bcab6a5306cc4e4ca21d450c38104d8f7b32ee2`
+- `tools/playbook/generate-playbook.py` — SHA256 `40212edcb92bff719417cb5d02809025202b59f5df7cb6f98684fddc34cfa8b3`
 
 ## judge-playbook
 
@@ -1083,10 +1084,11 @@ bump do schema dex.spt.v3 ou novo check Snn
 - tests/issue-r19-abertura.test.ts (3 its S12; fixtures legiveis pelo motor — GitHub #52)
 - tests/issue-0039-prefixo-capacity.test.ts (5 casos S11 boundary)
 - mutacao de sessao 2026-11-23: M1 conferencia desligada, M2 rota larga, M3 S11, M8 nota, M4 template, M5 QUICKSTART, M6 guia, M7a/M7b fixtures R19 -> 9 PEGA, 0 sobrevivente
+- ISSUE-LOCAL-0061 (2026-12-09): recall_nivel vira chave CONHECIDA do S10 (nao obrigatoria — presenca cobrada pela porteira fora de RASCUNHO, D1) + checagem de enum no S10 com RECALL_NIVEL_INVALIDO; testes tests/spt-contract-recall-nivel.test.ts (6 its)
 - spt-kit/fixtures/trilho-valido-v3.md (Trilho valido versionado usado como base das mutacoes)
 
 **Fontes examinadas:**
-- `spt-kit/preflight.mjs` — SHA256 `109f4777a2e1b9e674d6838bd087291c364796dc044617804372401a377c8f51`
+- `spt-kit/preflight.mjs` — SHA256 `201a5b1603d1a29bf247457a37f1f40c71da90809d1a4b76a09a2a125ab06f19`
 
 ## pos-compactacao
 

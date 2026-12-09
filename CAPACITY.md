@@ -1,3 +1,18 @@
+## Reavaliação — corte ISSUE-LOCAL-0061: recall_nivel no Trilho SPT (2026-12-09)
+
+Delta sobre `192ce8c`: `recall_nivel` tipado no Trilho SPT — enum
+`N1|N2|N3|N4|N5`, default `N1` aplicado no motor
+(`src/spt-contract.ts` + `src/domain.ts`), código próprio
+`RECALL_NIVEL_INVALIDO` (N0 proibido); porteira de repertório cobra a
+DECLARAÇÃO fora de RASCUNHO com rejects tipados; preflight S10 trata a chave
+como CONHECIDA sem torná-la obrigatória (transição compatível D1) e checa o
+enum; SCHEMA rev 7 supersede rev 6; MOLDE/GUIA/fixtures/RULES alinhados. Teste
+novo com 6 casos (motor, porteira, preflight) pago RED→GREEN; regressão da
+porteira nos testes existentes PROVADA pelo revisor independente (baseline
+HEAD 10/10+2/2) e curada com `recall_nivel: 'N1'` nas fixtures, sem enfraquecer
+a porteira. Nenhuma capability entra ou sai da matriz (37 ids); `spt-preflight`
+(S10/S13) e `spt-kit` ganham detalhe. Recibo `reavaliacao_recall_nivel_0061_20261209`.
+
 ## Reavaliação — ficha do motor da retomada no TOOLSBOOK (2026-12-09)
 
 Delta sobre `39699f9`: `inspected` ganha `tools/pos-compactacao.py`; as
