@@ -3,7 +3,7 @@
   "generated_by": "tools/playbook/generate-playbook.py",
   "authority": "derived_projection",
   "repo_name": "dex-PPIRTV",
-  "sources_revision": "sha256:092d64fe66d70be3cecd29e7d2369626ba15b0c94bfa802729c8119bcdde9a13",
+  "sources_revision": "sha256:fd22f87c4219b8599158d55d2133182279580e24a9d3d7fcae2dc855249ce33a",
   "sent_revision": "sha256:4168c941ed6490071348f65b62ea8abab2c9d42238f2726d6e3042c5986d82e0",
   "rules": [
     {
@@ -105,6 +105,11 @@
       "titulo": "Leitura obrigatoria (bootstrap)",
       "ancora": "AGENTS.md#L580",
       "motivo": "sem localizador declarado (no titulo, numa linha 'Localizador:' ou sozinho na primeira bala)"
+    },
+    {
+      "titulo": "LEIS-JANELA-FRIA-261210 (espelhadas do AGENTS global — valem nesta bancada)",
+      "ancora": "AGENTS.md#L590",
+      "motivo": "sem localizador declarado (no titulo, numa linha 'Localizador:' ou sozinho na primeira bala)"
     }
   ],
   "fontes": [
@@ -115,7 +120,7 @@
     },
     {
       "caminho": "AGENTS.md",
-      "sha256": "1a3a87a5d355e958011d2dc7d6d5f67cd25ac09b12c463c05d07fd79d7c61b86",
+      "sha256": "8a067540851265bac59178dfb0480be17abbb0811088ce1b507a3e4296ad6ead",
       "enviado": false
     },
     {

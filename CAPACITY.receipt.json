@@ -1,4 +1,16 @@
 {
+ "reavaliacao_onda3_261210": {
+  "date": "2026-12-10",
+  "scope": [
+   "workflow/manutencao-iterativa-com-evidencia/WORKFLOW.md",
+   "PLAYBOOK.md",
+   "PLAYBOOK.index.json",
+   "evidencias/pos-compactacao/recibo-733425e9-2c-1796836647554.md",
+   "CAPACITY.md",
+   "CAPACITY.receipt.json"
+  ],
+  "delta": "ONDA 3 do registry (lote da frota, dono autorizou AGORA): (1) AGENTS.md da raiz recebeu a plaquinha LEIS-JANELA-FRIA-261210 (espelhada do global) — AGENTS.md e o PROMPT-ABERTURA-JANELA em .agents/ sao GITIGNORED neste repo por desenho (provado: git show HEAD:AGENTS.md fatal + check-ignore) — a emenda deles viaja pela projecao PLAYBOOK; (2) receita manutencao-iterativa-com-evidencia emendada v1.0.4 (diretriz do dono: receita auto-evolui a cada uso, auditoria quente x frio) com 5 licoes do corte 0065; check-workflow OK + check-schemas findings 0 (2 .schm.md); (3) PLAYBOOK regenerado (fonte AGENTS mudou); (4) recibo de retomada 2C da janela versionado em evidencias/. Sem capability nova na matriz: 37 ids."
+ },
  "reavaliacao_issue0065_gate_evidence_formato_261209": {
   "date": "2026-12-09",
   "scope": [

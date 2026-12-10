@@ -46,6 +46,19 @@ intactos (majors-iguais OK). Trilho `2026-12-09-dependencias-npm-0059`
 | Suíte | 1197\|0\|4 → 1201\|0\|4 in-place; árvore limpa 1197\|0\|4 | suite-diff exit 0; worktree lane1 |
 | Matriz CAPACITY | 37 capabilities, mesmos ids e estados | `tests/capacity-receipt.test.ts` |
 
+## Reavaliação — ONDA 3: LEIS-JANELA-FRIA no AGENTS + receita v1.0.4 (2026-12-10)
+
+Delta sobre `9f0e371` (lote do registry; dono autorizou AGORA): AGENTS.md da
+raiz ganhou a plaquinha **LEIS-JANELA-FRIA-261210** (espelhada do global) —
+**AGENTS.md e o PROMPT-ABERTURA-JANELA em `.agents/` são GITIGNORED aqui por
+desenho** (provado: `git show HEAD:AGENTS.md` fatal + `check-ignore`), então a
+emenda deles viaja pela projeção PLAYBOOK; receita
+`manutencao-iterativa-com-evidencia` emendada **v1.0.4** (diretriz do dono:
+receita auto-evolui a cada uso — auditoria quente × frio) com 5 lições do
+corte 0065 (`check-workflow` OK; `check-schemas` findings 0 em 2 `.schm.md`);
+recibo de retomada 2C versionado. Sem capability nova na matriz (37 ids).
+Recibo `reavaliacao_onda3_261210`.
+
 ## Reavaliação — ISSUE-LOCAL-0065: blocker do requisito evidence ensina o mecanismo (2026-12-09)
 
 Delta sobre `c73d030` (GO-PADRAO do dono; método INICIAR-ESPECIFICAR +

@@ -4,7 +4,7 @@ description: "Regras de decisao e procedimentos deste projeto - projecao gerada 
 type: playbook
 generated_by: "tools/playbook/generate-playbook.py"
 authority: derived_projection
-sources_revision: "sha256:092d64fe66d70be3cecd29e7d2369626ba15b0c94bfa802729c8119bcdde9a13"
+sources_revision: "sha256:fd22f87c4219b8599158d55d2133182279580e24a9d3d7fcae2dc855249ce33a"
 sent_revision: "sha256:4168c941ed6490071348f65b62ea8abab2c9d42238f2726d6e3042c5986d82e0"
 do_not_edit: true
 ---
@@ -55,7 +55,7 @@ Destinatario do projeto: `--check-sent` valida as fontes enviadas neste clone.
 | caminho | sha256 | Enviado? |
 | --- | --- | --- |
 | `docs/PLAYBOOK-RULES.md` | `0230fe2800fb45c04483fc36a3eb8c081fba33d05e0d788a3bdb5bb308feb7ad` | sim |
-| `AGENTS.md` | `1a3a87a5d355e958011d2dc7d6d5f67cd25ac09b12c463c05d07fd79d7c61b86` | nao |
+| `AGENTS.md` | `8a067540851265bac59178dfb0480be17abbb0811088ce1b507a3e4296ad6ead` | nao |
 | `.agents/napkin.md` | `c1eecc30f5b34e4890a3c329ce12e0386bb6ffe414f6410919213afdc50a82ec` | nao |
 | `.agents/PLAN-TASKS/ACTIVE.md` | `ff281e353d5968027fdeedfc602c52b3939687cbc8b0e4684dbfe13b298d40ab` | nao |
 
@@ -82,3 +82,4 @@ sha256 = conteudo com fim de linha normalizado (CRLF -> LF); so bate com `sha256
 - Indexação (doutrina da casa) -> `AGENTS.md#L553` (sem token de localizador)
 - Envio a terceiros -> `AGENTS.md#L560` (sem token de localizador)
 - Leitura obrigatoria (bootstrap) -> `AGENTS.md#L580` (sem token de localizador)
+- LEIS-JANELA-FRIA-261210 (espelhadas do AGENTS global — valem nesta bancada) -> `AGENTS.md#L590` (sem token de localizador)

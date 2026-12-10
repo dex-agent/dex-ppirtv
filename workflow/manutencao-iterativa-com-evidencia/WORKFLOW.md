@@ -1,11 +1,11 @@
 ---
 schema: dex.workflow.v1
 slug: manutencao-iterativa-com-evidencia
-version: 1.0.3
+version: 1.0.4
 status: ativo
 owner: executor PPIRTV; owner do comportamento; reviewer
 created: 2026-11-02
-updated: 2026-11-07
+updated: 2026-12-09
 origem: template global manutencao-iterativa-com-evidencia@1.1.0
 ---
 
@@ -93,6 +93,34 @@ python -B -m unittest discover -s workflow/manutencao-iterativa-com-evidencia/te
 
 11. Se o trabalho nasceu de instância local de workflow, registre linhagem do template e versão, adaptações locais e evidência do que funcionou. A instância é editável: ajuste local não é drift inválido por si só. Proponha melhoria local ao template somente quando houver ganho real evidenciado, generalização cross-repo, remoção de dados específicos, compatibilidade com schema, revisão e validação. Atualização do template pede merge/migração consciente na instância, mantendo histórico e rollback; nunca sobrescreva customizações automaticamente.
     Verificação: cada mudança está classificada como particularidade local ou melhoria promovível; qualquer promoção tem diff, justificativa, validação e versão/changelog global; o template atualizado não apagou alterações locais.
+
+## Emenda 2026-12-09 — lições do corte 0065 (uso real; GO do dono: receita auto-evolui a cada uso)
+
+Uso real medido: corte ISSUE-LOCAL-0065 (commit `7119507`; GO-PADRAO do dono com metodo
+INICIAR-ESPECIFICAR + desenhista + revisor-5). O que o uso revelou que esta receita nao registrava:
+
+1. **Mensagem para o consumidor E comportamento** (passo 4): evoluir o texto de um
+   blocker/expected que ensina o destravamento (`error-que-ensina`) segue o mesmo ciclo
+   RED→GREEN de codigo — o corte 0065 mudou SO texto (`error-envelope.ts` +
+   `gate-resolution.ts`) com teste de contrato RED (3 falhas reais) → GREEN e `audit-error-envelope
+   --strict` como evidencia pontual. Ferramenta da casa citada na ficha `audit-error-envelope` do TOOLSBOOK.
+2. **Fechamento pela porta com CAPACITY par** (passo 10): o commit sai pelo executor canonico
+   `dex-git-fechamento` (ReciboFiscal do scan das superficies) e exige o par `CAPACITY.md` +
+   `CAPACITY.receipt.json` STAGED no mesmo commit quando toca `src/`/`tests/` — gate do pre-commit.
+3. **Commit que toca o motor exige rebuild do dist + aviso a consumidores MCP** (passo 10): o
+   `dist/` nao viaja no git e nao regenera sozinho — consumidores do MCP (bancadas) leem dist velho e
+   viram "verdade secundaria" (2 ocorrencias medidas em 2026-12-09: instalacao do registry desatualizada
+   2x). Apos commit de motor: `npm run build` + confirmar marcador no dist + avisar consumidores.
+4. **Worktree compartilhado entre missoes exige coordenacao** (passo 3): missao B commitou no worktree
+   da missao A e levou par CAPACITY de A sem o codigo de A (audit trail afirmava cura sem historico —
+   medido: `bf812b8` lane 0059 x corte 0065). Cura: commit SELETIVO por caminhos explicitos + declarar a
+   contaminacao na ficha; licao pro owner: duas missoes nao compartilham worktree sem combine.
+5. **INICIAR-ESPECIFICAR antes do passo 2** (metodo do dono 2026-12-09): antes de pesquisar reuso,
+   pagar as ferramentas de localizacao/recall (`$dex-localizador`, `$dex-find-tools`,
+   `$dex-locate-memories`, `$dex-find-contexto-integrado`, `$projeto-descrever-bug`) — no corte 0065 o
+   recall ANTES do desenho mudou a especificacao (o requisito morava no gate da fase `teste`, nao na
+   fase reclamada; o mecanismo real era `genericEvidenceSatisfied`). Desenho com planta errada custa o
+   corte inteiro.
 
 ## Meta-analise questionadora
 
