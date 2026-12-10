@@ -46,6 +46,20 @@ intactos (majors-iguais OK). Trilho `2026-12-09-dependencias-npm-0059`
 | Suíte | 1197\|0\|4 → 1201\|0\|4 in-place; árvore limpa 1197\|0\|4 | suite-diff exit 0; worktree lane1 |
 | Matriz CAPACITY | 37 capabilities, mesmos ids e estados | `tests/capacity-receipt.test.ts` |
 
+## Reavaliação — ONDA 3 auditoria: testezinho frio aprovado e superfícies stale curadas (2026-12-10)
+
+Delta sobre `a46ffb0` (registry `onda3-auditoria-ppirtv-261210`, 4 passos):
+COMBINADOS 0 fichas; DEMANDAS 1 ficha (ENGENHARIA-DENSA) **VIVA** sem emenda;
+PROMPT sha `616f725c` CONFIRMADO; **testezinho frio** (`glm53-flash-leve`,
+`injectAgentsMd false`) **APROVADO 3/3** — TERMO-SET declarado, fonte
+`arquivo:linha` por afirmação, 3 lacunas explícitas — e **exposição real**: o
+disco dizia "0065 EXECUTANDO" quando `7119507` já tinha pousado (ACTIVE/HANDOFF
+stale, curados na hora). Protocolo+prova versionados em
+`evidencias/onda3-auditoria-261210/testezinho-frio.md`. Closeout
+`chato-261210-auditoria.json` valid:true; `aprendizado_fresco: ok`. Sem
+capability nova na matriz (37 ids). Recibo
+`reavaliacao_onda3_auditoria_261210`.
+
 ## Reavaliação — decisão entre bancadas: AGENTS gitignored é o desenho (2026-12-10)
 
 Registro da decisão do dono (registry `onda3-decisao-desenho-agents-261210`):

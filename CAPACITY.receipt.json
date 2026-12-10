@@ -1,4 +1,15 @@
 {
+ "reavaliacao_onda3_auditoria_261210": {
+  "date": "2026-12-10",
+  "scope": [
+   "evidencias/onda3-auditoria-261210/testezinho-frio.md",
+   "PLAYBOOK.md",
+   "PLAYBOOK.index.json",
+   "CAPACITY.md",
+   "CAPACITY.receipt.json"
+  ],
+  "delta": "Auditoria ONDA 3 da lane (registry onda3-auditoria-ppirtv-261210; 4 passos): (1) COMBINADOS 0 fichas; DEMANDAS 1 ficha (ENGENHARIA-DENSA) VIVA sem emenda; (2) PROMPT-ABERTURA-JANELA sha256[:8]=616f725c CONFIRMADO; (3) testezinho frio (glm53-flash-leve, injectAgentsMd false) APROVADO 3/3 — TERMO-SET, fonte arquivo:linha, lacunas declaradas — e EXPOZIU ACTIVE/HANDOFF stale (diziam 0065 EXECUTANDO apos 7119507 pousado): curadas na hora; protocolo+prova versionados em evidencias/onda3-auditoria-261210/; (4) closeout chato-261210-auditoria.json valid:true + scan com aprendizado_fresco ok. Sem capability nova na matriz: 37 ids."
+ },
  "reavaliacao_decisao_agents_gitignored_261210": {
   "date": "2026-12-10",
   "scope": [
