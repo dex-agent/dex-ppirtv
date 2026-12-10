@@ -115,6 +115,10 @@ INICIAR-ESPECIFICAR + desenhista + revisor-5). O que o uso revelou que esta rece
    da missao A e levou par CAPACITY de A sem o codigo de A (audit trail afirmava cura sem historico —
    medido: `bf812b8` lane 0059 x corte 0065). Cura: commit SELETIVO por caminhos explicitos + declarar a
    contaminacao na ficha; licao pro owner: duas missoes nao compartilham worktree sem combine.
+   **Decisao do dono entre bancadas (2026-12-10, registry `onda3-decisao-desenho-agents-261210`):**
+   neste repo o AGENTS.md da raiz PERMANECE gitignored e o PLAYBOOK e a superficie versionada que
+   carrega as regras (prova: leis LEIS-JANELA-FRIA vivas por injecao e no clone via PLAYBOOK —
+   commit `415fdc3`).
 5. **INICIAR-ESPECIFICAR antes do passo 2** (metodo do dono 2026-12-09): antes de pesquisar reuso,
    pagar as ferramentas de localizacao/recall (`$dex-localizador`, `$dex-find-tools`,
    `$dex-locate-memories`, `$dex-find-contexto-integrado`, `$projeto-descrever-bug`) — no corte 0065 o

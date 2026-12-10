@@ -46,6 +46,16 @@ intactos (majors-iguais OK). Trilho `2026-12-09-dependencias-npm-0059`
 | Suíte | 1197\|0\|4 → 1201\|0\|4 in-place; árvore limpa 1197\|0\|4 | suite-diff exit 0; worktree lane1 |
 | Matriz CAPACITY | 37 capabilities, mesmos ids e estados | `tests/capacity-receipt.test.ts` |
 
+## Reavaliação — decisão entre bancadas: AGENTS gitignored é o desenho (2026-12-10)
+
+Registro da decisão do dono (registry `onda3-decisao-desenho-agents-261210`):
+**opção (a)** — AGENTS.md da raiz permanece gitignored e o PLAYBOOK é a
+superfície versionada que carrega as regras (leis LEIS-JANELA-FRIA vivas por
+injeção e no clone via PLAYBOOK, `415fdc3`); nada de revisão de .gitignore.
+Emenda de 1 parágrafo na lição 4 da receita v1.0.4 + PLAYBOOK regen. Sem
+capability nova na matriz (37 ids). Recibo
+`reavaliacao_decisao_agents_gitignored_261210`.
+
 ## Reavaliação — ONDA 3: LEIS-JANELA-FRIA no AGENTS + receita v1.0.4 (2026-12-10)
 
 Delta sobre `9f0e371` (lote do registry; dono autorizou AGORA): AGENTS.md da

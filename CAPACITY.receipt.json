@@ -1,4 +1,15 @@
 {
+ "reavaliacao_decisao_agents_gitignored_261210": {
+  "date": "2026-12-10",
+  "scope": [
+   "workflow/manutencao-iterativa-com-evidencia/WORKFLOW.md",
+   "PLAYBOOK.md",
+   "PLAYBOOK.index.json",
+   "CAPACITY.md",
+   "CAPACITY.receipt.json"
+  ],
+  "delta": "Registro da decisao do dono entre bancadas (registry onda3-decisao-desenho-agents-261210): AGENTS.md da raiz PERMANECE gitignored neste repo e o PLAYBOOK e a superficie versionada que carrega as regras (leis LEIS-JANELA-FRIA vivas por injecao e no clone via PLAYBOOK, commit 415fdc3). Emenda de 1 paragrafo na licao 4 da receita v1.0.4 + PLAYBOOK regen. Sem capability nova na matriz: 37 ids."
+ },
  "reavaliacao_onda3_261210": {
   "date": "2026-12-10",
   "scope": [
