@@ -1,4 +1,17 @@
 {
+ "reavaliacao_issue0067_rejects_encaminham_fontes_261213": {
+  "date": "2026-12-13",
+  "scope": [
+   "src/reject-forwarding.ts",
+   "src/server.ts",
+   "tests/reject-forwarding.test.ts",
+   ".agents/PLAN-TASKS/2026-12-13-issue0067-rejects-encaminham-fontes.md",
+   "CHANGELOG.md",
+   "CAPACITY.md",
+   "CAPACITY.receipt.json"
+  ],
+  "delta": "ISSUE-LOCAL-0067 (aberta pela bancada registry sess_4dc1eb08 com o laudo do dono do fecho A-10, flow 4556_0110: 6 recusas em loop ~40min destravadas por fontes que nenhum reject citava; GO-PADRAO do dono 261213, INICIAR-ESPECIFICAR + desenhista + execucao na thread): cada reject tipado do MCP agora carrega fontes_de_solucao (>= 2 encaminhamentos: 1 fonte de conhecimento gravado + 1 especialista) quando o code tem entrada no mapa versionado src/reject-forwarding.ts (6 codes do incidente com as fontes reais + fallback por FAMILIA SPT_V3_/REVIEW_SNAPSHOT_/REVIEW_SCOPE_/MEETING_ para os ~40 irmaos); code sem entrada sai byte-igual (campo ausente — compatibilidade provada por teste de contrato contra payload real). Gancho UNICO na saida de classifyToolError (server.ts; unico ponto que atende todos os ramos: regex proprios + UNBLOCK_RULES + fallback — medido: REVIEW_SCOPE_* nao passa por unblockFor). Motor flow-engine.ts INTOCADO (camping NOT_APPLICABLE). TDD: RED provado antes da cura; GREEN 7/7; mutacao paga (gancho removido = RED, restaurado = GREEN; saidas guardadas em receipts); focais error-envelope+0065 29/29 sem edicao de assercao. Fronteira paga com cooperadores obrigatorios (dex-auditoria-fronteiras + mentor-documental-fronteira l.429: reject signal tipado; caso openai-agents-js #1104). Capacidade NOVA na matriz: reject-forwarding (mapa de encaminhamento de rejects) — primeiro consumidor o server MCP; fora de escopo: telemetria de loop por code e registro vivo code->mentor (spec perguntas 3-4, corte futuro); ISSUE-LOCAL-0066 segue aberta (vinculo, nao escopo)."
+ },
  "reavaliacao_onda3_auditoria_261210": {
   "date": "2026-12-10",
   "scope": [

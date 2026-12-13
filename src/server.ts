@@ -45,6 +45,7 @@ import { registerPpirtvTool } from "./mcp/tool-effects.js";
 import { inspectRuntimeLayoutReadOnly } from "./mcp/runtime-layout.js";
 import { unwrapClientValueWrappersDeep } from "./input-unwrap.js";
 import { reviewObservedResultIssues, unwrapReviewValueWrappers } from "./review-input.js";
+import { withRejectForwardings } from "./reject-forwarding.js";
 
 const ANY_PHASES = [...PHASES, ...COMPACT_PHASES] as const;
 
@@ -1088,7 +1089,14 @@ function toolErrorResult(error: unknown, errorContext?: ToolErrorContext) {
   };
 }
 
-function classifyToolError(error: unknown, errorContext?: ToolErrorContext) {
+// ISSUE-LOCAL-0067: ponto unico de saida do reject tipado — anexa
+// fontes_de_solucao quando o code tem entrada no mapa (src/reject-forwarding.ts);
+// sem entrada, o payload sai byte-igual (campo ausente, nunca null ou []).
+export function classifyToolError(error: unknown, errorContext?: ToolErrorContext) {
+  return withRejectForwardings(classifyToolErrorPayload(error, errorContext));
+}
+
+function classifyToolErrorPayload(error: unknown, errorContext?: ToolErrorContext) {
   const rawMessage = error instanceof Error ? error.message : String(error);
   const message = normalizeFiscalBlockedMessage(scrubSecretLikeText(rawMessage));
   const base = {

@@ -8,6 +8,20 @@ escopo, evidencias e lacunas quando existirem.
 
 ## [Unreleased] - 2026-07-28
 
+- **Rejects do MCP encaminham fontes de solução gravadas (2026-12-13, ISSUE-LOCAL-0067)**:
+  todo reject tipado cujo `code` tem entrada no mapa versionado
+  `src/reject-forwarding.ts` carrega `fontes_de_solucao` (≥ 2 encaminhamentos:
+  1 fonte de conhecimento gravado + 1 especialista — oráculo/mentor); code sem
+  entrada sai byte-igual (campo ausente — compatibilidade provada por teste de
+  contrato). Gancho único na saída de `classifyToolError` (server.ts) — atende
+  todos os ramos (regex próprios + UNBLOCK_RULES + fallback; `REVIEW_SCOPE_*`
+  não passa por unblockFor — medido). Os 6 codes do incidente (flow 4556_0110,
+  6 recusas em loop ~40min) têm as fontes reais dele; ~40 irmãos herdam a
+  receita da família. RED antes da cura + mutação paga; focais 29/29; check
+  integral exit 0. Motor (`src/flow-engine.ts`) intocado. Fora de escopo:
+  telemetria de loop por code; registro vivo code→mentor. Vinculada à
+  ISSUE-LOCAL-0065 (classe "reject que ensina") e 0066 (fallback genérico).
+
 - **Blocker do requisito `evidence` (gate da fase teste) ensina o mecanismo real (2026-12-09, ISSUE-LOCAL-0065)**:
   o `expected` gerado pelo envelope mandava preencher `provided.evidence` —
   caminho que por construção nunca satisfaz (a satisfação real é evidence

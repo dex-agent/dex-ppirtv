@@ -1,3 +1,17 @@
+## Reavaliação 2026-12-13 — ISSUE-LOCAL-0067: rejects encaminham fontes de solução
+
+> Delta sobre `d197e54`. TOCA `src/` (1 módulo novo + server) e `tests/`
+> (+1 suíte). `src/flow-engine.ts` INTOCADO — camping NOT_APPLICABLE.
+
+| Superfície | Delta observado | Evidência |
+|---|---|---|
+| Mapa novo | `src/reject-forwarding.ts`: 6 codes do incidente + fallback por família; helper puro + wrapper + validador de forma | tests/reject-forwarding.test.ts 7/7 (RED antes da cura) |
+| Gancho único | saída de `classifyToolError` (server.ts) — atende todos os ramos (regex + UNBLOCK_RULES + fallback); `REVIEW_SCOPE_*` não passa por unblockFor (medido) | codes-0067-final.txt (29 sítios) |
+| Compatibilidade | code sem entrada = payload byte-igual (campo ausente, nunca null/[]) | teste C-04 contra payload real |
+| Vigília | mutação (gancho removido) → RED; restaurado → GREEN; saídas guardadas | receipts mutacao-0067-*.txt |
+| Fronteira | lente + mentor SDB (l.429) pagos; conteúdo do mapa = semântico curado | DECISAO DE GANCHO REGISTRADA (A-02) no trilho |
+| Suíte | focais error-envelope+0065 29/29; check integral pós-par staged | receipts check-integral-0067.txt |
+
 ## Reavaliação — dependências npm lane 2: vitest 5.1.2 (2026-12-09, ISSUE-LOCAL-0059)
 
 Delta sobre `bf812b8`: `npm install --save-dev --save-exact vitest@5.1.2`
