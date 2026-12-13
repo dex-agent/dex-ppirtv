@@ -130,6 +130,43 @@ const ENCAMINHAMENTOS_POR_CODE: Record<string, Encaminhamento[]> = {
         "$oraculo-clean-code — caminho novo sem atribuicao: declarar no gate (provided.changed_files) ou anexar review_scope_attribution antes do verdict",
     },
   ],
+  // Emenda pos-aceite-final do registry (261213): codes reais do incidente da
+  // fase timeline de la, curados ao vivo por napkin FORMA-MOTOR + L2
+  // scope-attribution + oraculo clean-code.
+  EVIDENCIA_AUSENTE: [
+    {
+      tipo: "napkin",
+      referencia:
+        "napkin do registry (C:/Users/Administrator/.agents/skills/.agents/napkin.md) — ficha FORMA-MOTOR-PPIRTV-261203: o caso-irmao de evidence/review que destravou o fecho A-10",
+    },
+    {
+      tipo: "memoria",
+      referencia:
+        "memoria do projeto ppirtv-cerimonia-prova-por-criterio-retomada-261123 — evidence faltando no verdict: retomada colhendo IDs do ledger .ppirtv/flows/<flow>.json (a recusa nomeia o criterio descoberto)",
+    },
+    {
+      tipo: "oraculo",
+      referencia:
+        "$oraculo-clean-code — o reject nomeia o criterio e o proximo comando: colher a prova que falta em vez de repetir a chamada",
+    },
+  ],
+  SPG_ATRASADO: [
+    {
+      tipo: "memoria",
+      referencia:
+        "receita da casa workflow/spg-grafo-contexto (WORKFLOW.md em ~/.agents/workflow/spg-grafo-contexto/) — SPG atrasado e delta pendente, nao grafo morto: sincronizar com sync-spg --session e re-consultar",
+    },
+    {
+      tipo: "mentor",
+      referencia:
+        "mentor-documental-graphrag (redirecionador global) para o tema grafo/contexto do workspace",
+    },
+    {
+      tipo: "oraculo",
+      referencia:
+        "$oraculo-clean-code — sinal atrasado nao invalida a decisao: medir a defasagem (delta) e re-consultar pela camada FTS5/vetorial",
+    },
+  ],
 };
 
 /** Fallback por FAMILIA (prefixo) — receitas da casa para codes irmaos sem

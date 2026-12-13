@@ -1,3 +1,13 @@
+## Reavaliação 2026-12-13 — emenda pós-aceite-final do registry (0067)
+
+> Delta sobre `ecc2704`. O consumidor provou a infra ao vivo (byte-igual) e
+> devolveu a lacuna: 2 codes do incidente de lá fora do mapa.
+
+| Superfície | Delta observado | Evidência |
+|---|---|---|
+| Mapa +2 codes | `EVIDENCIA_AUSENTE` e `SPG_ATRASADO` com as fontes reais do aceite (napkin FORMA-MOTOR do registry, memória cerimônia/retomada, receita spg-grafo-contexto, mentor graphrag, oráculo) | tests/reject-forwarding.test.ts C-01 estendido (8 codes, mix gravado+especialista) 7/7 |
+| Informação de volta | `PPIRTV_FISCAL_BLOCKED` JÁ tinha entrada exata (l.82) — corrigido ao registry | src/reject-forwarding.ts:82 |
+
 ## Reavaliação 2026-12-13 — emenda pós-revisor-13 da ISSUE-LOCAL-0067
 
 > Delta sobre `9124941`. TOCA `src/reject-forwarding.ts` + `tests/` (a mesma

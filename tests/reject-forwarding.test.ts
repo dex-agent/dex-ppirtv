@@ -23,6 +23,10 @@ const CODES_DO_INCIDENTE = [
   "PPIRTV_FISCAL_BLOCKED",
   "REVIEW_SCOPE_DECLARED_PATH",
   "REVIEW_SCOPE_UNATTRIBUTED_PATH",
+  // Emenda pos-aceite-final do registry (261213): codes reais do incidente
+  // da fase timeline de la, curados ao vivo com as fontes de vcs.
+  "EVIDENCIA_AUSENTE",
+  "SPG_ATRASADO",
 ] as const;
 
 describe("ISSUE-LOCAL-0067 — mapa de encaminhamentos por code", () => {

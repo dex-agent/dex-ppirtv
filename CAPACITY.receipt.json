@@ -1,4 +1,14 @@
 {
+ "reavaliacao_issue0067_emenda_pos_aceite_261213": {
+  "date": "2026-12-13",
+  "scope": [
+   "src/reject-forwarding.ts",
+   "tests/reject-forwarding.test.ts",
+   "CAPACITY.md",
+   "CAPACITY.receipt.json"
+  ],
+  "delta": "Emenda pos-aceite-final do registry (261213): o consumidor executou o aceite ao vivo — code sem entrada voltou BYTE-IGUAL (nenhum consumidor quebrou; infra provada no mundo real) e devolveu a lacuna real: os codes do incidente da fase timeline de la (EVIDENCIA_AUSENTE, SPG_ATRASADO) nao tinham entrada no mapa. Cura cirurgica: 2 entradas novas com as fontes que os curariam ao vivo (napkin FORMA-MOTOR do registry + memoria cerimonia/retomada + receita spg-grafo-contexto + mentor graphrag + oraculo clean-code) e o teste C-01 estendido para os 8 codes (mix gravado+especialista). PPIRTV_FISCAL_BLOCKED JÁ tinha entrada exata (l.82) — informado de volta ao registry. Provas: vitest reject-forwarding 7/7 (green-0067-pos-aceite.txt). Sem capability nova na matriz (emenda da capacidade reject-forwarding)."
+ },
  "reavaliacao_issue0067_emenda_pos_revisor13_261213": {
   "date": "2026-12-13",
   "scope": [
