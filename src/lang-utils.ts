@@ -72,3 +72,22 @@ export function errorMessage(error: unknown): string {
 // decisao da sessao 2026-12-09: texto por key, sem refatorar assinaturas.
 export const EVIDENCE_REQUIREMENT_EXPECTED =
   "anexe evidence via evidence_add cuja lista satisfies intercepte o expected_evidence do flow (ou receipt de teste valido, ou criterion_proof aprovado SPT v3); o campo provided.evidence nao e o mecanismo";
+
+// ISSUE-LOCAL-0066 (revisor-5 no corte 0065): requisito source=verdict — sob
+// GOAL oficial o provided e IGNORADO de proposito para este requisito
+// (gate-resolution officialGoalNeedsCanonicalVerdict); so o goal_verdict
+// canonico satisfaz. O fallback generico mandava preencher provided.verdict —
+// mecanismo impossivel que gerava loop.
+export const VERDICT_REQUIREMENT_EXPECTED =
+  "o veredito nao se preenche no provided: sob GOAL oficial o provided e ignorado de proposito para este requisito — o mecanismo real e o goal_verdict canonico (status + rationale + evidence_ids citando as provas aprovadas); provided.verdict nunca satisfaz";
+
+// ISSUE-LOCAL-0066: review_evidence_coherent/review_current NEM sao campos de
+// provided (nao ha requisito com essas keys — flow-engine entra em missing
+// direto); satisfazem com a review estruturada corrente anexada.
+export const REVIEW_COHERENCE_EXPECTED =
+  "review_evidence_coherent e review_current nao sao campos de provided: satisfazem com a review estruturada corrente anexada (kind code_review/review, satisfies diff_reviewed + barata_scan + regression_risks, reviewed_implementation_fingerprint = o publicado por goal_status detail=full, reviewed_targets cobrindo changed_files por membro exato)";
+
+// ISSUE-LOCAL-0066: requisito de source flow — derivado do SPT v3 validado, o
+// provided nao o satisfaz; a rota e revalidar/consultar o trilho.
+export const FLOW_SOURCE_EXPECTED_PREFIX =
+  "requisito de source flow derivado do SPT v3 validado: o provided nao o satisfaz — revalide o trilho com spt_validate e consulte o campo declarado no YAML";

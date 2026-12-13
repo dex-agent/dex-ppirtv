@@ -8,6 +8,22 @@ escopo, evidencias e lacunas quando existirem.
 
 ## [Unreleased] - 2026-07-28
 
+- **Expected por mecanismo real para toda key de gate; provided_ignored visível (2026-12-13, ISSUE-LOCAL-0066)**:
+  o fallback genérico do envelope ("forneca X no provided desta fase") ensinava
+  mecanismo impossível para keys fora do mapa — sob GOAL oficial o provided é
+  IGNORADO de propósito para o requisito `verdict` (só o `goal_verdict`
+  canônico satisfaz), e `review_evidence_coherent`/`review_current` nem são
+  campos de provided. Cura: constantes-fonte única em `src/lang-utils.ts`
+  (`VERDICT_REQUIREMENT_EXPECTED`, `REVIEW_COHERENCE_EXPECTED`,
+  `FLOW_SOURCE_EXPECTED_PREFIX`) + 3 entradas novas no `GATE_FIELD_EXPECTED` +
+  regra por source para as 9 keys de flow; `providedIgnoredKeys` passa a
+  descontar `evidence`/`verdict` do accepted (insistir nelas = ressalva
+  `provided_ignored` visível no receipt). Motor (`src/flow-engine.ts`)
+  intocado. RED 4 falhas reais antes da cura + mutação paga; focais 47/47 em 5
+  suítes; audit-error-envelope --strict exit 0; check integral exit 0.
+  Vinculada à 0065 (classe "erro que não ensina") e 0067 (padrão reject-que-
+  encaminha).
+
 - **Rejects do MCP encaminham fontes de solução gravadas (2026-12-13, ISSUE-LOCAL-0067)**:
   todo reject tipado cujo `code` tem entrada no mapa versionado
   `src/reject-forwarding.ts` carrega `fontes_de_solucao` (≥ 2 encaminhamentos:

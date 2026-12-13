@@ -586,11 +586,20 @@ type ProvidedRequirementKind =
 export const PROVIDED_PATH_KEYS = new Set(["changed_files", "deleted_files"]);
 const PROVIDED_REVIEW_INPUT_KEYS = new Set(["review_findings", "review_artifact_path"]);
 
+// ISSUE-LOCAL-0066: requisitos nao-provided (source evidence/verdict) NUNCA
+// leem provided — insistir neles tem que virar ressalva provided_ignored
+// (antes ficavam aceitos via requirementKeys e o silencio gerava loop).
+const NON_PROVIDED_REQUIREMENT_KEYS = new Set(["evidence", "verdict"]);
+
 export function providedIgnoredKeys(
   provided: Record<string, unknown>,
   requirementKeys: string[]
 ): string[] {
-  const accepted = new Set([...requirementKeys, ...PROVIDED_PATH_KEYS, ...PROVIDED_REVIEW_INPUT_KEYS]);
+  const accepted = new Set([
+    ...requirementKeys.filter((key) => !NON_PROVIDED_REQUIREMENT_KEYS.has(key)),
+    ...PROVIDED_PATH_KEYS,
+    ...PROVIDED_REVIEW_INPUT_KEYS
+  ]);
   return Object.keys(provided).filter((key) => !accepted.has(key));
 }
 

@@ -1,3 +1,17 @@
+## Reavaliação 2026-12-13 — ISSUE-LOCAL-0066: expected por mecanismo real (sem fallback genérico)
+
+> Delta sobre `967e58e`. TOCA `src/` (lang-utils + error-envelope +
+> gate-resolution) e `tests/` (+1 suíte). `src/flow-engine.ts` INTOCADO —
+> camping NOT_APPLICABLE.
+
+| Superfície | Delta observado | Evidência |
+|---|---|---|
+| Fonte única | +2 constantes em `lang-utils.ts` (verdict; review coherence) + prefixo para source flow | tests/gate-expected-formato-0066.test.ts 6/6 (RED 4 falhas reais antes) |
+| Mapa | +3 entradas (verdict, review_evidence_coherent, review_current) + 9 keys de source flow | audit-error-envelope --strict exit 0 |
+| provided_ignored | `providedIgnoredKeys` desconta evidence/verdict do accepted | teste C-05/C-09 + D-34 intocado (47/47 focais em 5 suítes) |
+| Vigília | mutação (verdict removido do mapa) → RED; restaurado → GREEN | receipts mutacao-0066-*.txt |
+| Suíte | check integral com env limpo e par staged | receipts check-integral-0066.txt |
+
 ## Reavaliação 2026-12-13 — emenda pós-aceite-final do registry (0067)
 
 > Delta sobre `ecc2704`. O consumidor provou a infra ao vivo (byte-igual) e

@@ -7,7 +7,7 @@
 // numeros do estado, sequencia literal com args do schema vivo, sem campos
 // vazios). Unica dependencia: lang-utils (folha, sem runtime deps) para a
 // constante EVIDENCE_REQUIREMENT_EXPECTED (ISSUE-LOCAL-0065).
-import { EVIDENCE_REQUIREMENT_EXPECTED } from "./lang-utils.js";
+import { EVIDENCE_REQUIREMENT_EXPECTED, VERDICT_REQUIREMENT_EXPECTED, REVIEW_COHERENCE_EXPECTED, FLOW_SOURCE_EXPECTED_PREFIX } from "./lang-utils.js";
 
 export type EnvelopeStep = {
   order: number;
@@ -312,7 +312,26 @@ const GATE_FIELD_EXPECTED: Record<string, string> = {
   // provided.evidence (a satisfacao real e genericEvidenceSatisfied —
   // gate-resolution); o expected ensina o mecanismo em vez do fallback
   // generico que gerava loop_evidence sem saida no flow do registry.
-  evidence: EVIDENCE_REQUIREMENT_EXPECTED
+  evidence: EVIDENCE_REQUIREMENT_EXPECTED,
+  // ISSUE-LOCAL-0066: requisito source=verdict — sob GOAL oficial o provided
+  // e ignorado de proposito; so o goal_verdict canonico satisfaz.
+  verdict: VERDICT_REQUIREMENT_EXPECTED,
+  // ISSUE-LOCAL-0066: flags de missing que NEM sao campos de provided
+  // (flow-engine entra em missing direto) — satisfazem com a review
+  // estruturada corrente.
+  review_evidence_coherent: REVIEW_COHERENCE_EXPECTED,
+  review_current: REVIEW_COHERENCE_EXPECTED,
+  // ISSUE-LOCAL-0066: requisitos de source flow (phase-profile l.99-109 e
+  // l.173-178) — derivados do SPT v3, o provided nao os satisfaz.
+  goal: `${FLOW_SOURCE_EXPECTED_PREFIX} (campo: goal)`,
+  context: `${FLOW_SOURCE_EXPECTED_PREFIX} (campo: context)`,
+  risks: `${FLOW_SOURCE_EXPECTED_PREFIX} (campo: risks)`,
+  uncertainties: `${FLOW_SOURCE_EXPECTED_PREFIX} (campo: uncertainties)`,
+  scope_in: `${FLOW_SOURCE_EXPECTED_PREFIX} (campo: scope.in)`,
+  scope_out: `${FLOW_SOURCE_EXPECTED_PREFIX} (campo: scope.out)`,
+  tasks: `${FLOW_SOURCE_EXPECTED_PREFIX} (campo: tasks)`,
+  expected_evidence: `${FLOW_SOURCE_EXPECTED_PREFIX} (campo: expected_evidence)`,
+  done_criteria: `${FLOW_SOURCE_EXPECTED_PREFIX} (campo: done_criteria)`
 };
 
 export function advanceGatesPending(

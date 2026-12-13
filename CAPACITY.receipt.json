@@ -1,4 +1,17 @@
 {
+ "reavaliacao_issue0066_fallback_generico_261213": {
+  "date": "2026-12-13",
+  "scope": [
+   "src/lang-utils.ts",
+   "src/error-envelope.ts",
+   "src/gate-resolution.ts",
+   "tests/gate-expected-formato-0066.test.ts",
+   "CHANGELOG.md",
+   "CAPACITY.md",
+   "CAPACITY.receipt.json"
+  ],
+  "delta": "ISSUE-LOCAL-0066 (P2 do revisor-5 no corte 0065; GO-PADRAO do dono 261213; INICIAR-ESPECIFICAR + desenhista + execucao na thread): o fallback generico do envelope (forneca X no provided desta fase) ensinava mecanismo impossivel para keys fora do GATE_FIELD_EXPECTED — verdict sob GOAL oficial tem provided ignorado de proposito (so goal_verdict canonico satisfaz), review_evidence_coherent/review_current nem sao campos de provided, e 9 requisitos de source flow (phase-profile l.99-109/:173-178) tambem caiam no fallback. Cura: constantes fonte unica em lang-utils (VERDICT_REQUIREMENT_EXPECTED, REVIEW_COHERENCE_EXPECTED, FLOW_SOURCE_EXPECTED_PREFIX) + 3 entradas novas no mapa + regra por source para as 9 keys; providedIgnoredKeys desconta evidence/verdict do accepted (provided_ignored visivel). Motor flow-engine.ts INTOCADO (camping N/A). TDD: RED 4 falhas reais (2 caracterizacoes verdes: byte-igual das keys cobertas e chaves legitimas D-34) + mutacao paga (verdict removido do mapa = RED, restaurado = GREEN) + focais 47/47 em 5 suites (gate-provided-ignored NAO quebrou — os casos dele nao oferecem evidence/verdict; declarado no trilho) + audit-error-envelope --strict exit 0. Capacidade: emenda da superficie expected-por-mecanismo ja coberta pela classe erro-que-ensina (0065/0067); novo coverage: source flow e flags nao-provided."
+ },
  "reavaliacao_issue0067_emenda_pos_aceite_261213": {
   "date": "2026-12-13",
   "scope": [
