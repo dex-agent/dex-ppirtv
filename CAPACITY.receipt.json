@@ -1,4 +1,16 @@
 {
+ "reavaliacao_issue0066_emenda_pos_revisor5_261213": {
+  "date": "2026-12-13",
+  "scope": [
+   "src/lang-utils.ts",
+   "src/error-envelope.ts",
+   "src/gate-resolution.ts",
+   "tests/gate-expected-formato-0066.test.ts",
+   "CAPACITY.md",
+   "CAPACITY.receipt.json"
+  ],
+  "delta": "Emenda pos-revisor-5 (ACEITAR_COM_CORRECOES, AUTOR da issue): P2-1 — o texto das 9 keys de source flow ensinava MECANISMO FALSO (dizia que o provided nao satisfaz, mas gate-resolution l.245-246/:311-315 ACEITA provided do mesmo tipo; o revisor mediu satisfied=true nas 9; e spt_validate so valida, nao grava campos do flow) — cura: FLOW_SOURCE_EXPECTED_PREFIX reescrito com o mecanismo real (provided do mesmo tipo via gate_check/goal_advance ou update_flow_facts). P2-2 — 3 keys do gate de revisao (diff_reviewed/barata_scan/regression_risks, phase-profile l.116-118) ainda caiam no fallback generico — cura: +3 entradas com a rota da review estruturada + VACINA ESTRUTURAL no teste: varredura de TODAS as keys dos profiles full/compact + flags do engine afirmando zero fallback (pega qualquer key futura). P2-3 — C-09 (receipt) sem teste real: teste da funcao pura + forma do receipt adicionados (o caminho e2e do receipt exige engine completo, declarado). P3s pagos: rotulos de criterio corrigidos; comentario do NON_PROVIDED refinado (P3-5: provided.verdict E aceito quando canonicalVerdictRequired=false — desconto conservador declarado); campos do YAML corrigidos (scope.include/exclude). Provas: GREEN 9/9 (com varredura estrutural), mutacao da varredura PEGA (diff_reviewed removido = RED; restaurado = GREEN), focais 76/76 em 6 suites, audit strict 0."
+ },
  "reavaliacao_issue0066_fallback_generico_261213": {
   "date": "2026-12-13",
   "scope": [

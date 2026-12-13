@@ -319,19 +319,27 @@ const GATE_FIELD_EXPECTED: Record<string, string> = {
   // ISSUE-LOCAL-0066: flags de missing que NEM sao campos de provided
   // (flow-engine entra em missing direto) — satisfazem com a review
   // estruturada corrente.
+  diff_reviewed: "boolean true no provided COM a review estruturada corrente anexada (fornecer o boolean sem a review gera review_evidence_coherent; a review leva fp publicado por goal_status detail=full e reviewed_targets por membro exato)",
   review_evidence_coherent: REVIEW_COHERENCE_EXPECTED,
   review_current: REVIEW_COHERENCE_EXPECTED,
   // ISSUE-LOCAL-0066: requisitos de source flow (phase-profile l.99-109 e
   // l.173-178) — derivados do SPT v3, o provided nao os satisfaz.
-  goal: `${FLOW_SOURCE_EXPECTED_PREFIX} (campo: goal)`,
-  context: `${FLOW_SOURCE_EXPECTED_PREFIX} (campo: context)`,
-  risks: `${FLOW_SOURCE_EXPECTED_PREFIX} (campo: risks)`,
-  uncertainties: `${FLOW_SOURCE_EXPECTED_PREFIX} (campo: uncertainties)`,
-  scope_in: `${FLOW_SOURCE_EXPECTED_PREFIX} (campo: scope.in)`,
-  scope_out: `${FLOW_SOURCE_EXPECTED_PREFIX} (campo: scope.out)`,
-  tasks: `${FLOW_SOURCE_EXPECTED_PREFIX} (campo: tasks)`,
-  expected_evidence: `${FLOW_SOURCE_EXPECTED_PREFIX} (campo: expected_evidence)`,
-  done_criteria: `${FLOW_SOURCE_EXPECTED_PREFIX} (campo: done_criteria)`
+  goal: `${FLOW_SOURCE_EXPECTED_PREFIX} (campo do YAML: goal.id/title)`,
+  context: `${FLOW_SOURCE_EXPECTED_PREFIX} (campo do YAML: context)`,
+  risks: `${FLOW_SOURCE_EXPECTED_PREFIX} (campo do YAML: risks)`,
+  uncertainties: `${FLOW_SOURCE_EXPECTED_PREFIX} (campo do YAML: uncertainties)`,
+  scope_in: `${FLOW_SOURCE_EXPECTED_PREFIX} (campos do YAML: scope.include/scope.exclude)`,
+  scope_out: `${FLOW_SOURCE_EXPECTED_PREFIX} (campos do YAML: scope.include/scope.exclude)`,
+  tasks: `${FLOW_SOURCE_EXPECTED_PREFIX} (campo do YAML: tasks)`,
+  expected_evidence: `${FLOW_SOURCE_EXPECTED_PREFIX} (povoado no goal_start a partir da validacao do trilho)`,
+  done_criteria: `${FLOW_SOURCE_EXPECTED_PREFIX} (povoado no goal_start a partir da validacao do trilho)`,
+  // ISSUE-LOCAL-0066 (emenda pos-revisor-5 P2-2): requisitos source=provided
+  // do gate de revisao (phase-profile l.116-118) que faltavam no mapa —
+  // fornecer o boolean sem review estruturada corrente gera o blocker
+  // review_evidence_coherent; a rota completa e a review estruturada (como na
+  // cerimonia: fp do goal_status + membro exato).
+  barata_scan: "boolean true no provided COM o barata-scan real da revisao registrado (searched_patterns + findings na review estruturada)",
+  regression_risks: "array de riscos de regressao avaliados na revisao, citados na review estruturada corrente"
 };
 
 export function advanceGatesPending(

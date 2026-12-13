@@ -87,7 +87,10 @@ export const VERDICT_REQUIREMENT_EXPECTED =
 export const REVIEW_COHERENCE_EXPECTED =
   "review_evidence_coherent e review_current nao sao campos de provided: satisfazem com a review estruturada corrente anexada (kind code_review/review, satisfies diff_reviewed + barata_scan + regression_risks, reviewed_implementation_fingerprint = o publicado por goal_status detail=full, reviewed_targets cobrindo changed_files por membro exato)";
 
-// ISSUE-LOCAL-0066: requisito de source flow — derivado do SPT v3 validado, o
-// provided nao o satisfaz; a rota e revalidar/consultar o trilho.
+// ISSUE-LOCAL-0066 (emenda pos-revisor-5): requisito de source flow satisfaz
+// com o valor do tipo contratado NO FLOW ou provided do MESMO tipo
+// (gate-resolution l.245-246/:311-315); a rota de entrega e o provided no
+// gate_check/goal_advance ou update_flow_facts — NAO spt_validate (que so
+// valida e devolve, nao grava campos do flow).
 export const FLOW_SOURCE_EXPECTED_PREFIX =
-  "requisito de source flow derivado do SPT v3 validado: o provided nao o satisfaz — revalide o trilho com spt_validate e consulte o campo declarado no YAML";
+  "requisito de source flow: satisfaz com o valor do tipo contratado no flow OU com o provided do mesmo tipo entregue no gate_check/goal_advance (ou update_flow_facts); spt_validate so valida e devolve, nao grava campos do flow";

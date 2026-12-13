@@ -586,9 +586,13 @@ type ProvidedRequirementKind =
 export const PROVIDED_PATH_KEYS = new Set(["changed_files", "deleted_files"]);
 const PROVIDED_REVIEW_INPUT_KEYS = new Set(["review_findings", "review_artifact_path"]);
 
-// ISSUE-LOCAL-0066: requisitos nao-provided (source evidence/verdict) NUNCA
-// leem provided — insistir neles tem que virar ressalva provided_ignored
-// (antes ficavam aceitos via requirementKeys e o silencio gerava loop).
+// ISSUE-LOCAL-0066: requisitos nao-provided (source evidence; verdict sob
+// GOAL oficial em validacao sem verdicts) NUNCA leem provided — insistir
+// neles tem que virar ressalva provided_ignored (antes ficavam aceitos via
+// requirementKeys e o silencio gerava loop). Ressalva do pos-revisor-5 P3-5:
+// provided.verdict E aceito quando canonicalVerdictRequired=false
+// (gate-resolution l.307-310) — o desconto aqui e conservador e pode nomear
+// verdict aceito nesse cenario especifico.
 const NON_PROVIDED_REQUIREMENT_KEYS = new Set(["evidence", "verdict"]);
 
 export function providedIgnoredKeys(

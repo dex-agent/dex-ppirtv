@@ -1,3 +1,17 @@
+## Reavaliação 2026-12-13 — emenda pós-revisor-5 da ISSUE-LOCAL-0066
+
+> Delta sobre `77c57f8`. TOCA `src/` (mesmos 3 módulos) e `tests/` (a mesma
+> suíte estendida). Motor INTOCADO.
+
+| Superfície | Delta observado | Evidência |
+|---|---|---|
+| P2-1 corrigido | texto das 9 keys de source flow REESCrito com o mecanismo real (provided do mesmo tipo SATISFAZ — gate-resolution l.245/311; spt_validate só valida) | medido pelo revisor-5 (satisfied=true nas 9) |
+| P2-2 corrigido | +3 entradas (diff_reviewed/barata_scan/regression_risks) com a rota da review estruturada | teste novo com os 3 expected |
+| VACINA ESTRUTURAL | varredura de TODAS as keys dos profiles full/compact + flags do engine = zero fallback (pega key futura) | it P2-2 da varredura |
+| P2-3 | teste do provided_ignored com as keys não-provided + forma do receipt | it C-09 estendido |
+| Vigília | mutação da varredura PEGA (diff_reviewed removido = RED) | mutacao-0066-v2-red/green.txt |
+| Suíte | focais 76/76 em 6 suítes | focais-0066-emenda.txt |
+
 ## Reavaliação 2026-12-13 — ISSUE-LOCAL-0066: expected por mecanismo real (sem fallback genérico)
 
 > Delta sobre `967e58e`. TOCA `src/` (lang-utils + error-envelope +
