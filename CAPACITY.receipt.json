@@ -1,4 +1,14 @@
 {
+ "reavaliacao_issue0067_emenda_pos_revisor13_261213": {
+  "date": "2026-12-13",
+  "scope": [
+   "src/reject-forwarding.ts",
+   "tests/reject-forwarding.test.ts",
+   "CAPACITY.md",
+   "CAPACITY.receipt.json"
+  ],
+  "delta": "Emenda pos-revisor-13 (ACEITAR_COM_CORRECOES, nenhum P1): P2 — o fallback por FAMILIA REVIEW_SCOPE_ tinha so napkin+memoria (zero especialista), furando a promessa 1 gravado + 1 especialista sem teste pegar; cura = oraculo clean-code na familia + teste de mix (gravado+especialista) em TODAS as familias (4 irmaos medidos). P3s pagos no mesmo corte: rejectForwardings devolve COPIA defensiva (alias mutavel do mapa contaminaria rejects seguintes); C-04 passa a medir SAME-REFERENCE (depois === antes, nao so copia rasa); parafrases do conteudo curado alinhadas as fontes (evidence_add re-ancora, nao evidence_attach; protectedReviewPaths mora em src/review-scope-attribution.ts:101, nao gate-resolution); trilho A-02 emendado (PPIRTV_FISCAL_BLOCKED e code EXATO, nao prefixo de familia — os 3 ramos do fiscal emitem o literal). RED pre-cura do corte reclassificado honestamente: era erro de coleta (modulo inexistente); o controle positivo real e a mutacao de C-03 (RED/GREEN guardados). Provas da emenda: vitest reject-forwarding 7/7 (green-0067-pos-revisor.txt); focais error-envelope+0065 exit 0. Sem capability nova na matriz (emenda da capacidade reject-forwarding ja registrada)."
+ },
  "reavaliacao_issue0067_rejects_encaminham_fontes_261213": {
   "date": "2026-12-13",
   "scope": [

@@ -1,3 +1,15 @@
+## Reavaliação 2026-12-13 — emenda pós-revisor-13 da ISSUE-LOCAL-0067
+
+> Delta sobre `9124941`. TOCA `src/reject-forwarding.ts` + `tests/` (a mesma
+> suíte do corte). Gancho e motor INTOCADOS.
+
+| Superfície | Delta observado | Evidência |
+|---|---|---|
+| P2 corrigido | família `REVIEW_SCOPE_` ganha o especialista (oráculo clean-code); mix gravado+especialista testado em TODAS as 4 famílias | tests/reject-forwarding.test.ts (it de irmãos estendido) 7/7 |
+| Defesa | `rejectForwardings` devolve CÓPIA (alias mutável contaminaria rejects seguintes) | implementação l.185-195 |
+| Prova | C-04 mede same-REFERENCE (`depois === antes`), não cópia rasa | teste atualizado |
+| Conteúdo | paráfrases alinhadas às fontes (evidence_add; protectedReviewPaths em review-scope-attribution.ts:101); trilho A-02 emendado (PPIRTV_FISCAL_BLOCKED = code exato) | trilho + revisor-13 |
+
 ## Reavaliação 2026-12-13 — ISSUE-LOCAL-0067: rejects encaminham fontes de solução
 
 > Delta sobre `d197e54`. TOCA `src/` (1 módulo novo + server) e `tests/`

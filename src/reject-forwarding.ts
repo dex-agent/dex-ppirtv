@@ -59,7 +59,7 @@ const ENCAMINHAMENTOS_POR_CODE: Record<string, Encaminhamento[]> = {
     {
       tipo: "napkin",
       referencia:
-        ".agents/GATILHOS-VIVOS.md — coreografia MCP: fp da review e o PUBLICADO por goal_status detail=full; evidence_attach e mm_memory_mining re-ancoram; anexar a review por ULTIMO, antes do verdict",
+        ".agents/GATILHOS-VIVOS.md — coreografia MCP: fp da review e o PUBLICADO por goal_status detail=full; evidence_add e mm_memory_mining re-ancoram; anexar a review por ULTIMO, antes do verdict",
     },
     {
       tipo: "oraculo",
@@ -110,7 +110,7 @@ const ENCAMINHAMENTOS_POR_CODE: Record<string, Encaminhamento[]> = {
     {
       tipo: "oraculo",
       referencia:
-        "$oraculo-clean-code (conselheiro ativo) — caminho congelado/declarado nao pode ser excluido da revisao (gate-resolution protectedReviewPaths)",
+        "$oraculo-clean-code (conselheiro ativo) — caminho congelado/declarado nao pode ser excluido da revisao (src/review-scope-attribution.ts:101 protectedReviewPaths)",
     },
   ],
   REVIEW_SCOPE_UNATTRIBUTED_PATH: [
@@ -170,6 +170,11 @@ const ENCAMINHAMENTOS_POR_FAMILIA: Record<string, Encaminhamento[]> = {
       referencia:
         "L2 global veredito-ppirtv-travado-por-janela-paralela-scope-a-0c040aa9400c.md — review_scope_attribution destrava flow com paths externos",
     },
+    {
+      tipo: "oraculo",
+      referencia:
+        "$oraculo-clean-code — atribuicao de escopo: caminho declarado/frozen nao se exclui (protectedReviewPaths); alinhar o conjunto revisado ao conjunto mudado antes do verdict",
+    },
   ],
   MEETING_: [
     {
@@ -191,9 +196,9 @@ const FAMILIA_PREFIXOS = Object.keys(ENCAMINHAMENTOS_POR_FAMILIA);
  * receita da FAMILIA (prefixo); senao vazio — nunca inventa encaminhamento. */
 export function rejectForwardings(code: string): Encaminhamento[] {
   const exato = ENCAMINHAMENTOS_POR_CODE[code];
-  if (exato) return exato;
+  if (exato) return [...exato];
   for (const prefixo of FAMILIA_PREFIXOS) {
-    if (code.startsWith(prefixo)) return ENCAMINHAMENTOS_POR_FAMILIA[prefixo];
+    if (code.startsWith(prefixo)) return [...ENCAMINHAMENTOS_POR_FAMILIA[prefixo]];
   }
   return [];
 }

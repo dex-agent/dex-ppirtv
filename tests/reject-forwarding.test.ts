@@ -40,9 +40,19 @@ describe("ISSUE-LOCAL-0067 — mapa de encaminhamentos por code", () => {
     expect(violacoes).toEqual([]);
   });
 
-  it("code irmao SEM entrada especifica herda a familia (REVIEW_SCOPE_*)", () => {
-    const enc = rejectForwardings("REVIEW_SCOPE_DUPLICATE_PATH");
-    expect(enc.length).toBeGreaterThanOrEqual(2);
+  it("code irmao SEM entrada especifica herda a familia COM o mix prometido (gravado + especialista) em TODAS as familias", () => {
+    const irmãos: [string, string][] = [
+      ["REVIEW_SCOPE_DUPLICATE_PATH", "REVIEW_SCOPE_"],
+      ["SPT_V3_TRACEABILITY_MISSING", "SPT_V3_"],
+      ["REVIEW_SNAPSHOT_OUTSIDE_WORKSPACE", "REVIEW_SNAPSHOT_"],
+      ["MEETING_LOCK_TIMEOUT", "MEETING_"],
+    ];
+    for (const [irmão, familia] of irmãos) {
+      const enc = rejectForwardings(irmão);
+      expect(enc.length, `familia ${familia}`).toBeGreaterThanOrEqual(2);
+      expect(enc.some((e) => ["memoria", "napkin", "plaquinha", "spg"].includes(e.tipo)), `${familia} tem fonte gravada`).toBe(true);
+      expect(enc.some((e) => ["oraculo", "mentor"].includes(e.tipo)), `${familia} tem especialista`).toBe(true);
+    }
   });
 
   it("code fora do mapa devolve [] (nenhuma entrada inventada)", () => {
@@ -64,12 +74,11 @@ describe("ISSUE-LOCAL-0067 — gancho no classificador unico do MCP", () => {
     expect(fontes!.length).toBeGreaterThanOrEqual(2);
   });
 
-  it("C-04: payload de code sem entrada fica byte-igual (mesma referencia, campo ausente — nunca null nem [])", () => {
+  it("C-04: payload de code sem entrada fica byte-igual (mesma REFERENCIA de objeto, campo ausente — nunca null nem [])", () => {
     const payload = classifyToolError(new Error("SENSITIVE-like token vazou no texto"), undefined);
-    const antes = { ...payload };
     const depois = withRejectForwardings(payload);
     expect(Object.keys(depois)).not.toContain("fontes_de_solucao");
-    expect(depois).toStrictEqual(antes);
+    expect(depois).toBe(payload);
   });
 
   it("wrapper puro: payload com entrada ganha o campo sem alterar code/next_required_action", () => {
