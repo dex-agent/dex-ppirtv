@@ -1,3 +1,14 @@
+## Reavaliação 2026-12-18 — ISSUE-LOCAL-0058: required check da main
+
+> Delta sobre `7006d47`. TOCA `.github/workflows/ci.yml` (job agregado).
+> Sem código de produto.
+
+| Superfície | Delta observado | Evidência |
+|---|---|---|
+| Cura A | job `check-matrix` (name preservado) + agregado `check` com `needs`, sem `if` | parse Node: jobs/needs/name |
+| Proteção | NÃO tocada (contexts [check] lidos de saída gh api gravada) | protecao-main-0058.json |
+| Prova | PR da própria cura: check em success + `gh pr checks --required` + merge sem `--admin` | A-03 |
+
 ## Reavaliação 2026-12-18 — emenda pós-revisor-13 da ISSUE-LOCAL-0068
 
 > Delta sobre `d821a7e`. TOCA `src/` (fiscal-blockers + error-envelope +

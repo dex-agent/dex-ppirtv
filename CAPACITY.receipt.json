@@ -1,4 +1,13 @@
 {
+ "reavaliacao_issue0058_required_check_261218": {
+  "date": "2026-12-18",
+  "scope": [
+   ".github/workflows/ci.yml",
+   "CAPACITY.md",
+   "CAPACITY.receipt.json"
+  ],
+  "delta": "ISSUE-LOCAL-0058 (GO do dono 261218 — linha 1 destravadora de merge normal): cura A puramente no repo — job de matrix renomeado para id check-matrix com name check (${{ matrix.os }}) PRESERVADO (contexts atuais inalterados) + job agregado id/name check com needs [check-matrix] SEM if:always (falha de need falha o agregado, C-08) que publica o status context literal check exigido pela protecao (contexts [check], strict, app_id 15368 — saida gh api gravada em .agents/receipts/repertorio-spt/protecao-main-0058.json). YAML parseado em Node (jobs + needs + name conferidos). A protecao NAO e tocada (cura B por PUT fora de escopo). Prova: PR da propria cura (workflows de pull_request rodam do head do PR) — check agregado em success + gh pr checks --required lista check + merge SEM --admin."
+ },
  "reavaliacao_issue0068_emenda_pos_revisor13_261218": {
   "date": "2026-12-18",
   "scope": [
