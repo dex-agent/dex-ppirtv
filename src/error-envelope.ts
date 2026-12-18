@@ -7,7 +7,7 @@
 // numeros do estado, sequencia literal com args do schema vivo, sem campos
 // vazios). Unica dependencia: lang-utils (folha, sem runtime deps) para a
 // constante EVIDENCE_REQUIREMENT_EXPECTED (ISSUE-LOCAL-0065).
-import { EVIDENCE_REQUIREMENT_EXPECTED, VERDICT_REQUIREMENT_EXPECTED, REVIEW_COHERENCE_EXPECTED, FLOW_SOURCE_EXPECTED_PREFIX } from "./lang-utils.js";
+import { EVIDENCE_REQUIREMENT_EXPECTED, VERDICT_REQUIREMENT_EXPECTED, REVIEW_COHERENCE_EXPECTED, FLOW_SOURCE_EXPECTED_PREFIX, BLOCKED_HELP_HINT } from "./lang-utils.js";
 
 export type EnvelopeStep = {
   order: number;
@@ -100,6 +100,14 @@ function parseNumberAfter(message: string, key: string): number | null {
  */
 export function fiscalBlockedAction(message: string, flowId = "<flow_id>"): NextRequiredAction {
   const baseArgs = { flow_id: flowId };
+  // ISSUE-LOCAL-0068: quando a MENSAGEM carrega regress_count > 0, o executor
+  // ja derrubou 2+ vezes no mesmo ponto — o next_required_action ganha
+  // help_hint com as fontes de solucao (oraculo do eixo + memoria da casa).
+  // Sem regresso: campo ausente (payload byte-igual ao de antes da 0068).
+  const regressCount = parseNumberAfter(message, "regress_count");
+  const helpHint = typeof regressCount === "number" && regressCount > 0
+    ? { help_hint: BLOCKED_HELP_HINT.map((h) => ({ tipo: h.tipo, referencia: h.referencia })) }
+    : {};
   // Rota terminal do teto de regressos (decisao do dono 2026-11-02, opcao b):
   // positivo e impossivel com locked_by_limit — encerrar com ressalva,
   // arquivar preservando blockers e abrir flow novo. Reusada nos compostos.
@@ -231,6 +239,9 @@ export function fiscalBlockedAction(message: string, flowId = "<flow_id>"): Next
       while (steps.at(-1)?.tool === "goal_verdict") steps.pop();
       steps.push(...terminalReservationTail(steps.length));
       return {
+    ...helpHint,
+      ...helpHint,
+        ...helpHint,
         type: "attach_structural_review_before_meetings",
         tool: "evidence_add",
         reason:
@@ -240,6 +251,8 @@ export function fiscalBlockedAction(message: string, flowId = "<flow_id>"): Next
       };
     }
     return {
+    ...helpHint,
+      ...helpHint,
       type: "attach_structural_review_before_meetings",
       tool: "evidence_add",
       reason:
@@ -252,6 +265,8 @@ export function fiscalBlockedAction(message: string, flowId = "<flow_id>"): Next
     const attemptCount = parseNumberAfter(message, "attempt_count");
     const meetings = parseNumberAfter(message, "meetings");
     return {
+    ...helpHint,
+      ...helpHint,
       type: "run_cooperation_cycle_before_positive_verdict",
       tool: "goal_meeting_open",
       reason: `risco recorrente exige mais uma rodada antes do veredito positivo (attempt_count=${attemptCount ?? "?"}, meetings=${meetings ?? "?"}); legacy alias: attempt_regress_count`,
@@ -270,6 +285,8 @@ export function fiscalBlockedAction(message: string, flowId = "<flow_id>"): Next
     // prescrever repetir goal_verdict — a saida provada e encerrar com
     // ressalva, arquivar preservando blockers e abrir flow novo.
     return {
+    ...helpHint,
+      ...helpHint,
       type: "stop_regressing_and_fix_work",
       tool: "flow_archive",
       reason: `limite de regressoes atingido (regress_count=${regressCount ?? "?"}, max=${max ?? "?"}); legacy alias: attempt_regress_count — este flow e terminal por desenho: registre veredito nao-positivo com a ressalva, arquive com reason (blockers preservados) e abra um flow novo com o aprendizado`,
@@ -278,6 +295,8 @@ export function fiscalBlockedAction(message: string, flowId = "<flow_id>"): Next
   }
   if (/required_cooperation/i.test(message) && !/required_cooperation=(?:;|$|\s)/i.test(message)) {
     return {
+    ...helpHint,
+      ...helpHint,
       type: "register_required_cooperation",
       tool: "goal_meeting_open",
       reason:
@@ -287,6 +306,7 @@ export function fiscalBlockedAction(message: string, flowId = "<flow_id>"): Next
     };
   }
   return {
+    ...helpHint,
     type: "inspect_fiscal_blockers_full",
     tool: "goal_status",
     reason: "blocker fiscal sem rota especifica — inspecione o diagnostico completo",

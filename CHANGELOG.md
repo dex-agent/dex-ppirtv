@@ -8,6 +8,22 @@ escopo, evidencias e lacunas quando existirem.
 
 ## [Unreleased] - 2026-07-28
 
+- **Blocked encaminha oráculo/mentor: help_hint no next_required_action + linha TRAVOU no spt-kit (2026-12-18, ISSUE-LOCAL-0068)**:
+  quando a mensagem fiscal carrega `regress_count > 0` (o executor já derrubou
+  2+ no mesmo ponto), o `next_required_action` de `PPIRTV_FISCAL_BLOCKED` e o
+  de `memory_required_but_empty` ganham `help_hint` com ≥2 encaminhamentos
+  (oráculo do eixo + memória da casa), texto da constante-fonte única
+  `BLOCKED_HELP_HINT` em `lang-utils` com a palavra do dono 18/12 ("TRAVOU?
+  ... chame o oráculo do eixo ou mentor-documental; perguntas discriminantes
+  fixadas antes de consultar"). Sem regresso: campo ausente (byte-igual).
+  `spt-kit/MOLDE.md` ganha a linha TRAVOU no header e `GUIA.md` a seção
+  "Travou?" — critério 2 da ficha (`rg travou MOLDE.md` ≥1 hit). Caso real:
+  flow 5249_0001 do registry, ~1h de retries até o oráculo-clean-code
+  resolver na 1a consulta. RED 3 falhas + caracterizações verdes; mutação
+  paga; focais 55/55 em 6 suítes; audit strict 0; check integral exit 0.
+  Vínculos: 0067 (reject tipado), 0066 (expected) — a classe
+  "erro-que-ensina" agora cobre reject, expected E estado blocked.
+
 - **Expected por mecanismo real para toda key de gate; provided_ignored visível (2026-12-13, ISSUE-LOCAL-0066)**:
   o fallback genérico do envelope ("forneca X no provided desta fase") ensinava
   mecanismo impossível para keys fora do mapa — sob GOAL oficial o provided é

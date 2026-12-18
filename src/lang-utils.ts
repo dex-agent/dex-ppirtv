@@ -94,3 +94,23 @@ export const REVIEW_COHERENCE_EXPECTED =
 // valida e devolve, nao grava campos do flow).
 export const FLOW_SOURCE_EXPECTED_PREFIX =
   "requisito de source flow: satisfaz com o valor do tipo contratado no flow OU com o provided do mesmo tipo entregue no gate_check/goal_advance (ou update_flow_facts); spt_validate so valida e devolve, nao grava campos do flow";
+
+// ISSUE-LOCAL-0068: help_hint do next_required_action quando o flow travou —
+// a palavra do dono 18/12: "se tu ta executando o SPT, se tu ta atrapalhado,
+// chama ajuda do oraculo, chama o oraculo em code ou um outro oraculo ou um
+// mentor" + "perguntas discriminantes fixadas antes de consultar" (evita
+// viés de confirmação). Caso real: flow 5249_0001 do registry, ~1h de
+// retries mecânicos até o oraculo-clean-code resolver na 1a consulta.
+export const BLOCKED_HELP_HINT = [
+  {
+    tipo: "oraculo",
+    referencia:
+      "TRAVOU? 2+ recusas no mesmo ponto ou loop de retry: PARE e chame o oraculo do eixo — $oraculo-clean-code (codigo), $oraculo-refatoracao (refatoracao), $oraculo-legado (legado); fixe as perguntas discriminantes ANTES de consultar"
+  },
+  {
+    tipo: "memoria",
+    referencia:
+      "a memoria da casa ja pode ter o destravamento: .agents/GATILHOS-VIVOS.md (coreografia da cerimonia: CPs -> gold -> mining -> goal_status antes do verdict) e .agents/napkin.md (casos-irmaos); mentor-documental-<assunto> quando a duvida for de dominio"
+  }
+] as const;
+

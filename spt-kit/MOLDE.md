@@ -1,5 +1,11 @@
 # MOLDE SPT v3 — preencher, nunca interpretar
 
+TRAVOU (2+ recusas no mesmo ponto, gate sem rota de cura, loop de retry):
+PARE e chame o oraculo do eixo (`$oraculo-clean-code` para codigo,
+`$oraculo-refatoracao` para refatoracao, `$oraculo-legado` para legado) ou o
+`mentor-documental-<assunto>` — perguntas discriminantes fixadas ANTES de
+consultar (ISSUE-LOCAL-0068; palavra do dono 2026-12-18).
+
 Regras: `RULES.md` (R1-R09). Ordem e gate: `GUIA.md`. Copie o BLOCO YAML abaixo
 (da primeira linha `---` ate a ultima linha `---`) para
 `<workspace>\.agents\PLAN-TASKS\YYYY-MM-DD-<slug>.md` — este header de prosa

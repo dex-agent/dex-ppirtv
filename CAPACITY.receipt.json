@@ -1,4 +1,19 @@
 {
+ "reavaliacao_issue0068_blocked_encaminha_oraculo_261218": {
+  "date": "2026-12-18",
+  "scope": [
+   "src/lang-utils.ts",
+   "src/error-envelope.ts",
+   "src/server.ts",
+   "tests/blocked-help-hint-0068.test.ts",
+   "spt-kit/MOLDE.md",
+   "spt-kit/GUIA.md",
+   "CHANGELOG.md",
+   "CAPACITY.md",
+   "CAPACITY.receipt.json"
+  ],
+  "delta": "ISSUE-LOCAL-0068 (P1 aberta pela bancada registry com o caso real flow 5249_0001: ~1h de retries ate o dono mandar chamar o oraculo-clean-code; GO do dono 261218 via ordem 'envie para o desenhista primeiro'; INICIAR-ESPECIFICAR + desenhista + execucao na thread): next_required_action com regress_count > 0 (sinal JA chega pela mensagem — parseNumberAfter l.267) ganha help_hint com >=2 encaminhamentos (oraculo do eixo + memoria da casa) da constante-fonte unica BLOCKED_HELP_HINT em lang-utils (padrao 0065/0066) com a palavra do dono 18/12 (perguntas discriminantes fixadas antes de consultar); memoryRequiredErrorAction carrega sempre (o caso dele e loop); sem regresso = campo ausente (byte-igual, padrao 0067). MOLDE.md ganha a linha TRAVOU no header e GUIA.md a secao Travou (criterio 2 da ficha). Motor flow-engine.ts INTOCADO. TDD: RED 3 falhas reais (2 caracterizacoes verdes: byte-igual e campos mecanicos intactos) + mutacao paga (disparo desligado = RED 1 failed; restaurado = GREEN 5/5) + focais 55/55 em 6 suites + audit-error-envelope --strict exit 0. Capacidade: help_hint (encaminhamento no estado blocked) — completa a classe erro-que-ensina: reject (0067) + expected (0066) + estado blocked (0068)."
+ },
  "reavaliacao_issue0066_emenda_pos_revisor5_261213": {
   "date": "2026-12-13",
   "scope": [

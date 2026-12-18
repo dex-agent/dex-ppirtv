@@ -20,6 +20,17 @@ node scripts/validate-spt.mjs --workspace <workspace> --spt-path <seu-spt.md>
 ```
 Verde = `achados=0` + `valid=true`. Vermelho = corrija o campo apontado e rode de novo.
 
+## Travou? (ISSUE-LOCAL-0068)
+
+TRAVOU (2+ recusas no mesmo ponto, gate sem rota de cura, loop de retry):
+PARE e chame o oraculo do eixo (`$oraculo-clean-code` codigo,
+`$oraculo-refatoracao` refatoracao, `$oraculo-legado` legado) ou
+`mentor-documental-<assunto>`; fixe as perguntas discriminantes ANTES de
+consultar. Rotas de apoio: `.agents/GATILHOS-VIVOS.md` (coreografia da
+cerimonia), `.agents/napkin.md` (casos-irmaos) e `agent-recall-total`
+(arqueologia profunda). O `next_required_action` com `regress_count > 0`
+carrega `help_hint` com essas fontes (a partir da 0068).
+
 ## Ajuda viva (tríade documental)
 ```
 node spt-kit/preflight.mjs --help     # flags e uso

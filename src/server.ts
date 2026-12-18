@@ -46,6 +46,7 @@ import { inspectRuntimeLayoutReadOnly } from "./mcp/runtime-layout.js";
 import { unwrapClientValueWrappersDeep } from "./input-unwrap.js";
 import { reviewObservedResultIssues, unwrapReviewValueWrappers } from "./review-input.js";
 import { withRejectForwardings } from "./reject-forwarding.js";
+import { BLOCKED_HELP_HINT } from "./lang-utils.js";
 
 const ANY_PHASES = [...PHASES, ...COMPACT_PHASES] as const;
 
@@ -1432,6 +1433,9 @@ export function memoryRequiredErrorAction(flowId: string) {
   return {
     type: "run_memory_mining",
     tool: "mm_memory_mining",
+    // ISSUE-LOCAL-0068: o blocker de memoria em loop e um dos travamentos
+    // reais do caso do registry — o action ganha as fontes de solucao.
+    help_hint: BLOCKED_HELP_HINT.map((h) => ({ tipo: h.tipo, referencia: h.referencia })),
     reason: "memory_required_but_empty exige deposito de aprendizado (evidence_attach.gold_mining) antes do mm_memory_mining canonico e novo goal_verdict positivo",
     required_tool_sequence: [
       miningDepositStep(flowId),

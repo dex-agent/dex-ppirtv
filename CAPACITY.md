@@ -1,3 +1,17 @@
+## Reavaliação 2026-12-18 — ISSUE-LOCAL-0068: blocked encaminha oráculo
+
+> Delta sobre `c385b2b`. TOCA `src/` (lang-utils + error-envelope + server) e
+> `tests/` (+1 suíte) e `spt-kit/` (MOLDE + GUIA). Motor INTOCADO.
+
+| Superfície | Delta observado | Evidência |
+|---|---|---|
+| Fonte única | `BLOCKED_HELP_HINT` em `lang-utils` (palavra do dono 18/12: oráculo do eixo + perguntas discriminantes) | tests/blocked-help-hint-0068.test.ts 5/5 (RED 3 falhas antes) |
+| Disparo | `regress_count > 0` JÁ chega pela mensagem (parseNumberAfter l.267) — sem estender assinatura | C-03/C-04: com regresso carrega; sem = byte-igual |
+| memoryRequired | carrega sempre (o caso real dele é loop de mining) | C-06 |
+| spt-kit | MOLDE linha TRAVOU (critério 2: rg ≥1 hit com nomes) + GUIA seção "Travou?" | rg MOLDE.md:3 |
+| Vigília | mutação (disparo desligado) → RED 1 failed; restaurado → GREEN | mutacao-0068-*.txt |
+| Suíte | focais 55/55 em 6 suítes; audit strict 0 | focais-0068.txt |
+
 ## Reavaliação 2026-12-13 — emenda pós-revisor-5 da ISSUE-LOCAL-0066
 
 > Delta sobre `77c57f8`. TOCA `src/` (mesmos 3 módulos) e `tests/` (a mesma
