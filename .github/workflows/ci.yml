@@ -21,7 +21,8 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  check:
+  check-matrix:
+    name: check (${{ matrix.os }})
     # Matrix windows+ubuntu (ISSUE-LOCAL-0014, corte E): os 3 ex-Windows-bound
     # rodam em qualquer plataforma — o case-equivalent L1 ganhou gêmeo
     # LEMBRANCA.md no setup (FS case-sensitive), o living-architecture lê
@@ -54,3 +55,16 @@ jobs:
       # e a forma/aritmética do par CAPACITY versionado no checkout.
       - run: node scripts/audit-canonical-sync.mjs --local-only
       - run: node scripts/check-capacity.mjs
+
+  # ISSUE-LOCAL-0058: job agregado que publica o status context literal
+  # `check` exigido pela proteção da main (required_status_checks contexts
+  # ["check"], app_id 15368) — o job de matrix acima publica
+  # `check (windows-latest)` / `check (ubuntu-latest)` e nenhum merge normal
+  # satisfazia a política (PR #59 entrou com --admin). SEM `if: always()`:
+  # falha de qualquer need falha o agregado (C-08 do Trilho 0058).
+  check:
+    name: check
+    needs: [check-matrix]
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "required check agregado satisfeito pelos jobs de matrix"
