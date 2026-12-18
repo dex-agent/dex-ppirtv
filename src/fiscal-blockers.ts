@@ -38,7 +38,7 @@ import type {
 import { FISCAL_CONFIG, graphifyRecallConfigured } from "./config.js";
 import { goalStartTaughtArgs } from "./error-envelope.js";
 import { profileFor } from "./phase-profile.js";
-import { stringArray, unique, truthy } from "./lang-utils.js";
+import { stringArray, unique, truthy, BLOCKED_HELP_HINT } from "./lang-utils.js";
 
 export type RecallVisualStatus = NonNullable<PresentationEnvelope["display"]["librarian"]>;
 
@@ -515,6 +515,12 @@ export function nextRequiredActionFor(
   regressLimitReached: boolean,
   loopMonitor: LoopMonitor | null
 ): Record<string, unknown> | null {
+  // ISSUE-LOCAL-0068 (emenda pos-revisor-13 P1): o next_required_action do
+  // goal_status em blocked tambem encaminha — regressCount > 0 (o sinal JA
+  // chega aqui) espalha help_hint com as fontes de solucao.
+  const helpHint = regressCount > 0
+    ? { help_hint: BLOCKED_HELP_HINT.map((h) => ({ tipo: h.tipo, referencia: h.referencia })) }
+    : {};
   if (blockers.length === 0) {
     return null;
   }
@@ -524,6 +530,7 @@ export function nextRequiredActionFor(
   }
   if (blockers.includes("verdict") && officialGoalNeedsCanonicalVerdict(flow)) {
     return {
+      ...helpHint,
       type: "goal_verdict_required",
       tool: "goal_verdict",
       reason: "validacao exige veredito canonico registrado por goal_verdict antes de completar GOAL oficial",
@@ -557,6 +564,7 @@ export function nextRequiredActionFor(
     // abrir flow novo carregando o aprendizado. Nunca prescrever repetir
     // goal_verdict aqui (contradizia can_retry_verdict=false).
     return {
+      ...helpHint,
       type: "close_flow_with_reservation",
       tool: "flow_archive",
       reason: "limite de regressos fiscal atingido: este flow e terminal por desenho; registre veredito nao-positivo documentando a ressalva, arquive preservando os blockers e abra um flow novo com o aprendizado",
@@ -604,6 +612,7 @@ export function nextRequiredActionFor(
     const missingForVerdict = stringArray(cooperationDiagnostics.missing_for_verdict);
     if (eligibleMeetingIds.length > 0 && missingForVerdict.includes("meeting_id")) {
       return {
+        ...helpHint,
         type: "provide_meeting_id_for_verdict",
         tool: "goal_verdict",
         reason: "required_cooperation ja tem reuniao elegivel; repetir goal_verdict informando meeting_id",
@@ -635,6 +644,7 @@ export function nextRequiredActionFor(
     }
     if (blockers.includes("required_cooperation") && openMeeting) {
       return {
+        ...helpHint,
         type: "close_existing_meeting",
         tool: "goal_meeting_close",
         reason: "required_cooperation ja tem reuniao aberta; nao abra outra, registre turno material e feche com satisfies_blockers",
@@ -651,6 +661,7 @@ export function nextRequiredActionFor(
       };
     }
     return {
+      ...helpHint,
       type: "open_meeting",
       tool: "goal_meeting_open",
       reason: blockers.includes("required_cooperation")
@@ -668,6 +679,7 @@ export function nextRequiredActionFor(
   }
   if (blockers.includes("review_required")) {
     return {
+      ...helpHint,
       type: "attach_review",
       tool: "evidence_add",
       reason: "review_required exige review_artifact_path, review_findings ou evidencia de revisao",
@@ -681,6 +693,7 @@ export function nextRequiredActionFor(
   }
   if (blockers.includes("memory_required_but_empty")) {
     return {
+      ...helpHint,
       type: "run_memory_mining",
       tool: "mm_memory_mining",
       reason: "memory_required_but_empty exige garimpo/classificacao de memoria antes de veredito positivo",

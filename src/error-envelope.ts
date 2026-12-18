@@ -98,6 +98,16 @@ function parseNumberAfter(message: string, key: string): number | null {
  * e termina com a rota fallback goal_status detail=full apenas quando nada
  * mais ensina. Substitui a rota circular `resolve_fiscal_blockers -> goal_status`.
  */
+// ISSUE-LOCAL-0068 (emenda pos-revisor-13): helper puro — o spread de
+// help_hint quando a MENSAGEM carrega regress_count > 0 (reusado pelo server
+// nos ramos que montam next_required_action proprio).
+export function helpHintFromMessage(message: string): Record<string, unknown> {
+  const regressCount = parseNumberAfter(message, "regress_count");
+  return typeof regressCount === "number" && regressCount > 0
+    ? { help_hint: BLOCKED_HELP_HINT.map((h) => ({ tipo: h.tipo, referencia: h.referencia })) }
+    : {};
+}
+
 export function fiscalBlockedAction(message: string, flowId = "<flow_id>"): NextRequiredAction {
   const baseArgs = { flow_id: flowId };
   // ISSUE-LOCAL-0068: quando a MENSAGEM carrega regress_count > 0, o executor
@@ -240,8 +250,6 @@ export function fiscalBlockedAction(message: string, flowId = "<flow_id>"): Next
       steps.push(...terminalReservationTail(steps.length));
       return {
     ...helpHint,
-      ...helpHint,
-        ...helpHint,
         type: "attach_structural_review_before_meetings",
         tool: "evidence_add",
         reason:
@@ -252,7 +260,6 @@ export function fiscalBlockedAction(message: string, flowId = "<flow_id>"): Next
     }
     return {
     ...helpHint,
-      ...helpHint,
       type: "attach_structural_review_before_meetings",
       tool: "evidence_add",
       reason:
@@ -266,7 +273,6 @@ export function fiscalBlockedAction(message: string, flowId = "<flow_id>"): Next
     const meetings = parseNumberAfter(message, "meetings");
     return {
     ...helpHint,
-      ...helpHint,
       type: "run_cooperation_cycle_before_positive_verdict",
       tool: "goal_meeting_open",
       reason: `risco recorrente exige mais uma rodada antes do veredito positivo (attempt_count=${attemptCount ?? "?"}, meetings=${meetings ?? "?"}); legacy alias: attempt_regress_count`,
@@ -286,7 +292,6 @@ export function fiscalBlockedAction(message: string, flowId = "<flow_id>"): Next
     // ressalva, arquivar preservando blockers e abrir flow novo.
     return {
     ...helpHint,
-      ...helpHint,
       type: "stop_regressing_and_fix_work",
       tool: "flow_archive",
       reason: `limite de regressoes atingido (regress_count=${regressCount ?? "?"}, max=${max ?? "?"}); legacy alias: attempt_regress_count — este flow e terminal por desenho: registre veredito nao-positivo com a ressalva, arquive com reason (blockers preservados) e abra um flow novo com o aprendizado`,
@@ -296,7 +301,6 @@ export function fiscalBlockedAction(message: string, flowId = "<flow_id>"): Next
   if (/required_cooperation/i.test(message) && !/required_cooperation=(?:;|$|\s)/i.test(message)) {
     return {
     ...helpHint,
-      ...helpHint,
       type: "register_required_cooperation",
       tool: "goal_meeting_open",
       reason:

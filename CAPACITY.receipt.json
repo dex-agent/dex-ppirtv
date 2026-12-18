@@ -1,4 +1,17 @@
 {
+ "reavaliacao_issue0068_emenda_pos_revisor13_261218": {
+  "date": "2026-12-18",
+  "scope": [
+   "src/error-envelope.ts",
+   "src/fiscal-blockers.ts",
+   "src/server.ts",
+   "tests/blocked-help-hint-0068.test.ts",
+   "SCHEMA/dex.spt.v3.schm.md",
+   "CAPACITY.md",
+   "CAPACITY.receipt.json"
+  ],
+  "delta": "Emenda pos-revisor-13 (REPROVAR com P1 legitimo — a cura v1 nao alcancava o caminho do caso real): P1 — o next_required_action do goal_status em blocked nasce em nextRequiredActionFor (fiscal-blockers.ts:509) que JA recebia regressCount; agora regressCount > 0 espalha help_hint (BLOCKED_HELP_HINT) em TODOS os ramos — o caminho do flow 5249_0001 (attach_review) coberto. P2 — ramo provide_meeting_id_for_verdict (server.ts) ganha helpHintFromMessage(message) com o sinal da propria mensagem; memoryRequiredErrorAction volta ao disparo por sinal (1a ocorrencia sem hint = byte-igual REQ-03; o loop vem pelo caminho fiscal). P2 — sha do MOLDE no registro do SCHEMA atualizado para 47f3d73c com rev 9 + supersessao (preflight --checksum exit 0). P3 — spreads duplicados dedup (12->6). Testes: 6/6 (2 novos: P1 goal_status com/sem regresso; C-06 redesign), focais 82/82 em 7 suites, audit strict 0, check integral env limpo."
+ },
  "reavaliacao_issue0068_blocked_encaminha_oraculo_261218": {
   "date": "2026-12-18",
   "scope": [

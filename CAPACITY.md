@@ -1,3 +1,15 @@
+## Reavaliação 2026-12-18 — emenda pós-revisor-13 da ISSUE-LOCAL-0068
+
+> Delta sobre `d821a7e`. TOCA `src/` (fiscal-blockers + error-envelope +
+> server) e `tests/` (2 its novos) e `SCHEMA/` (sha do MOLDE rev 9).
+
+| Superfície | Delta observado | Evidência |
+|---|---|---|
+| P1 corrigido | `nextRequiredActionFor` (fiscal-blockers:509) espalha help_hint quando `regressCount > 0` — o caminho do goal_status blocked (caso real 5249_0001) | its P1 (com/sem regresso) |
+| P2 corrigido | ramo `provide_meeting_id_for_verdict` com `helpHintFromMessage`; memoryRequired volta ao sinal (1ª ocorrência byte-igual) | it C-06 redesign |
+| P2 sha MOLDE | registro rev 9 + supersessão; `--checksum` exit 0 | preflight |
+| Vigília | mutação da v1 paga; focais 82/82 em 7 suítes | focais-0068-emenda.txt |
+
 ## Reavaliação 2026-12-18 — ISSUE-LOCAL-0068: blocked encaminha oráculo
 
 > Delta sobre `c385b2b`. TOCA `src/` (lang-utils + error-envelope + server) e

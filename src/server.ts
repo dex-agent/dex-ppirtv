@@ -47,6 +47,7 @@ import { unwrapClientValueWrappersDeep } from "./input-unwrap.js";
 import { reviewObservedResultIssues, unwrapReviewValueWrappers } from "./review-input.js";
 import { withRejectForwardings } from "./reject-forwarding.js";
 import { BLOCKED_HELP_HINT } from "./lang-utils.js";
+import { helpHintFromMessage } from "./error-envelope.js";
 
 const ANY_PHASES = [...PHASES, ...COMPACT_PHASES] as const;
 
@@ -1295,6 +1296,7 @@ function classifyToolErrorPayload(error: unknown, errorContext?: ToolErrorContex
         code: "PPIRTV_FISCAL_BLOCKED",
         recoverable: true,
         next_required_action: {
+          ...helpHintFromMessage(message),
           type: "provide_meeting_id_for_verdict",
           tool: "goal_verdict",
           eligible_meeting_ids: parsePipeListFromError(message, "eligible_meeting_ids"),
@@ -1433,9 +1435,9 @@ export function memoryRequiredErrorAction(flowId: string) {
   return {
     type: "run_memory_mining",
     tool: "mm_memory_mining",
-    // ISSUE-LOCAL-0068: o blocker de memoria em loop e um dos travamentos
-    // reais do caso do registry — o action ganha as fontes de solucao.
-    help_hint: BLOCKED_HELP_HINT.map((h) => ({ tipo: h.tipo, referencia: h.referencia })),
+    // ISSUE-LOCAL-0068 (emenda pos-revisor-13 P2): memoria em LOOP e travamento
+    // real; 1a ocorrencia nao (ruido). O hint corre pelo fiscalBlockedAction
+    // quando ha regresso na mensagem fiscal.
     reason: "memory_required_but_empty exige deposito de aprendizado (evidence_attach.gold_mining) antes do mm_memory_mining canonico e novo goal_verdict positivo",
     required_tool_sequence: [
       miningDepositStep(flowId),

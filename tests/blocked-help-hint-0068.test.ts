@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { fiscalBlockedAction } from "../src/error-envelope.js";
+import { nextRequiredActionFor } from "../src/fiscal-blockers.js";
 import { memoryRequiredErrorAction } from "../src/server.js";
 
 // ISSUE-LOCAL-0068 (registry, flow_20261218193419653_5249_0001): flow travado
@@ -15,6 +16,17 @@ import { memoryRequiredErrorAction } from "../src/server.js";
 // Sem disparo: payload byte-igual (campo ausente — padrao 0067 provado).
 
 const MSG_REGRESS = "PPIRTV_FISCAL_BLOCKED: review_required; attempt_count=2, regress_count=2, max=3, meetings=0; required_cooperation=";
+
+function flowFake() {
+  return {
+    flow_id: "flow_teste_0068",
+    changed_files: ["src/um.ts"],
+    scope: { in: ["src/um.ts"], out: [] },
+    goal_binding: null,
+    verdicts: [],
+    history: []
+  } as never;
+}
 const MSG_PRIMEIRA = "PPIRTV_FISCAL_BLOCKED: review_required; attempt_count=0, regress_count=0, max=3, meetings=0; required_cooperation=";
 
 describe("ISSUE-LOCAL-0068 — help_hint no next_required_action do blocked fiscal", () => {
@@ -39,10 +51,23 @@ describe("ISSUE-LOCAL-0068 — help_hint no next_required_action do blocked fisc
     expect(junto.toLowerCase()).toContain("discriminantes");
   });
 
-  it("C-06: memoryRequiredErrorAction tambem carrega help_hint (o caso real dele e loop de mining)", () => {
-    const action = memoryRequiredErrorAction("flow_teste_0068") as unknown as { help_hint?: { tipo: string }[] };
+  it("C-06 (emenda pos-revisor-13): memoryRequiredErrorAction puro fica SEM hint na 1a ocorrencia (ruido); o hint do loop vem pelo caminho fiscal (nextRequiredActionFor com regresso)", () => {
+    // 1a ocorrencia: byte-igual (a funcao nao tem sinal de regresso — e o REQ-03)
+    const primeira = memoryRequiredErrorAction("flow_teste_0068") as unknown as Record<string, unknown>;
+    expect(primeira).not.toHaveProperty("help_hint");
+    // o loop real (memory_required entre os blockers fiscais COM regresso) carrega:
+    const flow = flowFake();
+    const action = nextRequiredActionFor(flow, [], ["memory_required_but_empty"], null, 2, false, null) as unknown as { help_hint?: { tipo: string }[] };
     expect(Array.isArray(action.help_hint)).toBe(true);
     expect(action.help_hint!.length).toBeGreaterThanOrEqual(2);
+  });
+
+  it("P1 (emenda pos-revisor-13): o next_required_action do goal_status com regresso carrega help_hint — o caminho do caso real 5249_0001", () => {
+    const flow = flowFake();
+    const com = nextRequiredActionFor(flow, [], ["review_required"], null, 2, false, null) as unknown as Record<string, unknown>;
+    const sem = nextRequiredActionFor(flow, [], ["review_required"], null, 0, false, null) as unknown as Record<string, unknown>;
+    expect(com.help_hint).toBeTruthy();
+    expect(sem).not.toHaveProperty("help_hint");
   });
 
   it("C-07: campos mecanicos intactos (type/tool/reason nao mudam com o hint)", () => {
