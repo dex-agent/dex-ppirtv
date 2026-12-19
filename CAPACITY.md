@@ -1,7 +1,20 @@
+## Reavaliação 2026-12-19 — EMENDA P1 da ISSUE-LOCAL-0058 (pós-revisor-5): `skipped` satisfaz required check
+
+> Delta sobre `28bba6b`. TOCA `.github/workflows/ci.yml` + `tests/`. Sem código de produto.
+
+| Superfície | Delta observado | Evidência |
+|---|---|---|
+| Falso verde | SEM `if`, need falho deixava o agregado **SKIPPED** — e `skipped` SATISFAZ required check (doc GitHub) | revisor-5: doc oficial citada; nenhum run vermelho pós-7553bb7 (nunca exercitado) |
+| Cura | `if: always()` + step `falhar quando a matrix não passa` (`needs['check-matrix'].result != 'success'` → `exit 1`) | ci.yml job `check` |
+| Vigia | `tests/issue-0058-agregado-skipped.test.ts` (3 its) — parseia a **árvore** YAML (regex crua casa comentário: ER-06) | RED 2F\|1P → GREEN 4/4 (+0014) |
+
 ## Reavaliação 2026-12-18 — ISSUE-LOCAL-0058: required check da main
 
 > Delta sobre `7006d47`. TOCA `.github/workflows/ci.yml` (job agregado).
 > Sem código de produto.
+> **NOTA 2026-12-19 (supersessão parcial)**: a linha "agregado `check` com
+> `needs`, sem `if`" abaixo está CORRIGIDA pela emenda P1 acima — sem `if`,
+> need falho = `skipped`, que SATISFAZ o required check (falso verde).
 
 | Superfície | Delta observado | Evidência |
 |---|---|---|

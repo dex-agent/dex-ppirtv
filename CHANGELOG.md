@@ -8,6 +8,20 @@ escopo, evidencias e lacunas quando existirem.
 
 ## [Unreleased] - 2026-07-28
 
+- **Emenda P1 do required check: `skipped` satisfaz a proteção — agregado ganha `if: always()` + falha explícita (2026-12-19, ISSUE-LOCAL-0058)**:
+  revisão retroativa independente (revisor-5) REPROVOU o `7553bb7`: sem
+  `if`, um need falho deixava o job agregado `check` **skipped**, e skipped
+  SATISFAZ o required check (documentação GitHub: success, skipped e neutral
+  contam) — falso verde na única barreira server-side; matrix vermelha
+  deixaria merge normal passar sem `--admin`. Cura: `if: always()` no
+  agregado + step que `exit 1` quando `needs['check-matrix'].result !=
+  'success'` (só `always()` com echo também seria falso verde). Vigia novo
+  `tests/issue-0058-agregado-skipped.test.ts` parseia a árvore YAML (regex
+  crua casa comentário — defeito medido no ER-06 do trilho): RED 2F|1P →
+  GREEN 4/4 com o vizinho 0014. Correções de papel: comentário do ci.yml
+  (C-08→C-06), nota de supersessão no CAPACITY da 0058, régua do projeto
+  descreve o agregado, memória local emendada.
+
 - **Blocked encaminha oráculo/mentor: help_hint no next_required_action + linha TRAVOU no spt-kit (2026-12-18, ISSUE-LOCAL-0068)**:
   quando a mensagem fiscal carrega `regress_count > 0` (o executor já derrubou
   2+ no mesmo ponto), o `next_required_action` de `PPIRTV_FISCAL_BLOCKED` e o

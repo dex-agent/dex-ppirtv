@@ -60,11 +60,20 @@ jobs:
   # `check` exigido pela proteção da main (required_status_checks contexts
   # ["check"], app_id 15368) — o job de matrix acima publica
   # `check (windows-latest)` / `check (ubuntu-latest)` e nenhum merge normal
-  # satisfazia a política (PR #59 entrou com --admin). SEM `if: always()`:
-  # falha de qualquer need falha o agregado (C-08 do Trilho 0058).
+  # satisfazia a política (PR #59 entrou com --admin).
+  # EMENDA pós-revisor-5 (P1, 2026-12-19): sem `if`, need falho deixaria este
+  # job SKIPPED — e skipped SATISFAZ required check (doc GitHub: success,
+  # skipped e neutral contam) = falso verde na única barreira server-side.
+  # Por isso `if: always()` + step que falha explicitamente quando a matrix
+  # não passa; só o always sem exit também seria falso verde (C-06 do
+  # Trilho 0058). Vigia: tests/issue-0058-agregado-skipped.test.ts.
   check:
     name: check
     needs: [check-matrix]
+    if: always()
     runs-on: ubuntu-latest
     steps:
+      - name: falhar quando a matrix não passa
+        if: needs['check-matrix'].result != 'success'
+        run: exit 1
       - run: echo "required check agregado satisfeito pelos jobs de matrix"

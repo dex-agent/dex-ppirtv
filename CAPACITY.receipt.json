@@ -1,4 +1,14 @@
 {
+ "reavaliacao_issue0058_emenda_p1_skipped_261219": {
+  "date": "2026-12-19",
+  "scope": [
+   ".github/workflows/ci.yml",
+   "tests/issue-0058-agregado-skipped.test.ts",
+   "CAPACITY.md",
+   "CAPACITY.receipt.json"
+  ],
+  "delta": "EMENDA P1 pos-revisor-5 retroativo (REPROVAR legitimo, 2026-12-19): SEM if, need falho deixava o job agregado check SKIPPED — e skipped SATISFAZ required check (doc GitHub: success, skipped e neutral contam) = falso verde na unica barreira server-side (a protecao nao exige reviews). A afirmacao 'falha de need falha o agregado' (C-08) estava ERRADA. Cura: if: always() no agregado + step 'falhar quando a matrix nao passa' (if: needs['check-matrix'].result != 'success'; run: exit 1) — so always com echo tambem seria falso verde (exit 0). Indice com colchetes e obrigatorio (hifen no id do job). Vigia NOVO tests/issue-0058-agregado-skipped.test.ts (3 its) parseia a ARVORE YAML — regex crua casa comentario (defeito medido no ER-06 do trilho, P2 do revisor). TDD: RED pago (2 failed | 1 passed) -> GREEN 4/4 com o vizinho issue-0014-matrix (exit real via PIPESTATUS). P3 pagos: comentario ci.yml corrigido (C-08->C-06), nota de supersessao no CAPACITY da 0058, docs/regua-projeto.md linha do CI descreve o agregado (superficie local gitignored por decisao ISSUE-LOCAL-0050, emendada no disco). Memoria local required-check-agregado emendada com [Memory History]. Nenhuma capability entra ou sai: 37 ids."
+ },
  "reavaliacao_issue0058_required_check_261218": {
   "date": "2026-12-18",
   "scope": [
