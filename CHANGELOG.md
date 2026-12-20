@@ -8,6 +8,18 @@ escopo, evidencias e lacunas quando existirem.
 
 ## [Unreleased] - 2026-07-28
 
+- **`AGENTS.md` sem grafo datado como vivo (R9) — ISSUE-LOCAL-0053, fechada como MITIGADA (2026-12-20)**:
+  a faixa gerada entre os marcadores `GRAPHIFY-LOCAL` passa a ter só a rota
+  de descoberta para `.agents/GRAPHIFY/INDEX.md`, com 4 anotações de
+  proveniência no INDEX (capturas históricas de 2026-07-29 e 2026-06-30);
+  par `PLAYBOOK.md` + `PLAYBOOK.index.json` regenerado. Sem código de produto.
+  Evidências: scan do padronizador sem linha R9 (antes 4); manifesto de 36 sha
+  dos diretórios datados igual ao disco; Trilho com 22/22 ERs; rito de 3
+  revisores + guardião; commit `c19eeabd` pela porta `fechar-git.ps1`; CI run
+  `50642859736` success. Lacuna: cura MITIGADA — o scanner do registry
+  regrava o bloco a cada rodada (ISSUE-LOCAL-0290 aberta no registry);
+  `AGENTS.md` e `.agents/` são gitignored (o clone não vê a fonte do sha que o
+  PLAYBOOK descreve — ISSUE-LOCAL-0056).
 - **Emenda P1 do required check: `skipped` satisfaz a proteção — agregado ganha `if: always()` + falha explícita (2026-12-19, ISSUE-LOCAL-0058)**:
   revisão retroativa independente (revisor-5) REPROVOU o `7553bb7`: sem
   `if`, um need falho deixava o job agregado `check` **skipped**, e skipped

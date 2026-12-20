@@ -1,3 +1,12 @@
+## Reavaliação 2026-12-20 — fechamento do bloco ISSUE-LOCAL-0053 (CHANGELOG + PLAYBOOK)
+
+> Delta sobre `b7ac12d`. TOCA só `CHANGELOG.md`, `PLAYBOOK.md` + `PLAYBOOK.index.json` (regenerados) e o par CAPACITY. Sem código de produto; a missão pousou em `c19eeabd`.
+
+| Superfície | Delta observado | Evidência |
+|---|---|---|
+| CHANGELOG | entrada datada do fechamento da 0053 (escopo, evidencias, lacunas) no topo do Unreleased | CHANGELOG.md l.11 |
+| PLAYBOOK | projeção regenerada das fontes vivas (napkin + ACTIVE) | generate-playbook.py --check = FRESCO |
+
 ## Reavaliação 2026-12-20 — resíduo da receita `manutencao-iterativa-com-evidencia` 1.0.5 (uso na ISSUE-LOCAL-0058)
 
 > Delta sobre `c19eeabd`. TOCA só `workflow/manutencao-iterativa-com-evidencia/WORKFLOW.md` + `CHANGELOG.md` da receita e o par CAPACITY. Sem código de produto; commit separado por ser outra missão (uma missão por commit).

@@ -9,6 +9,17 @@
   ],
   "delta": "Residuo do bloco 0058: a receita manutencao-iterativa-com-evidencia sobe para 1.0.5 (WORKFLOW.md +21/-2) e o CHANGELOG da receita ganha a entrada de 2026-12-18 e o backfill 1.0.4; nenhuma licao nova de metodo. Sem codigo de produto."
  },
+ "reavaliacao_fecho_0053_261220": {
+  "date": "2026-12-20",
+  "scope": [
+   "CHANGELOG.md",
+   "PLAYBOOK.md",
+   "PLAYBOOK.index.json",
+   "CAPACITY.md",
+   "CAPACITY.receipt.json"
+  ],
+  "delta": "Fechamento do bloco ISSUE-LOCAL-0053: entrada do CHANGELOG com escopo, evidencias e lacunas; par PLAYBOOK regenerado porque .agents/napkin.md e .agents/PLAN-TASKS/ACTIVE.md mudaram no fecho. Missao ja pousada em c19eeabd (CI run 50642859736 success). Sem codigo de produto."
+ },
  "reavaliacao_issue0053_grafos_current_261220": {
   "date": "2026-12-20",
   "scope": [
