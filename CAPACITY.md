@@ -1,3 +1,11 @@
+## Reavaliação 2026-12-20 — fechamento do bloco ISSUE-LOCAL-0053: tropeços do fecho no napkin
+
+> Delta sobre `673202d`. TOCA só `PLAYBOOK.md` + `PLAYBOOK.index.json` (regenerados; fonte `.agents/napkin.md`) e o par CAPACITY. Sem código de produto.
+
+| Superfície | Delta observado | Evidência |
+|---|---|---|
+| Napkin | 4 tropeços do fecho acrescentados ao runbook | .agents/napkin.md, seção de 2026-12-20 (fecho) |
+
 ## Reavaliação 2026-12-20 — fechamento do bloco ISSUE-LOCAL-0053 (CHANGELOG + PLAYBOOK)
 
 > Delta sobre `b7ac12d`. TOCA só `CHANGELOG.md`, `PLAYBOOK.md` + `PLAYBOOK.index.json` (regenerados) e o par CAPACITY. Sem código de produto; a missão pousou em `c19eeabd`.
