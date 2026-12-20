@@ -1,3 +1,13 @@
+## Reavaliação 2026-12-20 — ISSUE-LOCAL-0053: `AGENTS.md` sem grafo datado como vivo (R9)
+
+> Delta sobre `84a795d`. TOCA só `PLAYBOOK.md` + `PLAYBOOK.index.json` (regenerados) e o par CAPACITY. Sem código de produto; nenhum arquivo de `src/`, `tests/`, `scripts/` nem `package*`.
+
+| Superfície | Delta observado | Evidência |
+|---|---|---|
+| Dor (R9) | bloco `GRAPHIFY-LOCAL` do `AGENTS.md` listava 4 grafos datados com `Status: ativo` | scan do padronizador: `R9 grafo-datado — 4 referencia(s)` |
+| Cura | faixa entre os marcadores vira só a rota para `.agents/GRAPHIFY/INDEX.md`; 4 anotações de proveniência no INDEX (sintaxe que o gerador preserva); fora dos marcadores byte a byte idêntico, 14 CR preservados | Trilho 0053 (ER-09, ER-10, ER-11); `scan-a08.txt` sem linha R9 |
+| Limite | cura **MITIGADA**: o scanner do registry regrava o bloco a cada rodada (regressão provada 3× em cópia) | ISSUE-LOCAL-0290 do registry (P1, aberta) |
+
 ## Reavaliação 2026-12-19 — EMENDA P1 da ISSUE-LOCAL-0058 (pós-revisor-5): `skipped` satisfaz required check
 
 > Delta sobre `28bba6b`. TOCA `.github/workflows/ci.yml` + `tests/`. Sem código de produto.

@@ -3,7 +3,7 @@
   "generated_by": "tools/playbook/generate-playbook.py",
   "authority": "derived_projection",
   "repo_name": "dex-PPIRTV",
-  "sources_revision": "sha256:796309a058a79f0c433e79cdfe1ed80e0b9863b626f5f6d30704f5d0e27dea7c",
+  "sources_revision": "sha256:21aa1dc0671022213fd1afbe1793e72808219045fee73549deaeeec88c2c5dfb",
   "sent_revision": "sha256:4168c941ed6490071348f65b62ea8abab2c9d42238f2726d6e3042c5986d82e0",
   "rules": [
     {
@@ -88,27 +88,27 @@
     },
     {
       "titulo": "Bootstrap (toda janela nova, nesta ordem)",
-      "ancora": "AGENTS.md#L531",
+      "ancora": "AGENTS.md#L508",
       "motivo": "sem localizador declarado (no titulo, numa linha 'Localizador:' ou sozinho na primeira bala)"
     },
     {
       "titulo": "Indexação (doutrina da casa)",
-      "ancora": "AGENTS.md#L553",
+      "ancora": "AGENTS.md#L530",
       "motivo": "sem localizador declarado (no titulo, numa linha 'Localizador:' ou sozinho na primeira bala)"
     },
     {
       "titulo": "Envio a terceiros",
-      "ancora": "AGENTS.md#L560",
+      "ancora": "AGENTS.md#L537",
       "motivo": "sem localizador declarado (no titulo, numa linha 'Localizador:' ou sozinho na primeira bala)"
     },
     {
       "titulo": "Leitura obrigatoria (bootstrap)",
-      "ancora": "AGENTS.md#L580",
+      "ancora": "AGENTS.md#L557",
       "motivo": "sem localizador declarado (no titulo, numa linha 'Localizador:' ou sozinho na primeira bala)"
     },
     {
       "titulo": "LEIS-JANELA-FRIA-261210 (espelhadas do AGENTS global — valem nesta bancada)",
-      "ancora": "AGENTS.md#L590",
+      "ancora": "AGENTS.md#L567",
       "motivo": "sem localizador declarado (no titulo, numa linha 'Localizador:' ou sozinho na primeira bala)"
     }
   ],
@@ -120,12 +120,12 @@
     },
     {
       "caminho": "AGENTS.md",
-      "sha256": "267b18b1d64e30625af914d6186bce97074aed63dc12a7afff5d22e07a965174",
+      "sha256": "485d39a47a7cd0671f1a184eb4a3a22d9816f24b480bbc21218ab3a0915ba01c",
       "enviado": false
     },
     {
       "caminho": ".agents/napkin.md",
-      "sha256": "b77c0181c937d1ce09160743333e2ddf73f5d8e4786a47ad6d03dfb45261cc68",
+      "sha256": "d3e6005c840e853284e3b2047fbdd08d5c866565cd73ece80dc388f606f6f6d6",
       "enviado": false
     },
     {

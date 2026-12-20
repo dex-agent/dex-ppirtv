@@ -4,7 +4,7 @@ description: "Regras de decisao e procedimentos deste projeto - projecao gerada 
 type: playbook
 generated_by: "tools/playbook/generate-playbook.py"
 authority: derived_projection
-sources_revision: "sha256:796309a058a79f0c433e79cdfe1ed80e0b9863b626f5f6d30704f5d0e27dea7c"
+sources_revision: "sha256:21aa1dc0671022213fd1afbe1793e72808219045fee73549deaeeec88c2c5dfb"
 sent_revision: "sha256:4168c941ed6490071348f65b62ea8abab2c9d42238f2726d6e3042c5986d82e0"
 do_not_edit: true
 ---
@@ -55,8 +55,8 @@ Destinatario do projeto: `--check-sent` valida as fontes enviadas neste clone.
 | caminho | sha256 | Enviado? |
 | --- | --- | --- |
 | `docs/PLAYBOOK-RULES.md` | `0230fe2800fb45c04483fc36a3eb8c081fba33d05e0d788a3bdb5bb308feb7ad` | sim |
-| `AGENTS.md` | `267b18b1d64e30625af914d6186bce97074aed63dc12a7afff5d22e07a965174` | nao |
-| `.agents/napkin.md` | `b77c0181c937d1ce09160743333e2ddf73f5d8e4786a47ad6d03dfb45261cc68` | nao |
+| `AGENTS.md` | `485d39a47a7cd0671f1a184eb4a3a22d9816f24b480bbc21218ab3a0915ba01c` | nao |
+| `.agents/napkin.md` | `d3e6005c840e853284e3b2047fbdd08d5c866565cd73ece80dc388f606f6f6d6` | nao |
 | `.agents/PLAN-TASKS/ACTIVE.md` | `4c77cf413f597aed0e6260b14ab63f2d8ec97f07a4bfb05859b701fc377b0a93` | nao |
 
 sha256 = conteudo com fim de linha normalizado (CRLF -> LF); so bate com `sha256sum` do arquivo se ele estiver em LF.
@@ -78,8 +78,8 @@ sha256 = conteudo com fim de linha normalizado (CRLF -> LF); so bate com `sha256
 - Ordens diretas do Comandante Owner o $chato 🗣️ -> `AGENTS.md#L390` (sem token de localizador)
 - Dex Agent Local -> `AGENTS.md#L453` (sem token de localizador)
 - Graphify local -> `AGENTS.md#L498` (sem token de localizador)
-- Bootstrap (toda janela nova, nesta ordem) -> `AGENTS.md#L531` (sem token de localizador)
-- Indexação (doutrina da casa) -> `AGENTS.md#L553` (sem token de localizador)
-- Envio a terceiros -> `AGENTS.md#L560` (sem token de localizador)
-- Leitura obrigatoria (bootstrap) -> `AGENTS.md#L580` (sem token de localizador)
-- LEIS-JANELA-FRIA-261210 (espelhadas do AGENTS global — valem nesta bancada) -> `AGENTS.md#L590` (sem token de localizador)
+- Bootstrap (toda janela nova, nesta ordem) -> `AGENTS.md#L508` (sem token de localizador)
+- Indexação (doutrina da casa) -> `AGENTS.md#L530` (sem token de localizador)
+- Envio a terceiros -> `AGENTS.md#L537` (sem token de localizador)
+- Leitura obrigatoria (bootstrap) -> `AGENTS.md#L557` (sem token de localizador)
+- LEIS-JANELA-FRIA-261210 (espelhadas do AGENTS global — valem nesta bancada) -> `AGENTS.md#L567` (sem token de localizador)

@@ -1,4 +1,14 @@
 {
+ "reavaliacao_issue0053_grafos_current_261220": {
+  "date": "2026-12-20",
+  "scope": [
+   "PLAYBOOK.md",
+   "PLAYBOOK.index.json",
+   "CAPACITY.md",
+   "CAPACITY.receipt.json"
+  ],
+  "delta": "ISSUE-LOCAL-0053 (R9): a faixa gerada do AGENTS.md listava 4 grafos datados como ativos; vira so a rota de descoberta para .agents/GRAPHIFY/INDEX.md, com 4 anotacoes de proveniencia no INDEX na sintaxe que o gerador preserva. Edicao em bytes entre os marcadores: fora deles byte a byte identico, 14 CR preservados, UTF-8 valido. Prova: scan do padronizador sem linha R9 (antes 4 referencias), manifesto de 36 sha dos diretorios datados igual ao disco, 22 ERs do Trilho com controle positivo. Cura MITIGADA: a regressao do scanner do registry foi provada 3x em copia (ISSUE-LOCAL-0290, P1 aberta). Delta versionado: so o par PLAYBOOK regenerado. Nenhuma capability entra ou sai: 37 ids."
+ },
  "reavaliacao_issue0058_emenda_p1_skipped_261219": {
   "date": "2026-12-19",
   "scope": [
