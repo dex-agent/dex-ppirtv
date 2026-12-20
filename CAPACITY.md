@@ -1,3 +1,12 @@
+## Reavaliação 2026-12-20 — resíduo da receita `manutencao-iterativa-com-evidencia` 1.0.5 (uso na ISSUE-LOCAL-0058)
+
+> Delta sobre `c19eeabd`. TOCA só `workflow/manutencao-iterativa-com-evidencia/WORKFLOW.md` + `CHANGELOG.md` da receita e o par CAPACITY. Sem código de produto; commit separado por ser outra missão (uma missão por commit).
+
+| Superfície | Delta observado | Evidência |
+|---|---|---|
+| Receita | WORKFLOW.md 1.0.5 (+21/-2) e CHANGELOG da receita (+2): emenda do uso na 0058 | git diff --stat -- workflow/: 21 insercoes, 2 delecoes |
+| Limite | nenhum arquivo de src/, tests/, scripts/ nem package* é tocado | lista de caminhos do commit |
+
 ## Reavaliação 2026-12-20 — ISSUE-LOCAL-0053: `AGENTS.md` sem grafo datado como vivo (R9)
 
 > Delta sobre `84a795d`. TOCA só `PLAYBOOK.md` + `PLAYBOOK.index.json` (regenerados) e o par CAPACITY. Sem código de produto; nenhum arquivo de `src/`, `tests/`, `scripts/` nem `package*`.

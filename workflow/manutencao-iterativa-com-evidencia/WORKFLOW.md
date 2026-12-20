@@ -1,11 +1,11 @@
 ---
 schema: dex.workflow.v1
 slug: manutencao-iterativa-com-evidencia
-version: 1.0.4
+version: 1.0.5
 status: ativo
 owner: executor PPIRTV; owner do comportamento; reviewer
 created: 2026-11-02
-updated: 2026-12-09
+updated: 2026-12-18
 origem: template global manutencao-iterativa-com-evidencia@1.1.0
 ---
 
@@ -125,6 +125,23 @@ INICIAR-ESPECIFICAR + desenhista + revisor-5). O que o uso revelou que esta rece
    recall ANTES do desenho mudou a especificacao (o requisito morava no gate da fase `teste`, nao na
    fase reclamada; o mecanismo real era `genericEvidenceSatisfied`). Desenho com planta errada custa o
    corte inteiro.
+
+## Emenda 2026-12-18 — uso issue0058 (PR #61, merge `28bba6b`; nenhuma lição nova de método)
+
+Uso real: corte ISSUE-LOCAL-0058 (required check da main). O uso CONFIRMOU fronteiras já
+escritas e revelou 1 pendência externa — nada a emendar no método:
+
+1. **YAML de CI é "política de CI"** (NÃO-use, seção "Quando usar"): a receita foi usada
+   neste corte apenas para capture-cut + closeout; o rito da cura nasceu do Trilho SPT —
+   fronteira certa, confirmada ao vivo.
+2. **Pendência externa revelada pelo passo 9**: exporter do snapshot da skill
+   `code-review-graph` declara `SUPPORTED_PROVIDER_SCHEMA = "9"` × CLI do PATH produz
+   banco `schema_version=15` (export exit 2) — drift exporter×CLI, NÃO defeito da receita
+   nem do repo. Registrada em `.agents/PENDENTES.md` (owner: registry; quando: próximo
+   corte da skill).
+3. **`gh pr checks <n> --required`** é a testemunha certa para cura de política de
+   proteção de branch (leitura literal do required context exigido) — complementa o passo
+   5 quando o "comportamento" é política, não código.
 
 ## Meta-analise questionadora
 

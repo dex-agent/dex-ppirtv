@@ -1,4 +1,14 @@
 {
+ "reavaliacao_receita_manutencao_105_261220": {
+  "date": "2026-12-20",
+  "scope": [
+   "workflow/manutencao-iterativa-com-evidencia/WORKFLOW.md",
+   "workflow/manutencao-iterativa-com-evidencia/CHANGELOG.md",
+   "CAPACITY.md",
+   "CAPACITY.receipt.json"
+  ],
+  "delta": "Residuo do bloco 0058: a receita manutencao-iterativa-com-evidencia sobe para 1.0.5 (WORKFLOW.md +21/-2) e o CHANGELOG da receita ganha a entrada de 2026-12-18 e o backfill 1.0.4; nenhuma licao nova de metodo. Sem codigo de produto."
+ },
  "reavaliacao_issue0053_grafos_current_261220": {
   "date": "2026-12-20",
   "scope": [
