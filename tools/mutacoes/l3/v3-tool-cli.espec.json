@@ -1,0 +1,9 @@
+[
+ {
+  "nome": "L3-29-runToolCli-sem-modo",
+  "arquivo": "src/tool-cli.ts",
+  "alvo": "  if (!parsed.mode) {\n    printHelp();\n    return 1;\n  }",
+  "novo": "  if (!parsed.mode) {\n    printHelp();\n    return 0;\n  }",
+  "vezes": 1
+ }
+]

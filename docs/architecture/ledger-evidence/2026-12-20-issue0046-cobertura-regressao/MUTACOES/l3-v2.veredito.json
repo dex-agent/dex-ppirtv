@@ -1,0 +1,42 @@
+{
+ "rota": "espec",
+ "espec": "tools/mutacoes/l3/v2-memory-store.espec.json",
+ "teste": "tests/memory-store-redaction.test.ts tests/memory-store-runtime-record-id-0046.test.ts",
+ "mutacoes": [
+  {
+   "nome": "L3-18-MemoryRuntimeStore-scrub",
+   "arquivo": "src/memory/memory-store.ts",
+   "vezes": 1,
+   "alvo_efetivo_crlf": false,
+   "tsc": "obrigatorio",
+   "failed": 5,
+   "passed": 4,
+   "sobreviveu": false,
+   "veredito": "PEGA"
+  },
+  {
+   "nome": "L3-19-runtimeRecordId-template",
+   "arquivo": "src/memory/memory-store.ts",
+   "vezes": 1,
+   "alvo_efetivo_crlf": false,
+   "tsc": "obrigatorio",
+   "failed": 4,
+   "passed": 5,
+   "sobreviveu": false,
+   "veredito": "PEGA"
+  }
+ ],
+ "sobreviventes": [],
+ "restaurado": true,
+ "sha_pos_lote": true,
+ "valido": true,
+ "sha_antes": {
+  "src/memory/memory-store.ts": "a1f4b77808c7ba27f9a84842f6c07afcbbe2b43d5437e3956c6ba45e91673d3f"
+ },
+ "sha_depois": {
+  "src/memory/memory-store.ts": "a1f4b77808c7ba27f9a84842f6c07afcbbe2b43d5437e3956c6ba45e91673d3f"
+ },
+ "invalidos": [],
+ "gerado_em": "2026-12-20",
+ "fonte": "rodada final da vigilia L3 (r1/r2/r3 em .agents/TEMP do bloco)"
+}

@@ -1,3 +1,15 @@
+## Reavaliação 2026-12-23 — ISSUE-LOCAL-0046 (L1-L3): execução do bloco — testes de integração documentados, mutações versionadas, triagem 29 exports
+
+> Delta sobre 9f02b11b. TOCA tests/ (4 novos), package.json, tools/mutacoes/, docs/guides/, docs/architecture/ledger-evidence/2026-12-20-issue0046-cobertura-regressao/, README.md, docs/INDEX.md e o par CAPACITY; sem código em src/.
+
+| Superfície | Delta observado | Evidência |
+|---|---|---|
+| L1 | guia docs/guides/testes-integracao-dex-memoria.md + 4 comentários it.runIf + 4 ponteiros (README, docs/INDEX, INDEX raiz, AGENTS local) + anticorrosão 5/5 | tests/testes-memoria-fora-do-ci-0046.test.ts (3 controles internos) |
+| L2 | 16 mutações reexecutáveis em tools/mutacoes/ + comando local npm run test:mutacoes: 16/16 PEGA exit 0; controles: sobrevivente exit 1, sem ela exit 0 | docs/architecture/ledger-evidence/2026-12-20-issue0046-cobertura-regressao/MUTACOES/ (2 lotes + mapa + controle) |
+| L3 | triagem 29 exports: 12/12 PEGA (9 por consumidor + 3 testes diretos RED→GREEN); vereditos congelados | TRIAGEM-L3.md, RAZOES-L3.md, RED-GREEN-L3.md + l3-*.veredito.json no mesmo diretório |
+| Vigília (L1) | anticorrosão pega guia sem variável, ci.yml citando variável, e "LIGADO NO CI" positivo | 5/5 verdes |
+| Limite declarado | defeito do mutacao-amostra.py (sem baseline na rota --espec) fica FORA deste bloco: issue no tracker, comando npm roda a base antes | MUTACOES-RECONSTRUCAO.md § defeito |
+
 ## Reavaliação 2026-12-23 — ISSUE-LOCAL-0070: porteira S13 propaga o stderr do verificador (bronca-com-custo)
 
 > Delta sobre `c63e93a`. TOCA `spt-kit/porteira-repertorio.mjs` + `tests/spt-kit-porteira-repertorio.test.ts` (e este par CAPACITY + CHANGELOG). Sobre a suíte: +1 it (RED→GREEN pago).

@@ -149,6 +149,9 @@ esta organizado para a proxima janela.
 - `docs/guides/MCP_AGENT_QUICKSTART.md` - fluxo minimo, `tools/list` como help,
   evidence, FAQ e troubleshooting para agentes pequenos; localizador
   `PPIRTV-MCP-AGENT-QUICKSTART`.
+- `docs/guides/testes-integracao-dex-memoria.md` - comando opt-in dos 4 testes de
+  integracao real com o dex-memoria e o motivo de ficarem fora do CI (ISSUE-LOCAL-0046
+  L1); localizador `TESTES-INTEGRACAO-DEX-MEMORIA`.
 - `docs/contracts/CROSS_REPO_PROBLEM_REPORT_CONTRACT.md` - formato reproduzivel
   e sanitizado para problemas relatados por repositorios consumidores;
   localizador `PPIRTV-CROSS-REPO-PROBLEM-REPORT`.

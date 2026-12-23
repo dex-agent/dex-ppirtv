@@ -40,6 +40,25 @@
   ],
   "delta": "ISSUE-LOCAL-0070: o achado S13 do rejeito passa a carregar o stderr do verificar-recibo (BRONCA-COM-CUSTO do dex-testemunha); stdout --json intacto. Vigilia: it novo com stub do grito real, RED 10/11 -> GREEN 11/11."
  },
+ "reavaliacao_issue0046_l1_l3_execucao_261223": {
+  "date": "2026-12-23",
+  "scope": [
+   "docs/guides/testes-integracao-dex-memoria.md",
+   "tools/mutacoes/",
+   "package.json",
+   "tests/testes-memoria-fora-do-ci-0046.test.ts",
+   "tests/memory-store-runtime-record-id-0046.test.ts",
+   "tests/tool-cli-sem-modo-0046.test.ts",
+   "tests/probe-cli-server-mismatch-0046.test.ts",
+   "docs/architecture/ledger-evidence/2026-12-20-issue0046-cobertura-regressao/",
+   "README.md",
+   "docs/INDEX.md",
+   "CHANGELOG.md",
+   "CAPACITY.md",
+   "CAPACITY.receipt.json"
+  ],
+  "delta": "ISSUE-LOCAL-0046 L1-L3: L1 guia+anticorrosao 5/5; L2 16/16 PEGA exit 0 com controles versionados; L3 triagem 29 exports 12/12 PEGA (3 testes diretos RED->GREEN). Defeito do mutacao-amostra.py (sem baseline --espec) declarado como issue, nao curado aqui."
+ },
  "reavaliacao_issue0053_grafos_current_261220": {
   "date": "2026-12-20",
   "scope": [

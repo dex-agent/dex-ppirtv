@@ -8,6 +8,21 @@ escopo, evidencias e lacunas quando existirem.
 
 ## [Unreleased] - 2026-07-28
 
+- **Cobertura de regressão L1–L3 — ISSUE-LOCAL-0046, executada e fechada (2026-12-23)**:
+  L1: guia `docs/guides/testes-integracao-dex-memoria.md` documenta o comando opt-in
+  que habilita os 4 testes de integração real com o dex-memoria (e o motivo de ficarem
+  fora do CI, decisão do dono 2026-12-06), com anticorrosão 5/5 (3 controles internos).
+  L2: 16 especificações de mutação dos Trilhos P e K reconstruídas e versionadas em
+  `tools/mutacoes/` + comando local `npm run test:mutacoes` (base verde antes de cada
+  lote): **16/16 PEGA exit 0**, com controles versionados (sobrevivente injetada = exit 1;
+  sem ela = exit 0); vereditos congelados em
+  `docs/architecture/ledger-evidence/2026-12-20-issue0046-cobertura-regressao/MUTACOES/`.
+  L3: triagem dos 29 exports dos 7 módulos: **12/12 PEGA** (9 cobertos por consumidor —
+  `RAZOES-L3.md`; 3 lacunas reais viraram testes diretos RED→GREEN — `RED-GREEN-L3.md`).
+  Suíte integral pós-bloco: `npm run check` exit 0 — 121 arquivos, 1240 testes, 4 skipped
+  (os mesmos 4 its opt-in do guia). Lacunas declaradas: defeito do `tools/mutacao-amostra.py`
+  (rota `--espec` sem baseline) vira issue no tracker (comando do npm roda a base antes);
+  pergunta ao dono: `npm run test:mutacoes` vira gate/CI?
 - **Porteira S13 propaga a BRONCA-COM-CUSTO do verificador — ISSUE-LOCAL-0070, fechada (2026-12-23)**:
   `spt-kit/porteira-repertorio.mjs` concatena o stderr do `verificar-recibo.py`
   ao achado S13 (1 linha, antes do split/slice; o parse do JSON no stdout fica

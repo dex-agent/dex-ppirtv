@@ -1,0 +1,9 @@
+[
+  {"nome": "P1-consumidor-gate-0030", "arquivo": "tools/playbook/generate-playbook.py", "alvo": "ausentes = fontes_declaradas_ausentes(repo, args.sources)", "novo": "ausentes = []", "vezes": 1},
+  {"nome": "P2-consumidor-check-sent-0030", "arquivo": "tools/playbook/generate-playbook.py", "alvo": "return check_sent_sources(repo, md_path, idx_path)", "novo": "return 0", "vezes": 1},
+  {"nome": "P3-parser-gatilho-0031", "arquivo": "tools/playbook/generate-playbook.py", "alvo": "GATILHO_RE = re.compile(r\"^\\s*(?:[-*]\\s*)?Gatilho:\\s*(.+)$\", re.IGNORECASE)", "novo": "GATILHO_RE = re.compile(r\"^\\s*(?:[-*]\\s*)?GatilhoX:\\s*(.+)$\", re.IGNORECASE)", "vezes": 1},
+  {"nome": "P4-parser-localizador-0031", "arquivo": "tools/playbook/generate-playbook.py", "alvo": "LOCALIZADOR_RE = re.compile(r\"^\\s*(?:[-*]\\s*)?Localizador:\\s*(.+)$\", re.IGNORECASE)", "novo": "LOCALIZADOR_RE = re.compile(r\"^\\s*(?:[-*]\\s*)?LocalizadorX:\\s*(.+)$\", re.IGNORECASE)", "vezes": 1},
+  {"nome": "P5-parser-so-token-0031", "arquivo": "tools/playbook/generate-playbook.py", "alvo": "SO_TOKEN_RE = re.compile(r\"^[-*]\\s*`([A-Z][A-Z0-9]+(?:-[A-Z0-9]+)+)`\\s*$\")", "novo": "SO_TOKEN_RE = re.compile(r\"^[-*]\\s*`([A-Z][A-Z0-9]{200}(?:-[A-Z0-9]+)+)`\\s*$\")", "vezes": 1},
+  {"nome": "P6-renderizador-gatilho-md-0031", "arquivo": "tools/playbook/generate-playbook.py", "alvo": "out.append(\"- Gatilho: %s\" % rule[\"gatilho\"])", "novo": "out.append(\"- GatilhoX: %s\" % rule[\"gatilho\"])", "vezes": 1},
+  {"nome": "P7-parser-clip-140-0031", "arquivo": "tools/playbook/generate-playbook.py", "alvo": "return clip(m.group(1).strip(), 140)", "novo": "return clip(m.group(1).strip(), 3)", "vezes": 1}
+]

@@ -1,0 +1,42 @@
+{
+ "rota": "espec",
+ "espec": "tools/mutacoes/l3/v1-graph-provider.espec.json",
+ "teste": "tests/memory-graph-provider.test.ts",
+ "mutacoes": [
+  {
+   "nome": "L3-16-GraphifyRecallProvider-question",
+   "arquivo": "src/memory/memory-graph-provider.ts",
+   "vezes": 1,
+   "alvo_efetivo_crlf": false,
+   "tsc": "obrigatorio",
+   "failed": 2,
+   "passed": 8,
+   "sobreviveu": false,
+   "veredito": "PEGA"
+  },
+  {
+   "nome": "L3-17-parseGraphifyNodes-regex",
+   "arquivo": "src/memory/memory-graph-provider.ts",
+   "vezes": 1,
+   "alvo_efetivo_crlf": false,
+   "tsc": "obrigatorio",
+   "failed": 2,
+   "passed": 8,
+   "sobreviveu": false,
+   "veredito": "PEGA"
+  }
+ ],
+ "sobreviventes": [],
+ "restaurado": true,
+ "sha_pos_lote": true,
+ "valido": true,
+ "sha_antes": {
+  "src/memory/memory-graph-provider.ts": "4f6e32d20f56745d202e8749e511316636b57eade39aa6fbc8659526dbd3b040"
+ },
+ "sha_depois": {
+  "src/memory/memory-graph-provider.ts": "4f6e32d20f56745d202e8749e511316636b57eade39aa6fbc8659526dbd3b040"
+ },
+ "invalidos": [],
+ "gerado_em": "2026-12-20",
+ "fonte": "rodada final da vigilia L3 (r1/r2/r3 em .agents/TEMP do bloco)"
+}

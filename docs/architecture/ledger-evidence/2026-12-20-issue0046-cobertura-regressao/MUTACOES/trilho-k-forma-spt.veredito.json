@@ -1,0 +1,125 @@
+{
+ "rota": "espec",
+ "espec": "tools/mutacoes/trilho-k-forma-spt.espec.json",
+ "teste": "tests/spt-kit-banner.test.ts tests/spt-kit-porteira-nascimento.test.ts tests/spt-kit-porteira-paridade-off-by-one.test.ts tests/spt-kit-porteira-repertorio.test.ts tests/spt-kit-rules.test.ts tests/issue-0048-0053-forma-spt-paridade.test.ts tests/issue-r19-abertura.test.ts",
+ "mutacoes": [
+  {
+   "nome": "K1-motor-paridade-0048",
+   "arquivo": "spt-kit/preflight.mjs",
+   "vezes": 1,
+   "alvo_efetivo_crlf": false,
+   "tsc": "nao_se_aplica",
+   "failed": 4,
+   "passed": 44,
+   "sobreviveu": false,
+   "veredito": "PEGA"
+  },
+  {
+   "nome": "K2-s12-campos-abertura-0048",
+   "arquivo": "spt-kit/preflight.mjs",
+   "vezes": 1,
+   "alvo_efetivo_crlf": false,
+   "tsc": "nao_se_aplica",
+   "failed": 4,
+   "passed": 44,
+   "sobreviveu": false,
+   "veredito": "PEGA"
+  },
+  {
+   "nome": "K3-s11-deteccao-tsc-0009",
+   "arquivo": "spt-kit/preflight.mjs",
+   "vezes": 1,
+   "alvo_efetivo_crlf": false,
+   "tsc": "nao_se_aplica",
+   "failed": 1,
+   "passed": 47,
+   "sobreviveu": false,
+   "veredito": "PEGA"
+  },
+  {
+   "nome": "K4-s11-boundary-separadores-0050",
+   "arquivo": "spt-kit/preflight.mjs",
+   "vezes": 1,
+   "alvo_efetivo_crlf": false,
+   "tsc": "nao_se_aplica",
+   "failed": 1,
+   "passed": 47,
+   "sobreviveu": false,
+   "veredito": "PEGA"
+  },
+  {
+   "nome": "K5-template-mentor-r19",
+   "arquivo": "templates/SPEC-PLAN-TASKS.template.md",
+   "vezes": 1,
+   "alvo_efetivo_crlf": false,
+   "tsc": "nao_se_aplica",
+   "failed": 1,
+   "passed": 47,
+   "sobreviveu": false,
+   "veredito": "PEGA"
+  },
+  {
+   "nome": "K6-quickstart-mentor-r19",
+   "arquivo": "docs/guides/MCP_AGENT_QUICKSTART.md",
+   "vezes": 1,
+   "alvo_efetivo_crlf": false,
+   "tsc": "nao_se_aplica",
+   "failed": 1,
+   "passed": 47,
+   "sobreviveu": false,
+   "veredito": "PEGA"
+  },
+  {
+   "nome": "K7-guia-ledger-modo-0053",
+   "arquivo": "docs/architecture/FLOW_ENGINE_EVOLUTION.md",
+   "vezes": 1,
+   "alvo_efetivo_crlf": false,
+   "tsc": "nao_se_aplica",
+   "failed": 1,
+   "passed": 47,
+   "sobreviveu": false,
+   "veredito": "PEGA"
+  },
+  {
+   "nome": "K8-template-contexto-r19",
+   "arquivo": "templates/SPEC-PLAN-TASKS.template.md",
+   "vezes": 1,
+   "alvo_efetivo_crlf": false,
+   "tsc": "nao_se_aplica",
+   "failed": 1,
+   "passed": 47,
+   "sobreviveu": false,
+   "veredito": "PEGA"
+  },
+  {
+   "nome": "K9-quickstart-ferramentas-r19",
+   "arquivo": "docs/guides/MCP_AGENT_QUICKSTART.md",
+   "vezes": 1,
+   "alvo_efetivo_crlf": false,
+   "tsc": "nao_se_aplica",
+   "failed": 1,
+   "passed": 47,
+   "sobreviveu": false,
+   "veredito": "PEGA"
+  }
+ ],
+ "sobreviventes": [],
+ "restaurado": true,
+ "sha_pos_lote": true,
+ "valido": true,
+ "sha_antes": {
+  "spt-kit/preflight.mjs": "ea98184af33d34035430a5684b15f4b2688901bebf60e6542b1e9f9783d8cd02",
+  "templates/SPEC-PLAN-TASKS.template.md": "4d889c3c12945ef51c7dc5a8af5df905ec61d12b252cbdeedba36c06b20d7133",
+  "docs/guides/MCP_AGENT_QUICKSTART.md": "aa665c6079469f4f340088db3a366b40483d890933f55d0062669fbd6c36eb1e",
+  "docs/architecture/FLOW_ENGINE_EVOLUTION.md": "bd9792f3882fb09a18c12b317f7f1203b1fc87bbf2237e63316e6b6d0de2ac22"
+ },
+ "sha_depois": {
+  "spt-kit/preflight.mjs": "ea98184af33d34035430a5684b15f4b2688901bebf60e6542b1e9f9783d8cd02",
+  "templates/SPEC-PLAN-TASKS.template.md": "4d889c3c12945ef51c7dc5a8af5df905ec61d12b252cbdeedba36c06b20d7133",
+  "docs/guides/MCP_AGENT_QUICKSTART.md": "aa665c6079469f4f340088db3a366b40483d890933f55d0062669fbd6c36eb1e",
+  "docs/architecture/FLOW_ENGINE_EVOLUTION.md": "bd9792f3882fb09a18c12b317f7f1203b1fc87bbf2237e63316e6b6d0de2ac22"
+ },
+ "invalidos": [],
+ "gerado_em": "2026-12-20",
+ "fonte": "rodada 4 (npm run test:mutacoes; rodadas 1-3 no .agents/TEMP do bloco)"
+}

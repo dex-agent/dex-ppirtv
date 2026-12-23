@@ -1,0 +1,53 @@
+{
+ "rota": "espec",
+ "espec": "tools/mutacoes/l3/v5-goal-ledger.espec.json",
+ "teste": "tests/engine.test.ts",
+ "mutacoes": [
+  {
+   "nome": "L3-01-erro-code",
+   "arquivo": "src/goal-ledger-recovery.ts",
+   "vezes": 1,
+   "alvo_efetivo_crlf": false,
+   "tsc": "obrigatorio",
+   "failed": 1,
+   "passed": 198,
+   "sobreviveu": false,
+   "veredito": "PEGA"
+  },
+  {
+   "nome": "L3-02-assert-legacy-mismatch",
+   "arquivo": "src/goal-ledger-recovery.ts",
+   "vezes": 1,
+   "alvo_efetivo_crlf": false,
+   "tsc": "obrigatorio",
+   "failed": 1,
+   "passed": 198,
+   "sobreviveu": false,
+   "veredito": "PEGA"
+  },
+  {
+   "nome": "L3-03-ensure-ledger-skip",
+   "arquivo": "src/goal-ledger-recovery.ts",
+   "vezes": 1,
+   "alvo_efetivo_crlf": false,
+   "tsc": "obrigatorio",
+   "failed": 5,
+   "passed": 194,
+   "sobreviveu": false,
+   "veredito": "PEGA"
+  }
+ ],
+ "sobreviventes": [],
+ "restaurado": true,
+ "sha_pos_lote": true,
+ "valido": true,
+ "sha_antes": {
+  "src/goal-ledger-recovery.ts": "6283e40db60a58528516c3ada317d48949ea6ea4c3fd94df41704d68dd8f7941"
+ },
+ "sha_depois": {
+  "src/goal-ledger-recovery.ts": "6283e40db60a58528516c3ada317d48949ea6ea4c3fd94df41704d68dd8f7941"
+ },
+ "invalidos": [],
+ "gerado_em": "2026-12-20",
+ "fonte": "rodada final da vigilia L3 (r1/r2/r3 em .agents/TEMP do bloco)"
+}

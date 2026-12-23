@@ -3,7 +3,7 @@
   "generated_by": "tools/playbook/generate-playbook.py",
   "authority": "derived_projection",
   "repo_name": "dex-PPIRTV",
-  "sources_revision": "sha256:a4c2eb5a98580a3e609a89c43629ee89f7c31739efbe771cc6b59a9407afaa8f",
+  "sources_revision": "sha256:0064a58593ec967051d8898f0b4aa1fbc9fe06280835c41eb0d56ede4b7db74f",
   "sent_revision": "sha256:4168c941ed6490071348f65b62ea8abab2c9d42238f2726d6e3042c5986d82e0",
   "rules": [
     {
@@ -63,52 +63,52 @@
     },
     {
       "titulo": "Organizacao De Artefatos E Scripts",
-      "ancora": "AGENTS.md#L318",
+      "ancora": "AGENTS.md#L321",
       "motivo": "sem localizador declarado (no titulo, numa linha 'Localizador:' ou sozinho na primeira bala)"
     },
     {
       "titulo": "Validacao minima",
-      "ancora": "AGENTS.md#L367",
+      "ancora": "AGENTS.md#L370",
       "motivo": "sem localizador declarado (no titulo, numa linha 'Localizador:' ou sozinho na primeira bala)"
     },
     {
       "titulo": "Ordens diretas do Comandante Owner o $chato 🗣️",
-      "ancora": "AGENTS.md#L390",
+      "ancora": "AGENTS.md#L393",
       "motivo": "sem localizador declarado (no titulo, numa linha 'Localizador:' ou sozinho na primeira bala)"
     },
     {
       "titulo": "Dex Agent Local",
-      "ancora": "AGENTS.md#L453",
+      "ancora": "AGENTS.md#L456",
       "motivo": "sem localizador declarado (no titulo, numa linha 'Localizador:' ou sozinho na primeira bala)"
     },
     {
       "titulo": "Graphify local",
-      "ancora": "AGENTS.md#L498",
+      "ancora": "AGENTS.md#L501",
       "motivo": "sem localizador declarado (no titulo, numa linha 'Localizador:' ou sozinho na primeira bala)"
     },
     {
       "titulo": "Bootstrap (toda janela nova, nesta ordem)",
-      "ancora": "AGENTS.md#L508",
+      "ancora": "AGENTS.md#L511",
       "motivo": "sem localizador declarado (no titulo, numa linha 'Localizador:' ou sozinho na primeira bala)"
     },
     {
       "titulo": "Indexação (doutrina da casa)",
-      "ancora": "AGENTS.md#L530",
+      "ancora": "AGENTS.md#L533",
       "motivo": "sem localizador declarado (no titulo, numa linha 'Localizador:' ou sozinho na primeira bala)"
     },
     {
       "titulo": "Envio a terceiros",
-      "ancora": "AGENTS.md#L537",
+      "ancora": "AGENTS.md#L540",
       "motivo": "sem localizador declarado (no titulo, numa linha 'Localizador:' ou sozinho na primeira bala)"
     },
     {
       "titulo": "Leitura obrigatoria (bootstrap)",
-      "ancora": "AGENTS.md#L557",
+      "ancora": "AGENTS.md#L560",
       "motivo": "sem localizador declarado (no titulo, numa linha 'Localizador:' ou sozinho na primeira bala)"
     },
     {
       "titulo": "LEIS-JANELA-FRIA-261210 (espelhadas do AGENTS global — valem nesta bancada)",
-      "ancora": "AGENTS.md#L567",
+      "ancora": "AGENTS.md#L570",
       "motivo": "sem localizador declarado (no titulo, numa linha 'Localizador:' ou sozinho na primeira bala)"
     }
   ],
@@ -120,12 +120,12 @@
     },
     {
       "caminho": "AGENTS.md",
-      "sha256": "485d39a47a7cd0671f1a184eb4a3a22d9816f24b480bbc21218ab3a0915ba01c",
+      "sha256": "deff6dacc8bfa733f0464c94ea583af1493539d6e8f9105c0378496557150868",
       "enviado": false
     },
     {
       "caminho": ".agents/napkin.md",
-      "sha256": "3362872132a67898e298581ea125da767d61b1133ccaa797748aa917322df0c5",
+      "sha256": "e7c114444fa563df3cd0553fe9595214233f6ea01611ea113fbab879973e5542",
       "enviado": false
     },
     {

@@ -1,0 +1,53 @@
+{
+ "rota": "espec",
+ "espec": "tools/mutacoes/l3/v6-governed-tag.espec.json",
+ "teste": "tests/dex-memoria-v2-adapter.test.ts tests/flow-engine-dex-memoria-v2.test.ts tests/memory-recall-v2.test.ts",
+ "mutacoes": [
+  {
+   "nome": "L3-05-governed-pattern",
+   "arquivo": "src/memory/governed-tag.ts",
+   "vezes": 1,
+   "alvo_efetivo_crlf": false,
+   "tsc": "obrigatorio",
+   "failed": 69,
+   "passed": 30,
+   "sobreviveu": false,
+   "veredito": "PEGA"
+  },
+  {
+   "nome": "L3-06-isGovernedTag",
+   "arquivo": "src/memory/governed-tag.ts",
+   "vezes": 1,
+   "alvo_efetivo_crlf": false,
+   "tsc": "obrigatorio",
+   "failed": 1,
+   "passed": 98,
+   "sobreviveu": false,
+   "veredito": "PEGA"
+  },
+  {
+   "nome": "L3-07-assertGovernedTag",
+   "arquivo": "src/memory/governed-tag.ts",
+   "vezes": 1,
+   "alvo_efetivo_crlf": false,
+   "tsc": "obrigatorio",
+   "failed": 1,
+   "passed": 98,
+   "sobreviveu": false,
+   "veredito": "PEGA"
+  }
+ ],
+ "sobreviventes": [],
+ "restaurado": true,
+ "sha_pos_lote": true,
+ "valido": true,
+ "sha_antes": {
+  "src/memory/governed-tag.ts": "92fce296dbcd573006d7b1ba6077c81207c1d328b26aa857562ce9199205d876"
+ },
+ "sha_depois": {
+  "src/memory/governed-tag.ts": "92fce296dbcd573006d7b1ba6077c81207c1d328b26aa857562ce9199205d876"
+ },
+ "invalidos": [],
+ "gerado_em": "2026-12-20",
+ "fonte": "rodada final da vigilia L3 (r1/r2/r3 em .agents/TEMP do bloco)"
+}

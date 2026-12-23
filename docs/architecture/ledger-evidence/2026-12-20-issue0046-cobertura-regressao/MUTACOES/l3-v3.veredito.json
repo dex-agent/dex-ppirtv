@@ -1,0 +1,31 @@
+{
+ "rota": "espec",
+ "espec": "tools/mutacoes/l3/v3-tool-cli.espec.json",
+ "teste": "tests/tool-cli-entrypoint.test.ts tests/tool-cli-sem-modo-0046.test.ts",
+ "mutacoes": [
+  {
+   "nome": "L3-29-runToolCli-sem-modo",
+   "arquivo": "src/tool-cli.ts",
+   "vezes": 1,
+   "alvo_efetivo_crlf": false,
+   "tsc": "obrigatorio",
+   "failed": 1,
+   "passed": 5,
+   "sobreviveu": false,
+   "veredito": "PEGA"
+  }
+ ],
+ "sobreviventes": [],
+ "restaurado": true,
+ "sha_pos_lote": true,
+ "valido": true,
+ "sha_antes": {
+  "src/tool-cli.ts": "ffa5b1744e32d2479080186672dfc6e27598a04570103dda4e64450e4ad3a470"
+ },
+ "sha_depois": {
+  "src/tool-cli.ts": "ffa5b1744e32d2479080186672dfc6e27598a04570103dda4e64450e4ad3a470"
+ },
+ "invalidos": [],
+ "gerado_em": "2026-12-20",
+ "fonte": "rodada final da vigilia L3 (r1/r2/r3 em .agents/TEMP do bloco)"
+}

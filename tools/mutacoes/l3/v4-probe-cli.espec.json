@@ -1,0 +1,9 @@
+[
+ {
+  "nome": "L3-04-probe-server-mismatch",
+  "arquivo": "src/memory-writer-selector-activation-probe-cli.ts",
+  "alvo": "if (serverName !== status.server_name) throw new Error(\"PPIRTV_SELECTOR_CUTOVER_SERVER_MISMATCH\");",
+  "novo": "if (false) throw new Error(\"PPIRTV_SELECTOR_CUTOVER_SERVER_MISMATCH\");",
+  "vezes": 1
+ }
+]

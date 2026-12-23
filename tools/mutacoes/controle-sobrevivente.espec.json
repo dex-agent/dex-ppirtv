@@ -1,0 +1,3 @@
+[
+  {"nome": "CONTROLE-sobrevivente-comentario", "arquivo": "tools/playbook/generate-playbook.py", "alvo": "# MODO CONSUMIDOR (TRACKER 0030, GitHub #42/#43/#57): fonte DECLARADA", "novo": "# MODO CONSUMIDOR (TRACKER 0030X, GitHub #42/#43/#57): fonte DECLARADA", "vezes": 1}
+]

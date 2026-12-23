@@ -1,0 +1,23 @@
+[
+ {
+  "nome": "L3-05-governed-pattern",
+  "arquivo": "src/memory/governed-tag.ts",
+  "alvo": "export const GOVERNED_TAG_PATTERN = /^#[a-z0-9]+(?:-[a-z0-9]+)*(?:\\/[a-z0-9]+(?:-[a-z0-9]+)*)+$/;",
+  "novo": "export const GOVERNED_TAG_PATTERN = /^X#[a-z0-9]+(?:-[a-z0-9]+)*(?:\\/[a-z0-9]+(?:-[a-z0-9]+)*)+$/;",
+  "vezes": 1
+ },
+ {
+  "nome": "L3-06-isGovernedTag",
+  "arquivo": "src/memory/governed-tag.ts",
+  "alvo": "return GOVERNED_TAG_PATTERN.test(value);",
+  "novo": "return true;",
+  "vezes": 1
+ },
+ {
+  "nome": "L3-07-assertGovernedTag",
+  "arquivo": "src/memory/governed-tag.ts",
+  "alvo": "if (!GOVERNED_TAG_PATTERN.test(tag)) {",
+  "novo": "if (false) {",
+  "vezes": 1
+ }
+]

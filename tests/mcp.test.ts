@@ -2041,6 +2041,9 @@ describe("PPIRTV MCP stdio server", () => {
     expect(memoria).toContain("Delphi DUnitX standalone");
   });
 
+  // Opt-in real dex-memoria integration: kept OUT of CI by owner decision
+  // (2026-12-06, ISSUE-LOCAL-0046 L1) — enabling command and rationale live in
+  // docs/guides/testes-integracao-dex-memoria.md (these are the "4 skipped").
   it.runIf(Boolean(process.env.PPIRTV_TEST_DEX_MEMORIA_CANONICAL_ROOT && process.env.PPIRTV_TEST_DEX_MEMORIA_V2_ENTRYPOINT))(
     "writes an explicit everyday V2 project memory on the first clean MCP call without internal directives",
     async () => {
@@ -2105,6 +2108,9 @@ describe("PPIRTV MCP stdio server", () => {
     30_000
   );
 
+  // Opt-in real dex-memoria integration: kept OUT of CI by owner decision
+  // (2026-12-06, ISSUE-LOCAL-0046 L1) — enabling command and rationale live in
+  // docs/guides/testes-integracao-dex-memoria.md (these are the "4 skipped").
   it.runIf(Boolean(process.env.PPIRTV_TEST_DEX_MEMORIA_CANONICAL_ROOT && process.env.PPIRTV_TEST_DEX_MEMORIA_V2_ENTRYPOINT))(
     "mm_memory_candidate_resolve promotes an ordinary unresolved V2 candidate to COMMITTED over MCP stdio",
     async () => {

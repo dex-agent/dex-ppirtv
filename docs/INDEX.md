@@ -44,6 +44,9 @@ state under `.agents/` is outside the public documentation boundary.
 
 - [MCP quickstart for agents](guides/MCP_AGENT_QUICKSTART.md) — minimal GOAL
   flow, `tools/list` as help, evidence examples, FAQ and troubleshooting.
+- [Testes de integração com o dex-memoria real](guides/testes-integracao-dex-memoria.md)
+  — comando opt-in que habilita os "4 skipped" e o motivo de ficarem fora do CI
+  (decisão do dono, ISSUE-LOCAL-0046 L1).
 - [Cross-repository problem report contract](contracts/CROSS_REPO_PROBLEM_REPORT_CONTRACT.md)
   — reproducible and sanitized handoff format for consumer repositories.
 - [FlowEngine evolutionary architecture](architecture/FLOW_ENGINE_EVOLUTION.md)

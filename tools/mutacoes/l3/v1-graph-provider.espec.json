@@ -1,0 +1,16 @@
+[
+ {
+  "nome": "L3-16-GraphifyRecallProvider-question",
+  "arquivo": "src/memory/memory-graph-provider.ts",
+  "alvo": "const rawQuestion = input.question.slice(0, 320);",
+  "novo": "const rawQuestion = input.question.slice(0, 3);",
+  "vezes": 1
+ },
+ {
+  "nome": "L3-17-parseGraphifyNodes-regex",
+  "arquivo": "src/memory/memory-graph-provider.ts",
+  "alvo": "    const match = /^NODE\\s+(.+?)\\s+\\[src=([^\\]]*?)\\s+loc=([^\\]]*?)(?:\\s+community=.*)?\\]$/.exec(line.trim());",
+  "novo": "    const match = /^NODEX\\s+(.+?)\\s+\\[src=([^\\]]*?)\\s+loc=([^\\]]*?)(?:\\s+community=.*)?\\]$/.exec(line.trim());",
+  "vezes": 1
+ }
+]

@@ -1,0 +1,31 @@
+{
+ "rota": "espec",
+ "espec": "tools/mutacoes/l3/v4-probe-cli.espec.json",
+ "teste": "tests/memory-writer-selector-activation-probe.test.ts tests/probe-cli-server-mismatch-0046.test.ts",
+ "mutacoes": [
+  {
+   "nome": "L3-04-probe-server-mismatch",
+   "arquivo": "src/memory-writer-selector-activation-probe-cli.ts",
+   "vezes": 1,
+   "alvo_efetivo_crlf": false,
+   "tsc": "obrigatorio",
+   "failed": 1,
+   "passed": 10,
+   "sobreviveu": false,
+   "veredito": "PEGA"
+  }
+ ],
+ "sobreviventes": [],
+ "restaurado": true,
+ "sha_pos_lote": true,
+ "valido": true,
+ "sha_antes": {
+  "src/memory-writer-selector-activation-probe-cli.ts": "a2241d89cf6cef39ebef5626f49fc296bbaaa10b8a453953370195a92f30c8f4"
+ },
+ "sha_depois": {
+  "src/memory-writer-selector-activation-probe-cli.ts": "a2241d89cf6cef39ebef5626f49fc296bbaaa10b8a453953370195a92f30c8f4"
+ },
+ "invalidos": [],
+ "gerado_em": "2026-12-20",
+ "fonte": "rodada final da vigilia L3 (r1/r2/r3 em .agents/TEMP do bloco)"
+}

@@ -532,6 +532,9 @@ describe("Dex Memoria V2 adapter", () => {
     }
   });
 
+  // Opt-in real dex-memoria integration: kept OUT of CI by owner decision
+  // (2026-12-06, ISSUE-LOCAL-0046 L1) — enabling command and rationale live in
+  // docs/guides/testes-integracao-dex-memoria.md (these are the "4 skipped").
   it.runIf(Boolean(process.env.PPIRTV_TEST_DEX_MEMORIA_CANONICAL_ROOT && process.env.PPIRTV_TEST_DEX_MEMORIA_V2_ENTRYPOINT))(
     "executes the real canonical V2 plan/apply/validation boundary against disposable roots",
     async () => {
@@ -569,6 +572,9 @@ describe("Dex Memoria V2 adapter", () => {
     }
   );
 
+  // Opt-in real dex-memoria integration: kept OUT of CI by owner decision
+  // (2026-12-06, ISSUE-LOCAL-0046 L1) — enabling command and rationale live in
+  // docs/guides/testes-integracao-dex-memoria.md (these are the "4 skipped").
   it.runIf(Boolean(process.env.PPIRTV_TEST_DEX_MEMORIA_CANONICAL_ROOT && process.env.PPIRTV_TEST_DEX_MEMORIA_V2_ENTRYPOINT))(
     "keeps dedupe evidence current after an intervening write changes L1",
     async () => {

@@ -71,6 +71,9 @@ acceptance still depends on review and the applicable checks for that revision.
 - [MCP quickstart for agents](docs/guides/MCP_AGENT_QUICKSTART.md) explains the
   minimum GOAL flow, `tools/list` as machine-readable help, evidence, FAQ and
   troubleshooting for smaller models.
+- [Real dex-memoria integration tests](docs/guides/testes-integracao-dex-memoria.md)
+  documents the opt-in command that enables the 4 skipped integration tests and
+  why they stay out of CI (owner decision, ISSUE-LOCAL-0046 L1).
 - [Cross-repository problem report contract](docs/contracts/CROSS_REPO_PROBLEM_REPORT_CONTRACT.md)
   defines the reproducible and sanitized handoff expected from consumer
   repositories.

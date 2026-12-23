@@ -1,0 +1,23 @@
+[
+ {
+  "nome": "L3-01-erro-code",
+  "arquivo": "src/goal-ledger-recovery.ts",
+  "alvo": "readonly code = \"GOAL_IDEMPOTENCY_DUPLICATE_BINDINGS\" as const;",
+  "novo": "readonly code = \"GOAL_IDEMPOTENCY_DUPLICATE_BINDINGSX\" as const;",
+  "vezes": 1
+ },
+ {
+  "nome": "L3-02-assert-legacy-mismatch",
+  "arquivo": "src/goal-ledger-recovery.ts",
+  "alvo": "if (flow.goal !== envelope.objective) {",
+  "novo": "if (false) {",
+  "vezes": 1
+ },
+ {
+  "nome": "L3-03-ensure-ledger-skip",
+  "arquivo": "src/goal-ledger-recovery.ts",
+  "alvo": "if (ledger.some((event) => event.type === transition.originalType || event.type === transition.recoveredType)) {",
+  "novo": "if (true) {",
+  "vezes": 1
+ }
+]

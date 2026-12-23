@@ -1,0 +1,16 @@
+[
+ {
+  "nome": "L3-18-MemoryRuntimeStore-scrub",
+  "arquivo": "src/memory/memory-store.ts",
+  "alvo": "const prepared = scrubRuntimeValue(record) as MemoryRuntimeRecord;",
+  "novo": "const prepared = record as MemoryRuntimeRecord;",
+  "vezes": 1
+ },
+ {
+  "nome": "L3-19-runtimeRecordId-template",
+  "arquivo": "src/memory/memory-store.ts",
+  "alvo": "return `${prefix}_${compactSeed}_${flowId.replace(/[^A-Za-z0-9_-]/g, \"_\").slice(0, 48)}`;",
+  "novo": "return `${prefix}X_${compactSeed}_${flowId.replace(/[^A-Za-z0-9_-]/g, \"_\").slice(0, 48)}`;",
+  "vezes": 1
+ }
+]
