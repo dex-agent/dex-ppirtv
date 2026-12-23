@@ -1,3 +1,13 @@
+## Reavaliação 2026-12-23 — ISSUE-LOCAL-0070: porteira S13 propaga o stderr do verificador (bronca-com-custo)
+
+> Delta sobre `c63e93a`. TOCA `spt-kit/porteira-repertorio.mjs` + `tests/spt-kit-porteira-repertorio.test.ts` (e este par CAPACITY + CHANGELOG). Sobre a suíte: +1 it (RED→GREEN pago).
+
+| Superfície | Delta observado | Evidência |
+|---|---|---|
+| Comportamento do S13 `--conferir` | achado do rejeito agora carrega o stderr do verificador (BRONCA-COM-CUSTO); stdout `--json` intacto | `spt-kit/porteira-repertorio.mjs` l.395-398 (concatenação antes do split/slice) |
+| Vigília | it novo com stub que grita bronca no stderr + exit 1: RED 10/11 → GREEN 11/11 | `tests/spt-kit-porteira-repertorio.test.ts` (run local 2026-12-23) |
+| Limite declarado | o modo humano do verificador e o parse do JSON não mudam; a bronca vem do dex-testemunha (cura 0331 do registry, já paga lá) | ISSUE-LOCAL-0070 (ficha fechada; `registry:ISSUE-LOCAL-0331`) |
+
 ## Reavaliação 2026-12-20 — fechamento do bloco ISSUE-LOCAL-0053: tropeços do fecho no napkin
 
 > Delta sobre `673202d`. TOCA só `PLAYBOOK.md` + `PLAYBOOK.index.json` (regenerados; fonte `.agents/napkin.md`) e o par CAPACITY. Sem código de produto.

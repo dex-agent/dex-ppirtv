@@ -168,4 +168,30 @@ describe("porteira-repertorio (S13)", () => {
     expect(r.code).toBe(1);
     expect(r.err).toContain("verificar-recibo reprovou");
   });
+
+  // ISSUE-LOCAL-0070 (2026-12-23, ligação do registry): o dex-testemunha real
+  // grita a BRONCA-COM-CUSTO + cura no STDERR quando reprova (stdout --json
+  // fica limpo); a porteira só propagava o stdout e a bronca morria. O achado
+  // S13 tem de carregar a bronca E o custo na cara do agente.
+  it("ISSUE-LOCAL-0070: achado S13 propaga a BRONCA-COM-CUSTO do stderr do verificador", () => {
+    const stubBronca = path.join(ws, "stub-bronca.py");
+    writeFileSync(stubBronca, [
+      "import sys",
+      "sys.stdout.write('{\"recibos\": [{\"obrigacoes_sem_prova\": [\"o_que_sabemos\"]}]}')",
+      "sys.stderr.write('BRONCA-COM-CUSTO: trecho_ausente — custo acumulado do ledger ADVINHOU-SCHEMA (16 bloqueios/~1320 min). CURA: extraia o trecho literal do disco com extrair_trecho_literal.py.')",
+      "sys.exit(1)"
+    ].join("\n"));
+    const doc = reciboDoc();
+    doc.cumprido.testemunhas = [
+      { obrigacao: "o_que_sabemos", tipo: "citacao", fonte: "napkin.md", trecho: "qualquer trecho literal vinte chars", leitura: "l" },
+      { obrigacao: "consulta_toolsbook", tipo: "execucao", comando: "reuso.py", saida_em: "saida.txt", trecho: "linha da saida", leitura: "l" },
+      { obrigacao: "consulta_toolsbook", tipo: "citacao", fonte: "TOOLSBOOK.index.md", trecho: linhaDesafioFixture(), leitura: "linha do desafio" },
+      { obrigacao: "tropecos_previstos", tipo: "execucao", comando: "rg", saida_em: "saida.txt", trecho: "tropeco medido com vinte chars", leitura: "l" }
+    ];
+    writeFileSync(path.join(ws, ".agents/receipts/repertorio-spt/bronca.json"), JSON.stringify(doc));
+    const r = run(["--conferir", trilho, "--workspace", ws], { PORTEIRA_VERIFICADOR: stubBronca });
+    expect(r.code).toBe(1);
+    expect(r.err).toContain("BRONCA-COM-CUSTO");
+    expect(r.err).toContain("custo acumulado");
+  });
 });

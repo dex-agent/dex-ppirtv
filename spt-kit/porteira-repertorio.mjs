@@ -392,7 +392,11 @@ if (!existsSync(verif)) {
   const proc = spawnSync("python", ["-B", verif, `${dirRecibos}/${recibo.arquivo}`, "--raiz", ws,
     "--exige", "o_que_sabemos", "--exige", "consulta_toolsbook", "--exige", "tropecos_previstos", "--json"],
     { encoding: "utf8" });
-  const saida = String(proc.stdout || "");
+  // ISSUE-LOCAL-0070 (2026-12-23, ligação do registry): o dex-testemunha grita a
+  // BRONCA-COM-CUSTO + cura no STDERR quando reprova (o stdout --json fica
+  // limpo para o parse) — o stderr entra no achado ANTES do split/slice, senão
+  // a bronca morre e o agente segue iterando sem o aviso.
+  const saida = String(proc.stdout || "") + "\n" + String(proc.stderr || "");
   if (proc.status !== 0) add(`verificar-recibo reprovou (exit ${proc.status}): ${saida.split("\n").filter(Boolean).slice(-3).join(" | ")}`);
 }
 

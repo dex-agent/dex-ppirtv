@@ -30,6 +30,16 @@
   ],
   "delta": "Fecho do bloco ISSUE-LOCAL-0053: 4 tropeços medidos no fechamento entram no napkin (porteiro, molde pendente, ferramenta em evidencia, rotulo do HANDOFF); par PLAYBOOK regenerado. Sem codigo de produto."
  },
+ "reavaliacao_issue0070_porteira_bronca_261223": {
+  "date": "2026-12-23",
+  "scope": [
+   "spt-kit/porteira-repertorio.mjs",
+   "tests/spt-kit-porteira-repertorio.test.ts",
+   "CAPACITY.md",
+   "CAPACITY.receipt.json"
+  ],
+  "delta": "ISSUE-LOCAL-0070: o achado S13 do rejeito passa a carregar o stderr do verificar-recibo (BRONCA-COM-CUSTO do dex-testemunha); stdout --json intacto. Vigilia: it novo com stub do grito real, RED 10/11 -> GREEN 11/11."
+ },
  "reavaliacao_issue0053_grafos_current_261220": {
   "date": "2026-12-20",
   "scope": [

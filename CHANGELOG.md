@@ -8,6 +8,15 @@ escopo, evidencias e lacunas quando existirem.
 
 ## [Unreleased] - 2026-07-28
 
+- **Porteira S13 propaga a BRONCA-COM-CUSTO do verificador — ISSUE-LOCAL-0070, fechada (2026-12-23)**:
+  `spt-kit/porteira-repertorio.mjs` concatena o stderr do `verificar-recibo.py`
+  ao achado S13 (1 linha, antes do split/slice; o parse do JSON no stdout fica
+  intocado) — a bronca-com-custo que o dex-testemunha (cura 0331 do registry)
+  grita no stderr passa a chegar na cara do agente no rejeito, em vez de morrer
+  no pipe. Teste de aceitação com stub que replica o grito real: RED 10/11 →
+  GREEN 11/11. Lacunas: o ACTO 4 do E2E do registry promove a asserção dura
+  quando esta cura pousar (aviso de volta enviado pela CAIXA-LAB); o modo
+  humano do verificador (stdout) não muda.
 - **`AGENTS.md` sem grafo datado como vivo (R9) — ISSUE-LOCAL-0053, fechada como MITIGADA (2026-12-20)**:
   a faixa gerada entre os marcadores `GRAPHIFY-LOCAL` passa a ter só a rota
   de descoberta para `.agents/GRAPHIFY/INDEX.md`, com 4 anotações de
