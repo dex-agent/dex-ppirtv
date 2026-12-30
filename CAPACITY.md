@@ -1,3 +1,14 @@
+## Reavaliação 2026-12-30 — ISSUE-LOCAL-0062: faxina do INDEX do tracker (20 linhas R10)
+
+> Delta sobre `eb19ad4c`. TOCA só `CHANGELOG.md` e o par CAPACITY (+ a ficha 0062 e o Trilho, gitignored). Sem código de produto; o INDEX do tracker é gitignored e a prova mora no Trilho (ER-01..ER-09 exit 0) e em `.agents/TEMP/issue0062/`.
+
+| Superfície | Delta observado | Evidência |
+|---|---|---|
+| Dor (R10) | 20 linhas do INDEX fora do enum do R10 | validador: R10 INDEX = 20 na A-01 (base.json/a01-r10.json) |
+| Cura | as 20 linhas migradas para a forma literal (status no enum, prioridade P1-P3, link = id, era:: → segmento único) | ER-03 exit 0: 20/20 na forma literal, 20 linhas diferentes, 0 token perdido |
+| Sentinela | não-piora: total 297 → 278; único novo = R4 esperado da 0032; nada fora do R10 do INDEX sumiu | ER-05 exit 0 |
+| Limite | dívida pré-existente de outras classes (R5 101, R7 44, R9 39…) segue; 0059 com R4 próprio fica para a janela dona; 32 linhas de tabela = Trilho próprio se o dono quiser | A-06 do Trilho |
+
 ## Reavaliação 2026-12-23 — ISSUE-LOCAL-0046 (L1-L3): execução do bloco — testes de integração documentados, mutações versionadas, triagem 29 exports
 
 > Delta sobre 9f02b11b. TOCA tests/ (4 novos), package.json, tools/mutacoes/, docs/guides/, docs/architecture/ledger-evidence/2026-12-20-issue0046-cobertura-regressao/, README.md, docs/INDEX.md e o par CAPACITY; sem código em src/.

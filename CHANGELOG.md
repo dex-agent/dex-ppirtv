@@ -8,6 +8,22 @@ escopo, evidencias e lacunas quando existirem.
 
 ## [Unreleased] - 2026-07-28
 
+- **Faxina do INDEX do tracker: 20 linhas R10 normalizadas — ISSUE-LOCAL-0062, executada e fechada (2026-12-30)**:
+  as 20 linhas culpadas da classe R10 (`fechado ✅ data`, `**fechado** (commits)`,
+  2 segmentos, prioridade com texto, link sem o id) foram migradas para a forma
+  literal do schema (status no enum, prioridade P1|P2|P3, link = id, data/Trilho/commit
+  preservados no título). Prova: validador — R10 no INDEX **20 → 0**; sentinela de
+  não-piora verde (único achado novo = R4 esperado na ficha 0032, vizinho declarado
+  pela decisão de 2026-12-20); PLAYBOOK --check FRESCO sem regenerar. O INDEX do
+  tracker é gitignored — a prova mora no Trilho
+  `.agents/PLAN-TASKS/2026-12-20-issue0062-tracker-index-enum.md` (ER-01..ER-09, todas
+  exit 0) e em `.agents/TEMP/issue0062/` (INDEX.antes.md, base.json, a01/a04 JSON,
+  a03.diff via comparação). Rito do dono cumprido: desenhista → mesa 3/3 REPROVAR
+  (32→8 emendas... 8 itens) → guardião SEGURO EXECUTAR → executor.
+  Lacunas declaradas: dívida pré-existente de outras classes segue (R5 101, R7 44,
+  R9 39… — escopo desta era SÓ o R10 do INDEX); 0059 com R4 próprio (ficha fechada
+  × INDEX aberto) fica para a janela dona; 32 linhas de tabela fora da forma literal
+  = Trilho próprio se o dono quiser.
 - **Cobertura de regressão L1–L3 — ISSUE-LOCAL-0046, executada e fechada (2026-12-23)**:
   L1: guia `docs/guides/testes-integracao-dex-memoria.md` documenta o comando opt-in
   que habilita os 4 testes de integração real com o dex-memoria (e o motivo de ficarem

@@ -59,6 +59,15 @@
   ],
   "delta": "ISSUE-LOCAL-0046 L1-L3: L1 guia+anticorrosao 5/5; L2 16/16 PEGA exit 0 com controles versionados; L3 triagem 29 exports 12/12 PEGA (3 testes diretos RED->GREEN). Defeito do mutacao-amostra.py (sem baseline --espec) declarado como issue, nao curado aqui."
  },
+ "reavaliacao_issue0062_faxina_r10_261230": {
+  "date": "2026-12-30",
+  "scope": [
+   "CHANGELOG.md",
+   "CAPACITY.md",
+   "CAPACITY.receipt.json"
+  ],
+  "delta": "ISSUE-LOCAL-0062: 20 linhas R10 do INDEX do tracker normalizadas para a forma literal do schema; R10 no INDEX 20 -> 0 provado pelo validador; sentinela de nao-piora verde (unico novo = R4 da 0032, vizinho declarado); INDEX gitignored, prova no Trilho ER-01..ER-09 exit 0. Sem codigo de produto."
+ },
  "reavaliacao_issue0053_grafos_current_261220": {
   "date": "2026-12-20",
   "scope": [
