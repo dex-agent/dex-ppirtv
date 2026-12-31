@@ -1,3 +1,14 @@
+## Reavaliação 2026-12-31 — A-09 régua de escala SPT: gatilho de escala no MOLDE do spt-kit (P-301230-13)
+
+> Delta sobre `480b8515`. TOCA só `spt-kit/MOLDE.md` (6 linhas do GATILHO ESCALA DO TRILHO, apontador puro do contrato REGUA-ESCALA-SPT-REVISORES-CURA.md 1.1.0) e o par CAPACITY. Sem código de produto: `spt-kit/` não é capability path (prefixos src/tests/scripts/workflow/tools/ do gate).
+
+| Superfície | Delta observado | Evidência |
+|---|---|---|
+| MOLDE spt-kit | topo ganha o gatilho de escala (QUANDO/O QUE/ONDE LER) apontando o contrato, sem thresholds em prosa | ER-04 exit 0 re-medido pelo fechador (aponta o contrato; sem `16-40`/`5-15`) |
+| Checksum S09 | sha256 do MOLDE em dia no SCHEMA desde commit anterior | ER-03 exit 0 re-medido: `node spt-kit/preflight.mjs --checksum spt-kit/MOLDE.md` → achados=0 |
+| Gates do commit | par CAPACITY re-avaliado entra no commit (gate cobra `--staged` em todo commit) | hook tools/playbook/hooks/pre-commit; ensaio-fechamento exit=1 CAPACITY_REEVALUATION_REQUIRED antes da cura |
+| Limite | MESMO-COMMIT do sha S09 = exceção declarada (PEND-U6: sha novo já posto em commit anterior); julgamento semântico da régua fica para a A-12 da sessão | Trilho 2026-12-30-regua-escala-spt-consumidores |
+
 ## Reavaliação 2026-12-30 — ISSUE-LOCAL-0062: faxina do INDEX do tracker (20 linhas R10)
 
 > Delta sobre `eb19ad4c`. TOCA só `CHANGELOG.md` e o par CAPACITY (+ a ficha 0062 e o Trilho, gitignored). Sem código de produto; o INDEX do tracker é gitignored e a prova mora no Trilho (ER-01..ER-09 exit 0) e em `.agents/TEMP/issue0062/`.

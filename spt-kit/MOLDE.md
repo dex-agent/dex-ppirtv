@@ -1,5 +1,11 @@
 # MOLDE SPT v3 — preencher, nunca interpretar
 
+GATILHO ESCALA DO TRILHO (preencher ANTES de executar): QUANDO — antes de
+executar qualquer Trilho desenhado. O QUE — declare no próprio Trilho a ESCALA
+e a FATIA (revisores, agente de cura, lanes). ONDE LER — seção 1 e 2 do contrato
+C:/Users/Administrator/.agents/CONTRACTS/REGUA-ESCALA-SPT-REVISORES-CURA.md
+(fonte única — este MOLDE não carrega a tabela de thresholds).
+
 TRAVOU (2+ recusas no mesmo ponto, gate sem rota de cura, loop de retry):
 PARE e chame o oraculo do eixo (`$oraculo-clean-code` para codigo,
 `$oraculo-refatoracao` para refatoracao, `$oraculo-legado` para legado) ou o

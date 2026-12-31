@@ -1,4 +1,13 @@
 {
+ "reavaliacao_a09_regua_escala_molde_261231": {
+  "date": "2026-12-31",
+  "scope": [
+   "spt-kit/MOLDE.md",
+   "CAPACITY.md",
+   "CAPACITY.receipt.json"
+  ],
+  "delta": "A-09 (Trilho regua-escala-spt-consumidores, P-301230-13): spt-kit/MOLDE.md ganha 6 linhas do GATILHO ESCALA DO TRILHO (apontador puro do contrato REGUA-ESCALA-SPT-REVISORES-CURA.md 1.1.0, sem thresholds). ER-03 exit 0 (checksum achados=0) e ER-04 exit 0 re-medidos pelo fechador; spt-kit/ nao e capability path; MESMO-COMMIT do sha S09 = excecao declarada (PEND-U6, sha novo ja posto em commit anterior)."
+ },
  "reavaliacao_receita_manutencao_105_261220": {
   "date": "2026-12-20",
   "scope": [
