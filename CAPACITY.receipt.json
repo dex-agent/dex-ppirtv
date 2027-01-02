@@ -3015,5 +3015,16 @@
   "tree_hash": "d16b1d564b8cf52fdc5e1b47ffab98b44107f204",
   "commit_lane1": "bf812b8",
   "er19": "cadeia check sem capacity exit 0 em arvore limpa (npm ci + audit:canonical + flow-engine + build + types + suite)"
+ },
+ "reavaliacao_kit_guarda_fechamento_270102": {
+  "date": "2027-01-02",
+  "scope": [
+   "spt-kit/porteira-repertorio.mjs",
+   "spt-kit/preflight.mjs",
+   "tests/spt-kit-porteira-repertorio.test.ts",
+   "CAPACITY.md",
+   "CAPACITY.receipt.json"
+  ],
+  "delta": "Cura spt-kit ISSUE-LOCAL-2027 (meta-noite-270102): porteira-repertorio.mjs +7 linhas (guarda if(!m||!yamlDoc) com rejeição tipada S13 — eliminado o TypeError l.317), preflight.mjs +8 linhas (S00 conta --- e mensagem literal de fechamento ausente), tests +35 linhas (3 testes de regressão ISSUE-LOCAL-2027; vitest 14/14, 49/49 nas 6 suítes pela Guardiã). MESMA capacidade (rejeição tipada da porteira/preflight), estado sobe para comprovada com regressão; contrato público intacto (YAML flow e block continuam aceitos — controle positivo provado por revisor-22 DeepSeek e Guardiã). RED provado na issue antes da cura; assinada por revisores DeepSeek (r4-pos-fix F3) e Kimi (r3-pos-fecho, mutantes M1/M2/M4 mortos em sandbox). Lente Fowler da sessão (meta-noite-270102): smell crash tardio × rejeição tipada; caracterização antes da cura; refatoração pequena isolada."
  }
 }

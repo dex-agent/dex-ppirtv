@@ -55,6 +55,14 @@ function loadFront(file) {
   if (raw.includes("\r\n")) add("S07", "arquivo usa CRLF; use apenas LF (R7)");
   const m = raw.match(/^---\r?\n([\s\S]*?)\r?\n---/);
   if (!m) {
+    // ISSUE-LOCAL-2027: sem o PAR de --- (m=null) o caso mais comum e a
+    // ausencia do --- de FECHAMENTO — contar as linhas --- e dizer isso em
+    // vez de induzir a causa errada ("titulo antes? BOM UTF-8?").
+    const linhasTraco = raw.match(/^---\r?$/gm) || [];
+    if (linhasTraco.length === 1) {
+      add("S00", "só há 1 linha ---: falta o --- de fechamento do frontmatter");
+      return null;
+    }
     const abertura = JSON.stringify(raw.slice(0, 40));
     add("S00", `front matter ausente — o arquivo inicia com: ${abertura}; esperado '---' na linha 1 (titulo antes do bloco? BOM UTF-8? use o bloco do MOLDE)`);
     return null;

@@ -302,6 +302,8 @@ if (String(status).toUpperCase() === "RASCUNHO") {
 // --- forma do YAML: parse quebrado rejeita COMO FORMA (nao como campo ausente
 // — revisor-20 P3-1: catch silenciado derivava "recall_nivel_ausente" com rota
 // nao acionavel num bloco que nem parseia; classe repetida pela 0261)
+// ISSUE-LOCAL-2027: sem o PAR de --- (m=null) o yamlDoc fica null e o acesso
+// yamlDoc.recall_nivel lancava TypeError — a guarda abaixo tipa a rejeicao.
 let yamlOk = true;
 let yamlDoc = null;
 if (m) {
@@ -310,6 +312,11 @@ if (m) {
 if (!yamlOk) {
   console.error(`S13: porteira de repertorio — YAML do front matter invalido (forma_invalida)`);
   console.error(`    rota: corrija o YAML primeiro — o preflight (S00/S10) mostra os erros reais de sintaxe; as cobrancas de recall_nivel/fronteira so fazem sentido em YAML valido`);
+  process.exit(1);
+}
+if (!m || !yamlDoc) {
+  console.error(`S13: porteira de repertorio — front matter YAML ausente ou sem fechamento (sem par de --- na coluna 0)`);
+  console.error(`    rota: feche o bloco YAML com uma linha --- na coluna 0 (o preflight S00 conta as linhas --- e diz quando falta o fechamento); as cobrancas de recall_nivel/fronteira so fazem sentido em YAML valido`);
   process.exit(1);
 }
 

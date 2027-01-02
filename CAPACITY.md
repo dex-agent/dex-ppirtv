@@ -3390,3 +3390,24 @@ continuam fechados); bootstrap real é janela rara — a vigília é o teste.
 |---|---|---|
 | PLAYBOOK | regen --write após fontes .agents mudarem | tools/playbook/generate-playbook.py |
 | Fontes | napkin (3 tropeços Frente A) · PLAN-TASKS/ACTIVE · ACTIVE (fila auditoria) | .agents/ |
+
+
+## Reavaliação 2027-01-02 — Cura spt-kit ISSUE-LOCAL-2027 (guarda frontmatter sem --- + S00 literal + regressão)
+
+> Delta sobre `d04b8e0`. Curas na causa da issue aberta com RED provado
+> (fixture sem fechamento reproduzia TypeError em porteira-repertorio.mjs:317
+> e S00 enganoso no preflight). Assinada por 2 revisores de famílias distintas
+> (DeepSeek r4-pos-fix F3; Kimi r3-pos-fecho APROVO reproduzindo mutantes
+> M1/M2/M4 em sandbox). `src/` INTOCADO.
+
+| Superfície | Delta observado | Evidência |
+|---|---|---|
+| porteira-repertorio.mjs | guarda `if (!m \|\| !yamlDoc)` → rejeição tipada S13 legível (frontmatter sem par de --- na coluna 0), SEM TypeError | spt-kit/porteira-repertorio.mjs (sha d3aebd8b) |
+| preflight.mjs | S00 conta `/^---?$/` e, com só 1 linha, mensagem literal: falta o --- de fechamento | spt-kit/preflight.mjs (sha 2b3a7d4f) |
+| Regressão | 3 testes ISSUE-LOCAL-2027 (sem fechamento → S13+fechamento sem TypeError; S00 literal; SPT válido S00=0; YAML flow style segue passando — controle positivo) | tests/spt-kit-porteira-repertorio.test.ts (sha da0b2a1c); vitest 14/14 e 49/49 nas 6 suítes |
+| Contrato público | INTACTO — entradas/saídas válidas idênticas (flow e block continuam aceitos); apenas a rejeição do inválido virou tipada com cura | controle positivo provado por revisor e Guardiã |
+| Vigília | RED (TypeError + S00 enganoso) → GREEN (tipado + literal); mutantes M1/M2/M4 mortos em sandbox do revisor | revisor-20-kimi-r3-pos-fecho.md (sha 68428652) |
+
+Lente Fowler: smell = crash tardio em vez de rejeição tipada no ponto de entrada;
+teste de caracterização FEITO antes da cura (fixtures RED/GREEN da issue);
+refatoração pequena isolada (guarda + diagnóstico); rollback = diff +50/−0.

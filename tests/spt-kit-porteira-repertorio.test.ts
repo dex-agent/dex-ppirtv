@@ -194,4 +194,39 @@ describe("porteira-repertorio (S13)", () => {
     expect(r.err).toContain("BRONCA-COM-CUSTO");
     expect(r.err).toContain("custo acumulado");
   });
+
+  // ISSUE-LOCAL-2027 (2027-01-02): sem o PAR de --- (m=null) o yamlDoc fica null
+  // e o acesso yamlDoc.recall_nivel lancava TypeError — a guarda tipa a rejeicao.
+  it("ISSUE-LOCAL-2027: fixture sem fechamento rejeita COM 'fechamento' SEM TypeError", () => {
+    const semFechamento = path.join(ws, "sem-fechamento.md");
+    writeFileSync(semFechamento, "---\ndex_contract: spt\nversion: 3\nstatus: 'EM EXECUCAO'\nrecall_nivel: 'N4'\n");
+    const r = run(["--conferir", semFechamento, "--workspace", ws]);
+    expect(r.code).toBe(1);
+    expect(r.err).toContain("S13");
+    expect(r.err).toContain("fechamento");
+    expect(r.err).not.toContain("TypeError");
+  });
+
+  // ISSUE-LOCAL-2027: preflight S00 conta linhas --- e quando ha so 1, mensagem literal
+  it("ISSUE-LOCAL-2027: preflight S00 mensagem literal quando ha so 1 linha ---", () => {
+    const preflight = path.join(repoRoot, "spt-kit", "preflight.mjs");
+    const semFechamento = path.join(ws, "preflight-sem-fechamento.md");
+    writeFileSync(semFechamento, "---\ndex_contract: spt\nversion: 3\nstatus: 'EM EXECUCAO'\n");
+    const r = spawnSync(process.execPath, [preflight, semFechamento], { encoding: "utf8" });
+    expect(r.status).toBe(1);
+    expect(r.stdout).toContain("S00");
+    expect(r.stdout).toContain("só há 1 linha ---");
+    expect(r.stdout).toContain("falta o --- de fechamento do frontmatter");
+  });
+
+  // ISSUE-LOCAL-2027: controle positivo — SPT valido (YAML com 2 linhas ---) continua passando
+  it("ISSUE-LOCAL-2027: controle positivo — SPT valido continua passando (S00=0)", () => {
+    const preflight = path.join(repoRoot, "spt-kit", "preflight.mjs");
+    const sptValido = path.join(ws, "spt-valido.md");
+    const corpo = "---\ndex_contract: spt\nversion: 3\nstatus: 'EM EXECUCAO'\nrecall_nivel: 'N4'\nabertura:\n  contexto: 'ctx'\n  ferramentas: 'ferr'\n  mentor: 'mentor'\n---\n\n# SPT valido\n";
+    writeFileSync(sptValido, corpo);
+    const r = spawnSync(process.execPath, [preflight, sptValido], { encoding: "utf8" });
+    // Pode ter outros achados (S10, S13), mas NAO deve ter S00
+    expect(r.stdout).not.toContain("S00");
+  });
 });
